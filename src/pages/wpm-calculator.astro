@@ -5,34 +5,22 @@ import Icon from '../components/Icon.astro';
 
 const faqs = [
   {
-    question: "Why does the official WPM formula divide total characters by 5?",
-    answer: "Natural language words vary dramatically in length. If tests counted whole words, typing short words like 'is it so' would yield an artificially high score compared to technical vocabulary. The international standard established that exactly 5 keystrokes (including spaces and punctuation) equals one standardized typing word.",
+    question: "How does the WPM Calculator compute your speed and accuracy?",
+    answer: "Enter your total characters typed, uncorrected errors, and elapsed minutes or seconds above to calculate your typing speed, error deduction, accuracy rate, CPM, and KPH in real time.",
     questionKey: "faq.wpm_calc.q1",
     answerKey: "faq.wpm_calc.a1"
   },
   {
-    question: "What is the difference between Gross WPM and Net WPM?",
-    answer: "Gross WPM (also called Raw WPM) measures your total typing speed regardless of mistakes. Net WPM subtracts a penalty for every uncorrected typo or error. Net WPM is the true productivity metric required on employment tests, resumes, and civil service certificates.",
+    question: "How do CPM and KPH conversions work in this calculator?",
+    answer: "Characters Per Minute (CPM) divides total keystrokes by elapsed minutes, and Keystrokes Per Hour (KPH) multiplies CPM by 60—both update automatically whenever you change any input or preset.",
     questionKey: "faq.wpm_calc.q2",
     answerKey: "faq.wpm_calc.a2"
   },
   {
-    question: "How do mistakes penalize your Net WPM score?",
-    answer: "Under the standard five-character rule, each error invalidates a portion of your output. In official scoring, Net WPM is calculated by subtracting 1 word (5 keystrokes) for each uncorrected error from your gross score before dividing by elapsed minutes.",
+    question: "What is a good WPM score for office or data entry jobs?",
+    answer: "The average adult types around 40 WPM. Most clerical roles ask for 50–65 Net WPM at 95%+ accuracy, while data entry jobs often measure 8,000–12,000 KPH.",
     questionKey: "faq.wpm_calc.q3",
     answerKey: "faq.wpm_calc.a3"
-  },
-  {
-    question: "What is considered a competitive WPM score for office jobs?",
-    answer: "The worldwide average typing speed is roughly 40 WPM. Most corporate and administrative roles look for 50 to 65 Net WPM with 95%+ accuracy. High-throughput positions like legal assistants, transcriptionists, or court clerks require 75 to 90+ sustained WPM.",
-    questionKey: "faq.wpm_calc.q4",
-    answerKey: "faq.wpm_calc.a4"
-  },
-  {
-    question: "How do Characters Per Minute (CPM) and Keystrokes Per Hour (KPH) relate to WPM?",
-    answer: "WPM equals CPM divided by 5 (e.g. 250 CPM = 50 WPM). Keystrokes Per Hour (KPH), commonly used in data entry jobs, equals CPM multiplied by 60 (e.g. 250 CPM = 15,000 KPH).",
-    questionKey: "faq.wpm_calc.q5",
-    answerKey: "faq.wpm_calc.a5"
   }
 ];
 ---
@@ -199,6 +187,17 @@ const faqs = [
       </h2>
       <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
         <span data-i18n="wpm_calc.formula_summary">WPM = (Total Characters ÷ 5) ÷ Time in Minutes. Net WPM = ((Total Characters ÷ 5) − Uncorrected Errors) ÷ Time in Minutes. Full methodology, including consistency and the accuracy tax, is on our </span><a href="/how-we-measure/" class="text-[#0072F5] hover:underline" data-i18n="wpm_calc.how_we_measure_link">How We Measure page</a>.
+      </p>
+
+      <div class="p-4 rounded-xl bg-neutral-50 dark:bg-black/40 border border-[var(--border)] space-y-1.5 text-xs">
+        <span class="font-mono font-semibold text-[var(--text-primary)]" data-i18n="wpm_calc.worked_example_label">Worked Example (3-Minute Exam)</span>
+        <p class="text-[var(--text-secondary)] leading-relaxed font-mono" data-i18n="wpm_calc.worked_example_body">
+          1,000 keystrokes in 3 minutes with 5 uncorrected errors → Gross WPM = (1,000 ÷ 5) ÷ 3 = 67 WPM. Subtracting 5 ÷ 3 ≈ 1.7 gives 65 Net WPM (99.5% accuracy, 333 CPM, 19,980 KPH).
+        </p>
+      </div>
+
+      <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+        <span data-i18n="wpm_calc.cluster_1">Test your sustained stamina on the </span><a href="/3-minute-typing-test/" class="text-[#0072F5] hover:underline font-medium" data-i18n="wpm_calc.cluster_3min">3-minute typing test</a><span data-i18n="wpm_calc.cluster_2">, compare your score against benchmarks in our </span><a href="/average-typing-speed/" class="text-[#0072F5] hover:underline font-medium" data-i18n="wpm_calc.cluster_avg">average typing speed guide</a><span data-i18n="wpm_calc.cluster_3">, or review CPM, KPH, and Net vs. Gross definitions in the </span><a href="/glossary/" class="text-[#0072F5] hover:underline font-medium" data-i18n="wpm_calc.cluster_glossary">typing glossary</a><span data-i18n="wpm_calc.cluster_4">.</span>
       </p>
 
       <div class="p-4 rounded-xl bg-neutral-50 dark:bg-black/40 border border-[var(--border)] space-y-2 text-xs">

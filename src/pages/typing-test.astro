@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TypingEngine from '../components/TypingEngine.astro';
+---
+
+<Layout
+  title="Typing Test | Minimal WPM Speed & Accuracy Test — Instant Typing"
+  description="Take a distraction-free typing test with auto-focus on load, live timer, real-time WPM, accuracy tracking, and instant results."
+  canonicalPath="/typing-test"
+>
+  <h1 class="sr-only" data-i18n="page_typing_test.h1">Typing Test</h1>
+  <TypingEngine
+    initialDuration={60}
+    initialMode="time"
+    initialWordbank="top1000"
+    autoFocus={true}
+    pageHeading="Typing Test"
+    pageHeadingKey="engine.minimal.heading"
+    pageSubheading="Start typing immediately — live timer, WPM, accuracy, and instant results."
+    pageSubheadingKey="engine.minimal.subheading"
+  />
+</Layout>
+

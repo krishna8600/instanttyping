@@ -6,6 +6,7 @@ interface Props {
   initialMode?: "time" | "words" | "quote" | "custom" | "classics" | "code";
   initialWordbank?: "top200" | "top1000" | "numbers" | "beginner" | "quote" | "classics" | string;
   initialTier?: "auto" | "beginner" | "intermediate" | "advanced";
+  autoFocus?: boolean;
   pageHeading?: string;
   pageSubheading?: string;
   pageHeadingKey?: string;
@@ -17,6 +18,7 @@ const {
   initialMode = "time",
   initialWordbank = "top1000",
   initialTier = "auto",
+  autoFocus = false,
   pageHeading = "Typing Speed & Accuracy Test",
   pageSubheading = "Test your typing speed with real-time Words Per Minute (WPM), accuracy, and detailed error analysis.",
   pageHeadingKey,
@@ -31,6 +33,7 @@ const {
   data-initial-mode={initialMode}
   data-initial-wordbank={initialWordbank}
   data-initial-tier={initialTier}
+  data-auto-focus={autoFocus ? "true" : undefined}
 >
   <!-- Heading Section -->
   <div class="pb-1 sm:pb-1.5 border-b border-[#E5E5E5] dark:border-white/10">
@@ -212,6 +215,14 @@ const {
           <option class="dark:bg-[#1D1D1F]" value="theme-clothing" data-i18n="options.corpus_theme_clothing">Clothing</option>
           <option class="dark:bg-[#1D1D1F]" value="theme-household" data-i18n="options.corpus_theme_household">Household Items</option>
           <option class="dark:bg-[#1D1D1F]" value="theme-body" data-i18n="options.corpus_theme_body">Human Body</option>
+        </optgroup>
+        <optgroup label="Exam & Career Benchmarks" data-i18n="options.group_exam_presets" data-i18n-label="options.group_exam_presets" class="font-normal not-italic text-[#6E6E73] dark:text-[#A1A1A6] dark:bg-[#1D1D1F]">
+          <option class="dark:bg-[#1D1D1F]" value="ssc-chsl" data-i18n="options.preset_ssc_chsl">India SSC CHSL (10m · 35 WPM / 10,500 KDPH)</option>
+          <option class="dark:bg-[#1D1D1F]" value="ssc-dest" data-i18n="options.preset_ssc_dest">India SSC DEST (15m · 8,000 KDPH)</option>
+          <option class="dark:bg-[#1D1D1F]" value="ssc-deo" data-i18n="options.preset_ssc_deo">India SSC DEO (15m · 15,000 KDPH)</option>
+          <option class="dark:bg-[#1D1D1F]" value="uk-admin" data-i18n="options.preset_uk_admin">UK Civil / Admin (3m · 45+ WPM · 95%)</option>
+          <option class="dark:bg-[#1D1D1F]" value="uk-data-entry" data-i18n="options.preset_uk_data">UK Data Entry (5m · 60+ WPM / 9,000 KPH)</option>
+          <option class="dark:bg-[#1D1D1F]" value="mobile-2m" data-i18n="options.preset_mobile_2m">Daily 2-Min Phone Drill (2m)</option>
         </optgroup>
       </select>
     </div>
@@ -423,7 +434,7 @@ const {
     >
     <textarea
       id="custom-text-input"
-      class="w-full h-32 p-4 text-[1.125rem] leading-[1.6] rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-[#FAFAFA] dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:border-[#0072F5] resize-none"
+      class="w-full h-32 p-4 text-[1.125rem] leading-[1.6] rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-[#FAFAFA] dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:border-[#1D1D1F] dark:focus:border-white resize-none"
       placeholder="Paste or type your custom text here..." 
       data-i18n-placeholder="test.custom_placeholder"></textarea>
     <div class="flex justify-end">
@@ -464,7 +475,7 @@ const {
       </div>
       <div
         id="metric-wpm"
-        class="text-lg sm:text-xl font-mono font-bold tracking-tight text-ds-text-primary text-[#0072F5]"
+        class="text-lg sm:text-xl font-mono font-bold tracking-tight text-ds-text-primary text-[#1D1D1F] dark:text-[#F5F5F7]"
       >
         0
       </div>
@@ -512,7 +523,8 @@ const {
       tabindex="-1"
       role="textbox"
       aria-label="Typing test text area" data-i18n-aria-label="engine.aria_textarea"
-      class="relative flex flex-col justify-center w-full max-w-[1100px] mx-auto min-h-[140px] sm:min-h-[160px] !py-6 sm:!py-8 !px-6 sm:!px-8 font-mono text-[22px] md:text-[28px] lg:text-[32px] leading-normal tracking-[0.04em] select-none cursor-text transition-colors duration-200 overflow-hidden !mb-0"
+      style="font-variant-ligatures: none; font-variant: no-common-ligatures;"
+      class="relative flex flex-col justify-center w-full max-w-[1100px] mx-auto min-h-[140px] sm:min-h-[160px] !py-5 sm:!py-6 !px-5 sm:!px-8 font-mono text-[22px] md:text-[26px] lg:text-[30px] leading-[1.55] tracking-[0.02em] select-none cursor-text transition-colors duration-200 overflow-hidden !mb-0"
     >
       <div id="words-viewport" class="relative overflow-hidden w-full select-none">
         <div
@@ -522,22 +534,22 @@ const {
         ></div>
         <div
           id="words-wrapper"
-          class="relative flex flex-nowrap items-center whitespace-nowrap gap-x-4 lg:gap-x-5 shrink-0 will-change-transform"
+          class="relative flex flex-wrap items-start content-start gap-x-3.5 sm:gap-x-4 lg:gap-x-5 gap-y-2 w-full will-change-transform"
         >
           <!-- Words rendered dynamically here -->
         </div>
       </div>
 
-      <!-- Click to focus banner -->
+      <!-- Subtle non-blocking corner focus hint (words remain 100% clear) -->
       <div
         id="focus-prompt"
-        class="absolute inset-0 bg-white/90 dark:bg-[#1D1D1F]/90 flex items-center justify-center rounded-[20px] transition-opacity"
+        class="absolute bottom-2.5 right-3 pointer-events-none z-10 transition-opacity duration-150"
       >
         <div
-          class="px-4 py-2 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7] text-white dark:text-black text-xs font-semibold flex items-center gap-2 shadow-lg"
+          class="px-3 py-1 rounded-full bg-[#1D1D1F]/90 dark:bg-[#F5F5F7]/90 text-white dark:text-black text-[11px] font-medium flex items-center gap-1.5 shadow-sm"
         >
-          <Icon name="keyboard" class="w-4 h-4" />
-          <span data-i18n="test.focus">Click here and start typing</span>
+          <Icon name="keyboard" class="w-3.5 h-3.5" />
+          <span data-i18n="test.focus_unblocked">Type any key to start</span>
         </div>
       </div>
 
@@ -558,12 +570,12 @@ const {
       <!-- Idle pause indicator -->
       <div
         id="idle-pause-prompt"
-        class="hidden absolute inset-0 z-10 flex items-center justify-center rounded-[20px] pointer-events-none bg-white/90 dark:bg-[#1D1D1F]/90"
+        class="hidden absolute inset-0 z-10 flex items-center justify-center rounded-[20px] pointer-events-none bg-white/85 dark:bg-[#1D1D1F]/85"
       >
         <div
           class="caps-pill px-5 py-2.5 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7] text-white dark:text-black text-sm font-semibold flex items-center gap-2.5 shadow-xl border border-black/10 dark:border-white/10"
         >
-          <Icon name="timer" class="w-4 h-4 text-[#0072F5]" />
+          <Icon name="timer" class="w-4 h-4 text-current" />
           <span>Paused — type to resume</span>
         </div>
       </div>
@@ -831,7 +843,7 @@ const {
       <div class="flex justify-center">
         <span
           id="res-band"
-          class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#0072F5]/10 text-[#004FC4] dark:bg-[#0072F5]/20 dark:text-[#70B4FF] text-xs font-bold tracking-wide uppercase"
+          class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#1D1D1F]/8 text-[#1D1D1F] dark:bg-white/10 dark:text-[#F5F5F7] text-xs font-bold tracking-wide uppercase"
           >Starting</span
         >
       </div>
@@ -845,6 +857,8 @@ const {
       <p class="text-[0.9375rem] text-[#6E6E73] dark:text-[#A1A1A6]" data-i18n="results.skill_band_desc">
         Honest skill band based on Net WPM — no inflated percentiles.
       </p>
+      <div id="res-test-context" class="text-xs font-mono text-[#6E6E73] dark:text-[#A1A1A6]"></div>
+      <div id="res-psych-nudge" class="hidden text-xs font-mono pt-0.5"></div>
       <div id="res-quote-attribution" class="hidden text-sm italic font-medium text-[#6E6E73] dark:text-[#A1A1A6] font-mono pt-1"></div>
     </div>
 
@@ -887,7 +901,7 @@ const {
         <div class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.net_speed">Net Speed</div>
         <div
           id="res-net-wpm"
-          class="text-3xl font-mono font-bold tracking-tight text-[#0072F5] mt-2 font-mono"
+          class="text-3xl font-mono font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7] mt-2 font-mono"
         >
           0
         </div>
@@ -964,7 +978,7 @@ const {
             >Correct Chars</span
           >
           <strong
-            class="text-lg font-mono font-bold text-emerald-600"
+            class="text-lg font-mono font-bold text-[#1D1D1F] dark:text-[#F5F5F7]"
             id="res-correct-chars">0</strong
           >
         </div>
@@ -1025,7 +1039,7 @@ const {
         </div>
         <div class="flex items-center gap-3 text-[11px] font-mono text-[#6E6E73] dark:text-[#A1A1A6]">
           <div class="flex items-center gap-1.5">
-            <span class="w-3 h-0.5 rounded-full bg-[#0072F5]" aria-hidden="true"></span>
+            <span class="w-3 h-0.5 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7]" aria-hidden="true"></span>
             <span data-i18n="results.chart_legend_instant">Instant WPM</span>
           </div>
           <div class="flex items-center gap-1.5">
@@ -1094,6 +1108,40 @@ const {
       <div id="weak-keys-list" class="hidden"></div>
     </div>
 
+    <!-- 5a. Exam & Career Benchmark Verdict (shown for SSC / UK / Mobile presets) -->
+    <div id="exam-verdict-card" class="hidden premium-card !p-4 sm:!p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5]/60 dark:border-white/10 pb-2">
+        <h3 id="exam-verdict-title" class="text-sm font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]"></h3>
+        <span id="exam-verdict-badge" class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full"></span>
+      </div>
+      <div id="exam-verdict-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono"></div>
+      <p id="exam-verdict-caveat" class="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed"></p>
+    </div>
+
+    <!-- 5b. Live Run Replay (Watch Keystrokes Back) -->
+    <div id="run-replay-card" class="hidden premium-card !p-4 sm:!p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]" data-i18n="results.replay_title">Run Replay</h3>
+          <p class="text-xs text-[#6E6E73] dark:text-[#A1A1A6]" data-i18n="results.replay_subtitle">Watch your pacing and typos in sequence.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="replay-status-text" class="text-xs font-mono text-[#6E6E73] dark:text-[#A1A1A6]"></span>
+          <button
+            id="btn-replay-run"
+            type="button"
+            class="btn-secondary text-xs !py-1.5 !px-3 min-h-[36px] inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]"
+          >
+            <span id="replay-btn-label" data-i18n="results.replay_play">Watch Replay</span>
+          </button>
+        </div>
+      </div>
+      <div
+        id="replay-viewport"
+        class="hidden rounded-xl bg-[#FAFAFA] dark:bg-white/[0.04] border border-[#E5E5E5] dark:border-white/10 p-3 font-mono text-sm sm:text-base leading-relaxed max-h-36 overflow-y-auto break-words"
+      ></div>
+    </div>
+
     <!-- 5b. XP Receipt Section -->
     <div id="results-xp-receipt" class="hidden premium-card !p-4 sm:!p-5 space-y-3">
       <div class="flex items-baseline justify-between">
@@ -1121,7 +1169,7 @@ const {
 
     <!-- 6. Personal Best Badge -->
     <div id="personal-best-banner" class="hidden premium-card flex items-center justify-center gap-2 text-sm mb-6 sm:mb-8">
-      <span id="personal-best-label" class="font-semibold text-[#0072F5]"></span>
+      <span id="personal-best-label" class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]"></span>
     </div>
 
     <!-- 7. Actions Card: Dock replacing button row with generous top clearance -->
@@ -1160,7 +1208,7 @@ const {
       <button
         id="btn-open-certificate"
         type="button"
-        class="btn-secondary w-full sm:w-auto border-[#0072F5]/20 text-[#0072F5] hover:bg-[#0072F5]/5"
+        class="btn-secondary w-full sm:w-auto border-[#E5E5E5] dark:border-white/15 text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-black/5 dark:hover:bg-white/5"
       >
         <Icon name="verified-user" class="w-4 h-4" />
         <span data-i18n="results.view_cert">View Certificate</span>
@@ -1379,7 +1427,13 @@ const {
   };
   import { animate } from "animejs";
   import { getLanguage, updateDOM, t, loadLanguage, type SupportedLanguage } from "../i18n";
-  import { recordTest, getLevel, getDailyProgress, loadProgress } from "../scripts/progress";
+  import { recordTest, recordModePb, getLevel, getDailyProgress, loadProgress } from "../scripts/progress";
+  import {
+    EXAM_PRESETS,
+    isExamPreset,
+    buildPresetWordStream,
+    evaluatePresetResult,
+  } from "../data/exam-presets";
   import { updateProfileAfterTest, getXpProgressForLevel, getDailyQuote } from "../scripts/profile";
   import type { ProfileUpdateResult } from "../scripts/profile";
   import { notify } from "../scripts/notify";
@@ -1577,12 +1631,15 @@ const {
     let extraCharNodes: HTMLElement[][] = [];
     let wordOffsets: { x: number; y: number }[] = [];
     let wordInputs: string[] = [];
-    let charWidth = 14.4;
     let lineHeight = 48;
+    let firstRowY = 0;
+    let rowPitch = 52;
     let caretYOffset = 15;
-    let cachedViewportWidth = 900;
-    let trackTotalWidth = 0;
-    let targetScrollX = 0;
+    let targetScrollY = 0;
+    let appliedScrollY = -1;
+    let activeWordCharLefts: number[] = [];
+    let activeWordEndX = 0;
+    let activeWordCharSyncIndex = -1;
     const typingSurfaceWrapper = document.getElementById(
       "typing-surface-wrapper",
     )!;
@@ -1703,6 +1760,7 @@ const {
       if (!tierSelect || !tierSelectContainer) return;
       const isNonTiered = ["es", "fr", "de", "pt", "it", "numbers"].includes(currentWordbankName) || 
                           currentWordbankName.startsWith("theme-") ||
+                          isExamPreset(currentWordbankName) ||
                           ["quote", "classics", "code", "custom"].includes(currentMode);
       if (isNonTiered) {
         tierSelect.disabled = true;
@@ -1753,6 +1811,9 @@ const {
         case "it":
           return ITALIAN_WORDS;
         default: {
+          if (isExamPreset(currentWordbankName)) {
+            return EXAM_PRESETS[currentWordbankName].passageWords;
+          }
           const currentLang = getLanguage();
           if (currentLang === "es") return SPANISH_WORDS;
           if (currentLang === "fr") return FRENCH_WORDS;
@@ -1825,6 +1886,8 @@ const {
         quoteCitation.classList.remove("hidden");
       } else if (currentMode === "words") {
         wordsList = getRandomWords(targetWordCount, getSelectedCorpus());
+      } else if (isExamPreset(currentWordbankName)) {
+        wordsList = buildPresetWordStream(currentWordbankName, 240);
       } else {
         wordsList = getRandomWords(150, getSelectedCorpus());
       }
@@ -1834,26 +1897,35 @@ const {
       renderWords();
     }
 
-    function measureLayout() {
-      // Robust multi-character pitch measurement (absorbs font glyph width, letter-spacing, and subpixel rendering)
-      if (cachedCharNodes.length > 0 && cachedCharNodes[0].length >= 2) {
-        const c0 = cachedCharNodes[0][0];
-        const cLast = cachedCharNodes[0][cachedCharNodes[0].length - 1];
-        const r0 = c0.getBoundingClientRect();
-        const rLast = cLast.getBoundingClientRect();
-        if (rLast.left > r0.left && cachedCharNodes[0].length > 1) {
-          charWidth = (rLast.left - r0.left) / (cachedCharNodes[0].length - 1);
-        } else if (r0.width > 0) {
-          charWidth = r0.width;
-        }
-      } else if (cachedCharNodes.length > 0 && cachedCharNodes[0].length > 0) {
-        const firstChar = cachedCharNodes[0][0];
-        const rect = firstChar.getBoundingClientRect();
-        if (rect.width > 0) {
-          charWidth = rect.width;
-        }
+    function syncActiveWordCharMetrics(force: boolean = false) {
+      if (!force && activeWordCharSyncIndex === currentWordIndex) return;
+      activeWordCharSyncIndex = currentWordIndex;
+      activeWordCharLefts = [];
+      activeWordEndX = 0;
+      const wordEl = cachedWordNodes[currentWordIndex];
+      const wordBaseX = wordEl ? wordEl.offsetLeft : 0;
+      const relLeft = (el: HTMLElement) =>
+        el.offsetParent === wordEl ? el.offsetLeft : (el.offsetLeft - wordBaseX);
+      const chars = cachedCharNodes[currentWordIndex] || [];
+      const extras = extraCharNodes[currentWordIndex] || [];
+      for (let i = 0; i < chars.length; i++) {
+        activeWordCharLefts.push(relLeft(chars[i]));
       }
+      for (let i = 0; i < extras.length; i++) {
+        activeWordCharLefts.push(relLeft(extras[i]));
+      }
+      if (extras.length > 0) {
+        const lastExtra = extras[extras.length - 1];
+        activeWordEndX = relLeft(lastExtra) + lastExtra.offsetWidth;
+      } else if (chars.length > 0) {
+        const lastChar = chars[chars.length - 1];
+        activeWordEndX = relLeft(lastChar) + lastChar.offsetWidth;
+      } else {
+        activeWordEndX = wordEl ? wordEl.offsetWidth : 0;
+      }
+    }
 
+    function measureLayout() {
       // Measure caret height once during layout setup to vertically center cleanly on cap-height
       let caretH = 18;
       if (caretEl) {
@@ -1866,31 +1938,35 @@ const {
       wordOffsets = [];
       for (let i = 0; i < cachedWordNodes.length; i++) {
         const el = cachedWordNodes[i];
-        const x = el.offsetLeft;
-        wordOffsets.push({ x, y: 0 });
-      }
-
-      if (cachedWordNodes.length > 0) {
-        const lastEl = cachedWordNodes[cachedWordNodes.length - 1];
-        trackTotalWidth = lastEl.offsetLeft + lastEl.offsetWidth;
-      } else {
-        trackTotalWidth = 0;
+        wordOffsets.push({ x: el.offsetLeft, y: el.offsetTop });
       }
 
       const wordH = cachedWordNodes[0]?.offsetHeight || 44;
+      firstRowY = wordOffsets[0]?.y ?? 0;
+      let detectedPitch = 0;
+      for (let i = 1; i < wordOffsets.length; i++) {
+        if (wordOffsets[i].y > firstRowY + 4) {
+          detectedPitch = wordOffsets[i].y - firstRowY;
+          break;
+        }
+      }
+      rowPitch = detectedPitch > 0 ? detectedPitch : wordH + 8;
       lineHeight = wordH;
       caretYOffset = Math.max(0, Math.round((wordH - caretH) / 2));
 
       if (wordsViewport) {
-        cachedViewportWidth = wordsViewport.clientWidth || 900;
-        wordsViewport.style.height = `${wordH}px`;
+        // 3 visible lines cleanly (Monkeytype-style passage window) with room for error underlines
+        wordsViewport.style.height = `${Math.ceil(rowPitch * 2 + wordH + 4)}px`;
       }
+
+      syncActiveWordCharMetrics(true);
     }
 
     let isWordOffsetsCacheStale = false;
 
     function invalidateWordOffsets() {
       isWordOffsetsCacheStale = true;
+      activeWordCharSyncIndex = -1;
     }
 
     function updateWordOffsets(fromIndex: number = 0) {
@@ -1899,22 +1975,20 @@ const {
         const el = cachedWordNodes[i];
         if (!el) continue;
         const x = el.offsetLeft;
+        const y = el.offsetTop;
         if (i < wordOffsets.length) {
           wordOffsets[i].x = x;
-          wordOffsets[i].y = 0;
+          wordOffsets[i].y = y;
         } else {
-          wordOffsets.push({ x, y: 0 });
+          wordOffsets.push({ x, y });
         }
       }
-
-      if (cachedWordNodes.length > 0) {
-        const lastEl = cachedWordNodes[cachedWordNodes.length - 1];
-        trackTotalWidth = lastEl.offsetLeft + lastEl.offsetWidth;
+      if (start <= currentWordIndex) {
+        activeWordCharSyncIndex = -1;
       }
     }
 
     let transformRafId: number | null = null;
-    let appliedScrollX = -1;
     let targetCaretX = 0;
     let targetCaretY = 0;
 
@@ -1944,17 +2018,17 @@ const {
     let scrollTransitionTimeout: number | undefined;
     function applyTransforms() {
       transformRafId = null;
-      if (appliedScrollX === targetScrollX) return;
-      appliedScrollX = targetScrollX;
+      if (appliedScrollY === targetScrollY) return;
+      appliedScrollY = targetScrollY;
       if (cachedPrefersReduced) {
         wordsWrapper.style.transition = 'none';
       } else {
-        wordsWrapper.style.transition = 'transform 150ms ease-out';
+        wordsWrapper.style.transition = 'transform 120ms cubic-bezier(0.32, 0.72, 0, 1)';
         if (scrollTransitionTimeout) clearTimeout(scrollTransitionTimeout);
         scrollTransitionTimeout = window.setTimeout(() => {
           wordsWrapper.style.transition = 'none';
           scrollTransitionTimeout = undefined;
-        }, 160);
+        }, 140);
         wordsWrapper.addEventListener(
           'transitionend',
           (e) => {
@@ -1969,10 +2043,7 @@ const {
           { once: true }
         );
       }
-      wordsWrapper.style.transform = `translate3d(-${targetScrollX}px, 0, 0)`;
-      if (wordsViewport) {
-        wordsViewport.classList.toggle('has-scroll-left', targetScrollX > 0);
-      }
+      wordsWrapper.style.transform = `translate3d(0, -${targetScrollY}px, 0)`;
     }
 
     function updateCaretPosition() {
@@ -1984,28 +2055,18 @@ const {
       const wOffset = wordOffsets[currentWordIndex];
       if (!wOffset) return;
 
-      // Fast path: use cached math instead of DOM measurements.
-      // Zero getBoundingClientRect() in the hot path.
-      const charX = wOffset.x + currentInput.length * charWidth - 1.25;
+      syncActiveWordCharMetrics();
 
-      // Current caret position relative to the visible strip
-      const caretX = charX - targetScrollX;
+      const charIdx = currentInput.length;
+      const localCharX = charIdx < activeWordCharLefts.length
+        ? activeWordCharLefts[charIdx]
+        : activeWordEndX;
 
-      const thresholdX = cachedViewportWidth * 0.70;
-      const resetX = cachedViewportWidth * 0.25;
-      const maxScrollX = Math.max(0, trackTotalWidth - cachedViewportWidth + 48);
+      const relativeRow = rowPitch > 0 ? Math.max(0, Math.round((wOffset.y - firstRowY) / rowPitch)) : 0;
+      targetScrollY = relativeRow > 1 ? Math.max(0, wOffset.y - firstRowY - rowPitch) : 0;
 
-      if (caretX > thresholdX) {
-        // Shift once when caret exceeds 70% of strip width: one quick hop (~150ms ease-out)
-        targetScrollX = Math.min(Math.max(0, charX - resetX), maxScrollX);
-      } else if (caretX < resetX && targetScrollX > 0) {
-        // Backspace guard: if caretX falls below resetX, shift back so caret never leaves the strip
-        targetScrollX = Math.max(0, charX - resetX);
-      }
-
-      // Caret walks: caretX = charX - scrollX
-      targetCaretX = Math.max(0, charX - targetScrollX);
-      targetCaretY = caretYOffset;
+      targetCaretX = Math.max(0, wOffset.x + localCharX - 1);
+      targetCaretY = Math.max(0, (wOffset.y - targetScrollY) + caretYOffset);
 
       if ((window as any).__smoothCaretTo) {
         (window as any).__smoothCaretTo(targetCaretX, targetCaretY);
@@ -2013,13 +2074,15 @@ const {
         caretEl.style.transform = `translate3d(${targetCaretX}px, ${targetCaretY}px, 0)`;
       }
 
-      if (appliedScrollX !== targetScrollX && !transformRafId) {
+      if (appliedScrollY !== targetScrollY && !transformRafId) {
         transformRafId = requestAnimationFrame(applyTransforms);
       }
     }
 
     function appendMoreWords(count: number) {
-      const newWords = getRandomWords(count, getSelectedCorpus());
+      const newWords = isExamPreset(currentWordbankName)
+        ? buildPresetWordStream(currentWordbankName, count)
+        : getRandomWords(count, getSelectedCorpus());
       const startIdx = wordsList.length;
       wordsList.push(...newWords);
 
@@ -2028,7 +2091,7 @@ const {
         const wIdx = startIdx + i;
         const word = newWords[i];
         const wordEl = document.createElement("span");
-        wordEl.className = "word inline-flex items-center transition-opacity shrink-0";
+        wordEl.className = "word inline-flex items-center shrink-0";
         wordEl.dataset.wordIndex = String(wIdx);
 
         const charSpans: HTMLElement[] = [];
@@ -2052,22 +2115,15 @@ const {
 
       for (let i = startIdx; i < cachedWordNodes.length; i++) {
         const el = cachedWordNodes[i];
-        wordOffsets.push({ x: el.offsetLeft, y: 0 });
-      }
-      if (cachedWordNodes.length > 0) {
-        const lastEl = cachedWordNodes[cachedWordNodes.length - 1];
-        trackTotalWidth = lastEl.offsetLeft + lastEl.offsetWidth;
+        wordOffsets.push({ x: el.offsetLeft, y: el.offsetTop });
       }
     }
 
     function renderWords() {
       wordsWrapper.innerHTML = "";
       wordsWrapper.style.transform = "translate3d(0, 0, 0)";
-      if (wordsViewport) {
-        wordsViewport.classList.remove("has-scroll-left");
-        if (caretEl.parentElement !== wordsViewport) {
-          wordsViewport.appendChild(caretEl);
-        }
+      if (wordsViewport && caretEl.parentElement !== wordsViewport) {
+        wordsViewport.appendChild(caretEl);
       }
 
       cachedWordNodes = [];
@@ -2075,6 +2131,7 @@ const {
       extraCharNodes = [];
       wordOffsets = [];
       wordInputs = [];
+      activeWordCharSyncIndex = -1;
 
       const fragment = document.createDocumentFragment();
 
@@ -2082,7 +2139,7 @@ const {
         const word = wordsList[wIdx];
         const wordEl = document.createElement("span");
         const isActive = wIdx === currentWordIndex;
-        wordEl.className = `word inline-flex items-center transition-opacity shrink-0 ${isActive ? "active-word" : ""}`;
+        wordEl.className = `word inline-flex items-center shrink-0 ${isActive ? "active-word" : ""}`;
         wordEl.dataset.wordIndex = String(wIdx);
 
         const charSpans: HTMLElement[] = [];
@@ -2104,9 +2161,10 @@ const {
 
       wordsWrapper.appendChild(fragment);
 
+      targetScrollY = 0;
+      appliedScrollY = 0;
       measureLayout();
       isWordOffsetsCacheStale = false;
-      targetScrollX = 0;
       updateCaretPosition();
     }
 
@@ -2145,8 +2203,10 @@ const {
         cancelAnimationFrame(keystrokeRafId);
         keystrokeRafId = null;
       }
+      stopRunReplay();
       pendingKeystrokeEffects = [];
-      appliedScrollX = 0;
+      appliedScrollY = 0;
+      targetScrollY = 0;
       testActive = false;
       testCompleted = false;
       if (testContainer) {
@@ -2204,7 +2264,9 @@ const {
       caretEl.style.display = "";
       caretEl.style.opacity = "0";
       caretEl.classList.remove("caret-idle-blink");
-      targetScrollX = 0;
+      targetScrollY = 0;
+      appliedScrollY = 0;
+      activeWordCharSyncIndex = -1;
       wordsWrapper.style.transition = "none";
       wordsWrapper.style.transform = "translate3d(0, 0, 0)";
       if (currentMode !== "quote" && currentWordbankName !== "quote") {
@@ -2242,6 +2304,7 @@ const {
       emitTyping('typing-start');
       testActive = true;
       testCompleted = false;
+      maybeAutoScroll();
       // Typing started: caret goes solid (remove idle blink)
       if (typeof caretEl !== "undefined" && caretEl) {
         caretEl.classList.remove("caret-idle-blink");
@@ -2522,6 +2585,17 @@ const {
         return;
       }
 
+      const ctxEl = document.getElementById("res-test-context");
+      if (ctxEl) {
+        const modeLabel = currentMode === "time"
+          ? `${targetDuration}s`
+          : currentMode === "words"
+            ? `${targetWordCount} ${t("test.words", lang)}`
+            : currentMode;
+        const corpusOption = wordbankSelect?.selectedOptions?.[0]?.textContent?.trim() || currentWordbankName;
+        ctxEl.textContent = `${modeLabel} · ${corpusOption} · ${lang.toUpperCase()}`;
+      }
+
       const bandEl = document.getElementById("res-band");
       const rankEl = document.getElementById("res-rank-title");
       if (bandEl && activeSummary.rankTitle) {
@@ -2751,6 +2825,99 @@ const {
         }
       }
 
+      // Exam / Career Benchmark Verdict Card (SSC / UK / Mobile presets)
+      const examCard = document.getElementById("exam-verdict-card");
+      if (examCard) {
+        if (isExamPreset(currentWordbankName)) {
+          const preset = EXAM_PRESETS[currentWordbankName];
+          const evalRes = evaluatePresetResult(currentWordbankName, {
+            netWpm: activeSummary.netWpm,
+            accuracy: activeSummary.accuracy,
+            totalKeystrokes: activeSummary.totalKeystrokes,
+            elapsedSeconds: activeSummary.elapsedSeconds,
+            missedWordsCount: (activeSummary.missedWords || []).length,
+            incorrectChars: activeSummary.incorrectChars,
+          });
+          examCard.classList.remove("hidden");
+          const titleEl = document.getElementById("exam-verdict-title");
+          const badgeEl = document.getElementById("exam-verdict-badge");
+          const metricsEl = document.getElementById("exam-verdict-metrics");
+          const caveatEl = document.getElementById("exam-verdict-caveat");
+          if (titleEl) titleEl.textContent = t(preset.labelKey, lang);
+          if (badgeEl) {
+            badgeEl.textContent = evalRes.passed ? t("results.exam_pass", lang) : t("results.exam_practice", lang);
+            badgeEl.className = evalRes.passed
+              ? "text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#1D1D1F]"
+              : "text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-red-500/10 text-red-600 dark:text-[#FF453A]";
+          }
+          if (metricsEl) {
+            const items: Array<{ label: string; value: string }> = [
+              { label: t("results.exam_kdph", lang), value: evalRes.kdph.toLocaleString() },
+              { label: t("results.net_speed", lang), value: `${evalRes.netWpm} WPM` },
+              { label: t("results.accuracy", lang), value: `${evalRes.accuracy}%` },
+              evalRes.scoringKind === "ssc"
+                ? { label: t("results.exam_ssc_mistakes", lang), value: `${evalRes.fullMistakes}F / ${evalRes.halfMistakes}H` }
+                : { label: t("results.exam_target", lang), value: `${preset.targetWpm}+ WPM / ${preset.minAccuracy}%` },
+            ];
+            metricsEl.innerHTML = items.map(it =>
+              `<div class="p-2.5 rounded-xl bg-[#FAFAFA] dark:bg-white/5 border border-[#E5E5E5]/60 dark:border-white/10"><div class="text-[10px] uppercase tracking-wider text-[#6E6E73] dark:text-[#A1A1A6]">${it.label}</div><div class="text-sm font-bold text-[#1D1D1F] dark:text-[#F5F5F7] mt-0.5">${it.value}</div></div>`
+            ).join("");
+          }
+          if (caveatEl) {
+            caveatEl.textContent = `${t(preset.descKey, lang)} ${t("results.exam_caveat", lang)}`;
+          }
+        } else {
+          examCard.classList.add("hidden");
+        }
+      }
+
+      // Live Run Replay Card
+      const replayCard = document.getElementById("run-replay-card");
+      const replayBtn = document.getElementById("btn-replay-run");
+      const replayViewport = document.getElementById("replay-viewport");
+      const replayStatus = document.getElementById("replay-status-text");
+      const replayBtnLabel = document.getElementById("replay-btn-label");
+      const log = activeSummary.keystrokeLog || [];
+      if (replayCard && replayBtn && replayViewport && replayBtnLabel) {
+        if (log.length >= 3) {
+          replayCard.classList.remove("hidden");
+          stopRunReplay();
+          replayBtn.onclick = () => {
+            if (replayTimers.length > 0) {
+              stopRunReplay();
+              return;
+            }
+            replayViewport.classList.remove("hidden");
+            replayViewport.innerHTML = "";
+            replayBtnLabel.textContent = t("results.replay_stop", lang);
+            const tStart = log[0].timestamp;
+            const totalElapsed = Math.max(0.1, (log[log.length - 1].timestamp - tStart) / 1000);
+            for (let i = 0; i < log.length; i++) {
+              const entry = log[i];
+              const delay = Math.min(20000, Math.max(0, entry.timestamp - tStart));
+              const tid = window.setTimeout(() => {
+                const sp = document.createElement("span");
+                sp.textContent = entry.char;
+                sp.className = entry.isCorrect ? "char-correct" : "char-error";
+                replayViewport.appendChild(sp);
+                replayViewport.scrollTop = replayViewport.scrollHeight;
+                if (replayStatus) {
+                  const sec = ((entry.timestamp - tStart) / 1000).toFixed(1);
+                  replayStatus.textContent = `${sec}s / ${totalElapsed.toFixed(1)}s`;
+                }
+                if (i === log.length - 1) {
+                  replayTimers = [];
+                  replayBtnLabel.textContent = t("results.replay_play", lang);
+                }
+              }, delay);
+              replayTimers.push(tid);
+            }
+          };
+        } else {
+          replayCard.classList.add("hidden");
+        }
+      }
+
       // Personal best banner
       const pb = getPersonalBest();
       const isNewBest = pb.totalTests <= 1 || activeSummary.netWpm >= pb.highestWpm;
@@ -2874,17 +3041,28 @@ const {
         const resXpTextEl = document.getElementById("res-xp-text");
         if (resXpTextEl) countUp(resXpTextEl, psych.xpGained, { duration: 800, prefix: "+", suffix: " XP" });
         document.getElementById("res-daily")!.textContent = `${daily.done}/${daily.goal}`;
+        const pbKey = isExamPreset(currentWordbankName)
+          ? currentWordbankName
+          : currentMode === "time"
+            ? `time-${targetDuration}`
+            : currentMode === "words"
+              ? `words-${targetWordCount}`
+              : currentMode;
+        const modePb = recordModePb(pbKey, summary.netWpm, summary.totalKeystrokes);
         const nudge = document.getElementById("res-psych-nudge");
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (psych.isNewPb) {
+        if (psych.isNewPb || modePb.isNewPb) {
           if (nudge) nudge.classList.remove("hidden");
-          if (nudge) nudge.innerHTML = `<span class="inline-flex items-center px-3 py-1 rounded-full bg-[#0072F5]/10 text-[#004FC4] dark:bg-[#0072F5]/20 dark:text-[#70B4FF] text-xs font-bold">${t("results.new_best")}</span>`;
+          if (nudge) nudge.innerHTML = `<span class="inline-flex items-center px-3 py-1 rounded-full bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#1D1D1F] text-xs font-bold">${t("results.new_best")}</span>`;
           if (!reduceMotion) {
             resNetWpmEl.animate(
               [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }],
               { duration: 300, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }
             );
           }
+        } else if (modePb.gap !== null && modePb.pb > 0) {
+          if (nudge) nudge.classList.remove("hidden");
+          if (nudge) nudge.innerHTML = `<span class="text-[#6E6E73] dark:text-[#A1A1A6]">${t("results.pb_gap_goal", undefined, { gap: modePb.gap, pb: Math.round(modePb.pb) })}</span>`;
         } else if (psych.nearMiss !== null) {
           if (nudge) nudge.classList.remove("hidden");
           if (nudge) nudge.innerHTML = `<span class="text-[#6E6E73] dark:text-[#A1A1A6]">${t("results.near_miss", undefined, { wpm: psych.nearMiss })}</span>`;
@@ -2966,9 +3144,12 @@ const {
       })();
 
       resultsPanel.classList.remove("hidden");
-      // Natural scroll to results
+      // Smoothly bring results into view only when outside the optimal reading band
       safeSetTimeout(() => {
-        resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        const rr = resultsPanel.getBoundingClientRect();
+        if (rr.top < 72 || rr.top > window.innerHeight * 0.6) {
+          resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }, 100);
     }
     (window as any).__showTestResults = showResults;
@@ -3045,7 +3226,7 @@ const {
       const instantAreaPath = instantPathData + (chartPoints.length > 0 ? ` L ${chartPoints[chartPoints.length - 1].x},${height - pb} L ${pl},${height - pb} Z` : "");
 
       const isDark = document.documentElement.classList.contains("dark");
-      const strokeColor = "#0072F5";
+      const strokeColor = isDark ? "#F5F5F7" : "#1D1D1F";
       const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
       const dotBg = isDark ? "#1D1D1F" : "#FAFAFA";
       const labelColor = isDark ? "#A1A1A6" : "#6E6E73";
@@ -3095,10 +3276,13 @@ const {
       // Average Line
       const avgY = pt + plotH - ((avgWpm / roundedMax) * plotH);
       const labelAvgY = avgY < pt + 10 ? avgY + 22 : avgY - 16;
+      const pillBg = isDark ? "#1D1D1F" : "#FFFFFF";
+      const peakPillBg = isDark ? "#F5F5F7" : "#1D1D1F";
+      const peakPillText = isDark ? "#1D1D1F" : "#FFFFFF";
       gridHtml += `<line x1="${pl}" y1="${avgY}" x2="${width - pr}" y2="${avgY}" stroke="${labelColor}" stroke-dasharray="4 4" stroke-width="1" opacity="0.4" />`;
       const avgLabelText = t("results.chart_avg", { wpm: avgWpm });
       const avgEstW = avgLabelText.length * 5.5 + 12;
-      labelHtml += `<g id="chart-avg-pill"><rect id="chart-avg-pill-bg" x="${width - pr - avgEstW}" y="${labelAvgY - 12}" width="${avgEstW}" height="17" rx="8" fill="#000" fill-opacity="0.7" stroke="${labelColor}" stroke-opacity="0.35" /><text id="chart-avg-label" x="${width - pr}" y="${labelAvgY}" fill="${labelColor}" font-size="9" font-family="'Geist Variable', system-ui, sans-serif" style="font-variant-numeric: tabular-nums;" text-anchor="end">${avgLabelText}</text></g>`;
+      labelHtml += `<g id="chart-avg-pill"><rect id="chart-avg-pill-bg" x="${width - pr - avgEstW}" y="${labelAvgY - 12}" width="${avgEstW}" height="17" rx="8" fill="${pillBg}" fill-opacity="0.9" stroke="${labelColor}" stroke-opacity="0.35" /><text id="chart-avg-label" x="${width - pr - 6}" y="${labelAvgY}" fill="${labelColor}" font-size="9" font-family="'Geist Variable', system-ui, sans-serif" style="font-variant-numeric: tabular-nums;" text-anchor="end">${avgLabelText}</text></g>`;
 
       // Peak Marker (true instantaneous peak)
       let peakPt = chartPoints[0];
@@ -3126,7 +3310,7 @@ const {
       if (peakAnchor === "start") peakRectX = peakX;
       else if (peakAnchor === "end") peakRectX = peakX - peakEstW;
       const peakRectY = peakY - 13;
-      labelHtml += `<g id="chart-peak-pill"><rect id="chart-peak-pill-bg" x="${peakRectX}" y="${peakRectY}" width="${peakEstW}" height="${peakEstH}" rx="9" fill="#000" fill-opacity="0.78" stroke="${strokeColor}" stroke-opacity="0.45" /><text id="chart-peak-label" x="${peakX}" y="${peakY}" fill="${strokeColor}" font-size="9" font-weight="bold" font-family="'Geist Variable', system-ui, sans-serif" style="font-variant-numeric: tabular-nums;" text-anchor="${peakAnchor}">${peakLabelText}</text></g>`;
+      labelHtml += `<g id="chart-peak-pill"><rect id="chart-peak-pill-bg" x="${peakRectX}" y="${peakRectY}" width="${peakEstW}" height="${peakEstH}" rx="9" fill="${peakPillBg}" fill-opacity="0.94" stroke="${strokeColor}" stroke-opacity="0.25" /><text id="chart-peak-label" x="${peakX}" y="${peakY}" fill="${peakPillText}" font-size="9" font-weight="bold" font-family="'Geist Variable', system-ui, sans-serif" style="font-variant-numeric: tabular-nums;" text-anchor="${peakAnchor}">${peakLabelText}</text></g>`;
       
       const endPt = chartPoints[chartPoints.length - 1];
       if (peakPt !== endPt) {
@@ -3177,7 +3361,7 @@ const {
         try { targetInput?.focus(); } catch {}
       }
       targetPrompt?.classList.add("opacity-0", "pointer-events-none");
-      targetDisplay?.classList.add("!border-[#0072F5]/30");
+      targetDisplay?.classList.add("!border-[#0072F5]/40");
       if (targetCaret) {
         targetCaret.style.display = "";
         targetCaret.style.opacity = "1";
@@ -3192,7 +3376,7 @@ const {
     function blurTyping() {
       if (testCompleted) return;
       focusPrompt.classList.remove("opacity-0", "pointer-events-none");
-      typingDisplay.classList.remove("!border-[#0072F5]/30");
+      typingDisplay.classList.remove("!border-[#0072F5]/40");
       caretEl.style.opacity = "0";
     }
 
@@ -3230,7 +3414,6 @@ const {
 
     function handleCharacterInput(char: string) {
       if (testCompleted) return;
-      maybeAutoScroll();
       if (!testActive) startTest();
       const nowInput = performance.now();
       const deltaMs = lastCharInputTime > 0 ? (nowInput - lastCharInputTime) : 0;
@@ -3298,7 +3481,7 @@ const {
         hiddenInput.value = "";
 
         // Guardrail 2: Preserve on-demand word appending for timed modes
-        if (currentMode === "time" && wordsList.length - currentWordIndex < 35) {
+        if (currentMode === "time" && wordsList.length - currentWordIndex < 45) {
           appendMoreWords(50);
         }
 
@@ -3327,13 +3510,15 @@ const {
           const cached = wordOffsets[currentWordIndex];
           if (liveWordEl && cached) {
             const dx = Math.abs(liveWordEl.offsetLeft - cached.x);
-            if (dx > 1) {
+            const dy = Math.abs(liveWordEl.offsetTop - cached.y);
+            if (dx > 1 || dy > 1) {
               updateWordOffsets(currentWordIndex);
             }
           } else if (liveWordEl && !cached) {
             updateWordOffsets(currentWordIndex);
           }
         }
+        activeWordCharSyncIndex = -1;
         updateCaretPosition();
         scheduleKeystrokeEffect(() => dispatchNextChar());
         return;
@@ -3409,13 +3594,14 @@ const {
             extraCharNodes[currentWordIndex].push(extraSpan);
           }
           updateWordOffsets(currentWordIndex);
+          activeWordCharSyncIndex = -1;
         }
       }
 
       updateCaretPosition();
       scheduleKeystrokeEffect(() => dispatchNextChar());
 
-      if ((currentMode === "quote" || currentMode === "classics") && currentWordIndex === wordsList.length - 1 && currentInput === targetWord) {
+      if ((currentMode === "quote" || currentMode === "classics" || currentMode === "words") && currentWordIndex === wordsList.length - 1 && currentInput === targetWord) {
         wordInputs[currentWordIndex] = currentInput;
         finishTest();
       }
@@ -3437,6 +3623,7 @@ const {
             const extraSpan = extras.pop();
             extraSpan?.remove();
             updateWordOffsets(currentWordIndex);
+            activeWordCharSyncIndex = -1;
           }
         } else {
           const chars = cachedCharNodes[currentWordIndex];
@@ -3640,6 +3827,8 @@ const {
         return;
       }
 
+      if (e.isComposing || e.key === "Process") return;
+
       if (
         !testCompleted &&
         e.key.length === 1 &&
@@ -3660,10 +3849,9 @@ const {
           e.preventDefault();
           handleCharacterInput(" ");
         }
-        // Fast path: handle regular characters directly in keydown to bypass
-        // the slow hidden-input event path (which was causing 88-112ms lag).
+        // Fast path: handle regular characters (including key #1!) directly in keydown
+        // so the very first keystroke starts the test immediately in the same frame.
         if (
-          testActive &&
           !testCompleted &&
           e.key.length === 1 &&
           !e.ctrlKey &&
@@ -3907,6 +4095,7 @@ const {
 
         if (mode !== "custom") {
           resetTest();
+          focusTyping();
         }
       });
     });
@@ -3916,6 +4105,7 @@ const {
       customTextContainer.classList.remove("flex");
       typingSurfaceWrapper.classList.remove("hidden");
       resetTest();
+      focusTyping();
     });
 
     const segControl = timeOptions.querySelector(".seg");
@@ -3927,6 +4117,7 @@ const {
         if (target && target.value) {
           targetDuration = parseInt(target.value, 10);
           resetTest();
+          focusTyping();
         }
       });
     }
@@ -3956,6 +4147,7 @@ const {
           10,
         );
         resetTest();
+        focusTyping();
       });
     });
 
@@ -3982,6 +4174,7 @@ const {
           10,
         );
         resetTest();
+        focusTyping();
       });
     });
 
@@ -4006,12 +4199,46 @@ const {
       }, 90);
     }
 
+    let replayTimers: number[] = [];
+    function stopRunReplay() {
+      for (let i = 0; i < replayTimers.length; i++) {
+        clearTimeout(replayTimers[i]);
+      }
+      replayTimers = [];
+      const btnLabel = document.getElementById("replay-btn-label");
+      if (btnLabel) btnLabel.textContent = t("results.replay_play");
+    }
+
     wordbankSelect.addEventListener("change", () => {
       crossfadeWords(() => {
         currentWordbankName = wordbankSelect.value;
         customMistakeWords = null;
+        if (isExamPreset(currentWordbankName)) {
+          const preset = EXAM_PRESETS[currentWordbankName];
+          currentMode = "time";
+          targetDuration = preset.durationSeconds;
+          modeBtns.forEach((b) => {
+            const isTime = (b as HTMLElement).dataset.modeBtn === "time";
+            b.classList.toggle("active-mode-btn", isTime);
+            b.classList.toggle("!text-white", isTime);
+            b.classList.toggle("dark:!text-black", isTime);
+            b.classList.toggle("font-semibold", isTime);
+            b.classList.toggle("font-medium", !isTime);
+            b.classList.toggle("text-[#6E6E73]", !isTime);
+            b.classList.toggle("dark:text-[#A1A1A6]", !isTime);
+            if (isTime) moveTabSlider(b as HTMLElement);
+          });
+          timeOptions.classList.remove("hidden");
+          timeOptions.classList.add("flex");
+          wordsOptions.classList.add("hidden");
+          wordsOptions.classList.remove("flex");
+          customTextContainer.classList.add("hidden");
+          customTextContainer.classList.remove("flex");
+          typingSurfaceWrapper.classList.remove("hidden");
+        }
         updateTierControlAvailability();
         resetTest();
+        focusTyping();
       });
     });
 
@@ -4359,6 +4586,8 @@ const {
       if (selectedTheme !== "default") {
         container.classList.add(selectedTheme);
       }
+      onLayoutChange();
+      requestAnimationFrame(onLayoutChange);
     });
 
     const defaultModeBtn = document.querySelector(
@@ -4608,6 +4837,10 @@ const {
 
     resetTest();
     // Auto-focus on load so user can start typing immediately
+    if (container.dataset.autoFocus === "true") {
+      focusTyping();
+      requestAnimationFrame(() => focusTyping());
+    }
     safeSetTimeout(() => focusTyping(), 50);
 
     const cleanup = () => {
@@ -4622,6 +4855,7 @@ const {
       if (resizeObserver) {
         resizeObserver.disconnect();
       }
+      stopRunReplay();
       __activeTimeouts.forEach(clearTimeout);
     };
     (window as any).__typingEngineCleanup = cleanup;
@@ -4918,16 +5152,27 @@ const {
         if (revertMs) moodTimer = setTimeout(function(){ setMood('m-slow'); }, revertMs);
       }
 
+      var lastTapAt = 0;
       function tap() {
         if (!enabled || reduceMotion) return;
+        var now = performance.now();
+        if (now - lastTapAt < 16) return;
+        lastTapAt = now;
         if (current !== 'm-typing') setMood('m-typing');
         if (idleTimer) clearTimeout(idleTimer);
         idleTimer = setTimeout(function(){ if (current === 'm-typing') setMood('m-slow'); }, 1600);
         var el = useFallback ? fallbackImg : vid;
-        if (!el) return;
-        el.classList.remove('m-tap');
-        void el.offsetWidth;
-        el.classList.add('m-tap');
+        if (!el || el.style.display === 'none') return;
+        if (typeof el.animate === 'function') {
+          el.animate(
+            [
+              { transform: 'translateY(-7px) scale(1.04)' },
+              { transform: 'translateY(5px) scale(.98)' },
+              { transform: 'translateY(-7px) scale(1.04)' }
+            ],
+            { duration: 100, easing: 'ease-out' }
+          );
+        }
       }
 
       window.addEventListener('typing-key-result', function(e: Event) {

@@ -98,6 +98,8 @@ export interface TestResult {
   mode: string;
   isNewPb: boolean;
   nearMiss: number | null; // WPM gap if within 5% of PB but not PB
+  prevPb: number;
+  nextGoalGap: number | null; // WPM needed to beat existing PB in this mode
   xpGained: number;
   streak: number;
   streakExtended: boolean;
@@ -112,7 +114,7 @@ export function recordTest(wpm: number, accuracy: number, mode: string, keystrok
   if (keystrokes === 0) {
     return {
       wpm, accuracy, mode,
-      isNewPb: false, nearMiss: null, xpGained: 0,
+      isNewPb: false, nearMiss: null, prevPb: s.pbs[mode] || 0, nextGoalGap: null, xpGained: 0,
       streak: s.streak, streakExtended: false,
       dailyCount: s.dailyTests[todayKey()] || 0,
       newAchievements: [],
@@ -123,6 +125,8 @@ export function recordTest(wpm: number, accuracy: number, mode: string, keystrok
     wpm, accuracy, mode,
     isNewPb: false,
     nearMiss: null,
+    prevPb: s.pbs[mode] || 0,
+    nextGoalGap: null,
     xpGained: 0,
     streak: s.streak,
     streakExtended: false,
@@ -158,11 +162,15 @@ export function recordTest(wpm: number, accuracy: number, mode: string, keystrok
 
   // ── Personal best ──
   const prevPb = s.pbs[mode] || 0;
+  result.prevPb = prevPb;
   if (wpm > prevPb && wpm > 0) {
     s.pbs[mode] = Math.round(wpm * 10) / 10;
     result.isNewPb = true;
   } else if (prevPb > 0 && wpm > 0) {
     const gap = prevPb - wpm;
+    if (gap > 0) {
+      result.nextGoalGap = Math.max(1, Math.ceil(gap));
+    }
     // Near-miss nudge: within 5% (dopamine reward-prediction-error, honest only)
     if (gap > 0 && gap / prevPb <= 0.05) {
       result.nearMiss = Math.round(gap * 10) / 10;
@@ -210,6 +218,22 @@ export function recordTest(wpm: number, accuracy: number, mode: string, keystrok
 export function getDailyProgress(): { done: number; goal: number } {
   const s = loadProgress();
   return { done: s.dailyTests[todayKey()] || 0, goal: DAILY_GOAL };
+}
+
+export function recordModePb(modeKey: string, wpm: number, keystrokes: number = -1): { pb: number; isNewPb: boolean; gap: number | null } {
+  const s = loadProgress();
+  const prevPb = s.pbs[modeKey] || 0;
+  if (keystrokes === 0 || wpm <= 0) {
+    return { pb: prevPb, isNewPb: false, gap: prevPb > 0 && wpm > 0 ? Math.max(1, Math.ceil(prevPb - wpm)) : null };
+  }
+  if (wpm > prevPb) {
+    const rounded = Math.round(wpm * 10) / 10;
+    s.pbs[modeKey] = rounded;
+    saveProgress(s);
+    return { pb: rounded, isNewPb: prevPb > 0, gap: null };
+  }
+  const diff = prevPb - wpm;
+  return { pb: prevPb, isNewPb: false, gap: diff > 0 ? Math.max(1, Math.ceil(diff)) : null };
 }
 
 export { LEVELS };

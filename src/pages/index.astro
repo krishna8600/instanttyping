@@ -9,8 +9,8 @@ import DailyQuoteCard from '../components/DailyQuoteCard.astro';
 
 const faqs = [
   {
-    question: "How is Words Per Minute (WPM) calculated on Instant Typing?",
-    answer: "Following standard international typing measurement guidelines, one word is defined as exactly five keystrokes (including letters, spaces, and punctuation). Net WPM is calculated as: (Correct Keystrokes / 5) divided by the time elapsed in minutes. This ensures an objective and standardized measurement regardless of vocabulary complexity.",
+    question: "How quickly do I get my typing speed and accuracy results?",
+    answer: "Your live WPM and accuracy update with every keystroke, and your full breakdown appears the instant the timer ends—showing Net WPM, accuracy percentage, consistency, and your slowest keys.",
     questionKey: "faq.idx.q1",
     answerKey: "faq.idx.a1"
   },
@@ -51,8 +51,8 @@ const faqs = [
     answerKey: "faq.idx.a12"
   },
   {
-    question: "What is the difference between Raw WPM and Net WPM?",
-    answer: "Raw WPM (Gross WPM) represents the total number of keystrokes typed divided by 5 per minute, regardless of whether characters were correct or incorrect. Net WPM only counts correctly typed characters. Net WPM is the true metric used in professional assessments because typos decrease productivity.",
+    question: "Why does slowing down often increase my final typing score?",
+    answer: "Typing cleanly with fewer mistakes eliminates repeated pauses to fix typos and keeps your rhythm steady, so aiming for 98%+ accuracy usually produces a higher final score than rushing ahead with errors.",
     questionKey: "faq.idx.q3",
     answerKey: "faq.idx.a3"
   },
@@ -101,7 +101,7 @@ const faqs = [
         </span>
       </div>
       <p class="text-sm text-ds-text-secondary mb-3 leading-snug" data-i18n="index.hero_subheading">Typing tests for people who hate typing tests. No signup. No ads while you type. Your score in seconds.</p>
-      <div class="mb-4">
+      <div class="mb-4 flex flex-wrap items-center gap-3">
         <a
           href="/wpm-calculator/"
           class="wpm-calc-pill w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7] shadow-sm transition-all duration-150 hover:border-[#0072F5] hover:text-[#0072F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black cursor-pointer"
@@ -130,6 +130,12 @@ const faqs = [
             <line x1="8" y1="10" x2="8" y2="10.01"></line>
           </svg>
           <span class="truncate" data-i18n="index.wpm_calculator_btn">WPM Calculator</span>
+        </a>
+        <a
+          href="/typing-test-for-beginners/"
+          class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7] shadow-sm transition-all duration-150 hover:border-[#0072F5] hover:text-[#0072F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black cursor-pointer"
+        >
+          <span class="truncate" data-i18n="index.learn_zero_btn">Learn from zero</span>
         </a>
       </div>
  <TypingEngine
@@ -260,6 +266,9 @@ const faqs = [
       </h2>
       <p class="font-normal text-pretty text-sm leading-relaxed text-ds-text-secondary max-w-3xl">
         <span data-i18n="index.avg_speed_desc">The average typing speed for adults is roughly 40 words per minute (WPM), with regular computer users typically sustaining 50 WPM. Looking at average typing speed by age, younger typists and students often reach 50–60 WPM, while experienced office professionals maintain 65 to 80+ WPM with 95%+ accuracy. Taking an average typing speed test helps establish your baseline and reveals whether your fingers are keeping up with your thoughts.</span>
+      </p>
+      <p class="font-normal text-pretty text-sm leading-relaxed text-ds-text-secondary max-w-3xl">
+        <span data-i18n="index.cluster_link_1">Compare benchmarks by age and career in our </span><a href="/average-typing-speed/" class="text-[#0072F5] hover:underline font-medium" data-i18n="index.cluster_link_avg">average typing speed guide</a><span data-i18n="index.cluster_link_2">, check your raw score in the </span><a href="/wpm-calculator/" class="text-[#0072F5] hover:underline font-medium" data-i18n="index.cluster_link_calc">WPM calculator</a><span data-i18n="index.cluster_link_3">, or test workplace stamina with our </span><a href="/3-minute-typing-test/" class="text-[#0072F5] hover:underline font-medium" data-i18n="index.cluster_link_3min">3-minute typing test</a><span data-i18n="index.cluster_link_4">.</span>
       </p>
     </div>
 

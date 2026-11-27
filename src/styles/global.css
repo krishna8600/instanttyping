@@ -231,42 +231,59 @@ html.dark .btn-secondary:hover {
 
 .char-untyped,
 .char-pending {
-  color: var(--text-primary);
+  color: #8E8E93;
   font-weight: 500;
   font-variation-settings: 'wght' 500;
-  opacity: 0.68;
+}
+
+html.dark .char-untyped,
+html.dark .char-pending {
+  color: #6E6E73;
 }
 
 .char-correct {
-  color: var(--text-primary);
+  color: #1D1D1F;
   font-weight: 500;
   font-variation-settings: 'wght' 500;
-  opacity: 1;
 }
 
-.char-error,
-.char-extra {
-  color: var(--danger, #ff453a);
+html.dark .char-correct {
+  color: #F5F5F7;
+}
+
+.char-error {
+  color: #DC2626;
   background-color: transparent;
-  opacity: 1;
 }
 
-/* Caret */
+html.dark .char-error {
+  color: #FF453A;
+}
+
+.char-extra {
+  color: #991B1B;
+  background-color: transparent;
+}
+
+html.dark .char-extra {
+  color: #FF6961;
+}
+
+/* Caret — monochrome thin bar; blinks only while idle via .caret-idle-blink */
 .typing-caret {
-  background: #0072F5 !important;
+  background: #1D1D1F;
   width: 2px !important;
   height: 1.25em;
   margin: 0 1px 0 0 !important;
   border-radius: 1px;
   will-change: transform, opacity;
-  transition: opacity 150ms ease-in-out;
+  transition: opacity 120ms ease-out;
   pointer-events: none;
   z-index: 10;
 }
 
-/* Idle blink, Google-Docs style — only while the test is focused */
-#typing-display:focus-within .typing-caret {
-  animation: caret-blink 1.1s ease-in-out infinite;
+html.dark .typing-caret {
+  background: #F5F5F7;
 }
 
 
@@ -295,48 +312,18 @@ html.dark .btn-secondary:hover {
 #words-viewport {
   position: relative;
   overflow: hidden;
-  white-space: nowrap;
+  contain: layout style paint;
 }
 
-#words-viewport::before,
-#words-viewport::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 48px;
-  pointer-events: none;
-  z-index: 5;
-  will-change: opacity;
-}
-
-#words-viewport::before {
-  left: 0;
-  opacity: 0;
-  background: linear-gradient(to right, var(--typing-fade-color, #ffffff), transparent);
-  transition: opacity 150ms ease-out;
-}
-
-#words-viewport.has-scroll-left::before {
-  opacity: 1;
-}
-
-#words-viewport::after {
-  right: 0;
-  opacity: 1;
-  background: linear-gradient(to left, var(--typing-fade-color, #ffffff), transparent);
-}
-
-@media (max-width: 640px) {
-  #words-viewport::before,
-  #words-viewport::after {
-    width: 28px;
-  }
+#metrics-strip {
+  contain: layout style;
 }
 
 #words-wrapper {
-  display: inline-flex;
-  white-space: nowrap;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -346,18 +333,23 @@ html.dark .btn-secondary:hover {
 }
 
 .word {
+  position: relative;
   content-visibility: visible;
   white-space: nowrap;
   flex-shrink: 0;
+  border-bottom: 1.5px solid transparent;
 }
 
 .word.active-word {
   content-visibility: visible;
 }
 
-.word.word-has-error {
-  /* No wavy underline — error letters are red via .char-error color.
-     Monkeytype-style: clean, no decoration. */
+.word.word-completed.word-has-error {
+  border-bottom-color: rgba(220, 38, 38, 0.55);
+}
+
+html.dark .word.word-completed.word-has-error {
+  border-bottom-color: rgba(255, 69, 58, 0.65);
 }
 
 /* Table */
@@ -741,8 +733,7 @@ html.dark select option {
 }
 
 #typing-test-container.theme-cyberpunk #focus-prompt {
-  background: rgba(10, 10, 18, 0.7) !important;
-  backdrop-filter: blur(4px);
+  background: rgba(10, 10, 18, 0.78) !important;
 }
 
 #typing-test-container.theme-cyberpunk #focus-prompt>div {
@@ -826,8 +817,7 @@ html.dark select option {
 }
 
 #typing-test-container.theme-gradient #focus-prompt {
-  background: rgba(10, 22, 40, 0.6) !important;
-  backdrop-filter: blur(4px);
+  background: rgba(10, 22, 40, 0.72) !important;
 }
 
 #typing-test-container.theme-gradient #focus-prompt>div {

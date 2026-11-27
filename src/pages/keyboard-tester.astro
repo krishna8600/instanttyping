@@ -6,23 +6,33 @@ import Icon from '../components/Icon.astro';
 const faqs = [
   {
     question: "How does an online keyboard tester work?",
-    answer: "The tester listens to browser keyboard events (keydown and keyup) and checks the exact physical code sent by your keyboard controller. When a key is detected, its virtual keycap lights up, confirming that the mechanical switch, membrane trace, and USB controller are functioning properly."
+    answer: "The tester listens to browser keyboard events (keydown and keyup) and checks the exact physical code sent by your keyboard controller. When a key is detected, its virtual keycap lights up, confirming that the mechanical switch, membrane trace, and USB controller are functioning properly.",
+    questionKey: "faq.kt.q1",
+    answerKey: "faq.kt.a1"
   },
   {
     question: "What is a 'dead key' and why does it appear on the test?",
-    answer: "A dead key is a special modifier key on international keyboard layouts (such as accents like `´`, `^`, or `~`) that does not output a character immediately. Instead, it waits for the next keystroke to compose a combined accented character (like á or ê). Our tester detects dead key events and confirms your keyboard correctly sends the composition signal."
+    answer: "A dead key is a special modifier key on international keyboard layouts (such as accents like `´`, `^`, or `~`) that does not output a character immediately. Instead, it waits for the next keystroke to compose a combined accented character (like á or ê). Our tester detects dead key events and confirms your keyboard correctly sends the composition signal.",
+    questionKey: "faq.kt.q2",
+    answerKey: "faq.kt.a2"
   },
   {
     question: "What is keyboard ghosting and how do I test for it?",
-    answer: "Ghosting occurs when certain combinations of keys fail to register or cause unpressed keys to trigger simultaneously due to shared matrix wiring. You can test your keyboard's key rollover by pressing 3 or more keys at the same time (e.g. W, A, S, D, and Shift) and verifying they all illuminate together in the live inspector."
+    answer: "Ghosting occurs when certain combinations of keys fail to register or cause unpressed keys to trigger simultaneously due to shared matrix wiring. You can test your keyboard's key rollover by pressing 3 or more keys at the same time (e.g. W, A, S, D, and Shift) and verifying they all illuminate together in the live inspector.",
+    questionKey: "faq.kt.q3",
+    answerKey: "faq.kt.a3"
   },
   {
     question: "Why do keys like Fn or Print Screen sometimes not light up in browsers?",
-    answer: "The Fn key is typically handled entirely at the hardware or BIOS firmware level on laptops and never sends a scan code to the operating system or browser. Keys like Print Screen or Sleep may also be intercepted directly by your operating system window manager before the browser receives the event."
+    answer: "The Fn key is typically handled entirely at the hardware or BIOS firmware level on laptops and never sends a scan code to the operating system or browser. Keys like Print Screen or Sleep may also be intercepted directly by your operating system window manager before the browser receives the event.",
+    questionKey: "faq.kt.q4",
+    answerKey: "faq.kt.a4"
   },
   {
     question: "How can I fix a sticky or unresponsive keyboard key?",
-    answer: "If a key fails to light up, test it multiple times to check for intermittent chattering. For mechanical keyboards, remove the keycap and clean dust or debris with compressed air, or test the hot-swap switch. For membrane laptops, ensure the scissor clip beneath the key is clean and free of sticky residue."
+    answer: "If a key fails to light up, test it multiple times to check for intermittent chattering. For mechanical keyboards, remove the keycap and clean dust or debris with compressed air, or test the hot-swap switch. For membrane laptops, ensure the scissor clip beneath the key is clean and free of sticky residue.",
+    questionKey: "faq.kt.q5",
+    answerKey: "faq.kt.a5"
   }
 ];
 ---
@@ -37,12 +47,12 @@ const faqs = [
     <div class="space-y-3 text-center sm:text-left">
       <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-neutral-100 dark:bg-white/10 text-[var(--text-secondary)] border border-[var(--border)]">
         <Icon name="keyboard" class="w-3.5 h-3.5" />
-        <span>Free Diagnostic Tool</span>
+        <span data-i18n="kt.badge">Free Diagnostic Tool</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)]" data-i18n="kt.h1">
         Keyboard Tester
       </h1>
-      <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed" data-i18n="kt.intro">
         Press any key on your physical keyboard to verify switch response, test multi-key rollover, and detect dead combining keys. Instant, private, and runs entirely in your browser.
       </p>
     </div>
@@ -50,7 +60,7 @@ const faqs = [
     <!-- Live Telemetry Bar -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
       <div class="p-3.5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] shadow-sm flex flex-col justify-between">
-        <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">Keys Tested</span>
+        <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]" data-i18n="kt.stat_tested">Keys Tested</span>
         <div class="flex items-baseline gap-2 mt-1">
           <span id="stat-tested-count" class="text-2xl font-semibold text-[var(--text-primary)]">0</span>
           <span id="stat-tested-total" class="text-xs text-[var(--text-secondary)] font-mono">/ 68</span>
@@ -58,7 +68,7 @@ const faqs = [
       </div>
 
       <div class="p-3.5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] shadow-sm flex flex-col justify-between">
-        <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">Keys Down</span>
+        <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]" data-i18n="kt.stat_down">Keys Down</span>
         <div class="flex items-baseline gap-2 mt-1">
           <span id="stat-active-keys" class="text-2xl font-semibold text-[var(--text-primary)]">0</span>
           <span id="stat-peak-keys" class="text-xs text-[var(--text-secondary)] font-mono">peak: 0</span>
@@ -66,19 +76,20 @@ const faqs = [
       </div>
 
       <div class="p-3.5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] shadow-sm flex flex-col justify-between">
-        <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">Last Key Code</span>
+        <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]" data-i18n="kt.stat_last">Last Key Code</span>
         <div class="mt-1">
-          <span id="stat-last-code" class="text-sm sm:text-base font-mono font-medium text-[var(--text-primary)] truncate block">None</span>
+          <span id="stat-last-code" class="text-sm sm:text-base font-mono font-medium text-[var(--text-primary)] truncate block" data-i18n="kt.none">None</span>
         </div>
       </div>
 
       <div class="p-3.5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] shadow-sm flex flex-col justify-between">
-        <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">Actions</span>
+        <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]" data-i18n="kt.stat_actions">Actions</span>
         <div class="flex items-center gap-2 mt-1">
           <button
             type="button"
             id="btn-reset-tester"
             class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-neutral-50 dark:bg-white/5 hover:bg-neutral-100 dark:hover:bg-white/10 text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer w-full text-center"
+            data-i18n="kt.reset"
           >
             Reset Test
           </button>
@@ -90,9 +101,9 @@ const faqs = [
     <div id="dead-key-banner" class="hidden p-3.5 rounded-xl border border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 text-xs sm:text-sm flex items-center justify-between gap-3">
       <div class="flex items-center gap-2">
         <Icon name="info" class="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
-        <span id="dead-key-text">Dead key detected: waiting for next keystroke to compose accented character.</span>
+        <span id="dead-key-text" data-i18n="kt.dead_banner_init">Dead key detected: waiting for next keystroke to compose accented character.</span>
       </div>
-      <button type="button" id="btn-dismiss-dead-key" class="text-xs opacity-70 hover:opacity-100 underline shrink-0 cursor-pointer">
+      <button type="button" id="btn-dismiss-dead-key" class="text-xs opacity-70 hover:opacity-100 underline shrink-0 cursor-pointer" data-i18n="kt.dismiss">
         Dismiss
       </button>
     </div>
@@ -103,21 +114,21 @@ const faqs = [
         <div class="flex items-center gap-4">
           <span class="flex items-center gap-1.5 font-mono text-[11px]">
             <span class="w-2.5 h-2.5 rounded-sm bg-neutral-100 dark:bg-white/10 border border-[var(--border)]"></span>
-            Untested
+            <span data-i18n="kt.legend_untested">Untested</span>
           </span>
           <span class="flex items-center gap-1.5 font-mono text-[11px]">
             <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 border border-emerald-600"></span>
-            Tested
+            <span data-i18n="kt.legend_tested">Tested</span>
           </span>
           <span class="flex items-center gap-1.5 font-mono text-[11px]">
             <span class="w-2.5 h-2.5 rounded-sm bg-[#0072F5] border border-[#0072F5]"></span>
-            Active
+            <span data-i18n="kt.legend_active">Active</span>
           </span>
         </div>
         <div class="hidden sm:flex items-center gap-2">
           <label class="flex items-center gap-1.5 cursor-pointer select-none">
             <input type="checkbox" id="chk-prevent-shortcuts" class="rounded border-[var(--border)] text-[#0072F5] focus:ring-[#0072F5]" checked />
-            <span class="text-[11px]">Prevent browser shortcuts (Tab, Space, Alt)</span>
+            <span class="text-[11px]" data-i18n="kt.prevent_shortcuts">Prevent browser shortcuts (Tab, Space, Alt)</span>
           </label>
         </div>
       </div>
@@ -265,19 +276,19 @@ const faqs = [
       <!-- Real-Time Keystroke Inspector Detail -->
       <div class="p-3 rounded-xl bg-neutral-50 dark:bg-black/40 border border-[var(--border)] grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
         <div>
-          <span class="text-[var(--text-secondary)] block text-[10px] uppercase">Event.key</span>
+          <span class="text-[var(--text-secondary)] block text-[10px] uppercase" data-i18n="kt.inspect_key">Event.key</span>
           <span id="inspect-key" class="font-semibold text-[var(--text-primary)] truncate block">-</span>
         </div>
         <div>
-          <span class="text-[var(--text-secondary)] block text-[10px] uppercase">Event.code</span>
+          <span class="text-[var(--text-secondary)] block text-[10px] uppercase" data-i18n="kt.inspect_code">Event.code</span>
           <span id="inspect-code" class="font-semibold text-[var(--text-primary)] truncate block">-</span>
         </div>
         <div>
-          <span class="text-[var(--text-secondary)] block text-[10px] uppercase">Event.keyCode</span>
+          <span class="text-[var(--text-secondary)] block text-[10px] uppercase" data-i18n="kt.inspect_keycode">Event.keyCode</span>
           <span id="inspect-keycode" class="font-semibold text-[var(--text-primary)] truncate block">-</span>
         </div>
         <div>
-          <span class="text-[var(--text-secondary)] block text-[10px] uppercase">Location</span>
+          <span class="text-[var(--text-secondary)] block text-[10px] uppercase" data-i18n="kt.inspect_location">Location</span>
           <span id="inspect-location" class="font-semibold text-[var(--text-primary)] truncate block">-</span>
         </div>
       </div>
@@ -288,9 +299,9 @@ const faqs = [
       <div class="p-5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] space-y-2">
         <h2 class="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
           <Icon name="check-circle" class="w-4 h-4 text-emerald-500" />
-          Key Chatter Detection
+          <span data-i18n="kt.card1_title">Key Chatter Detection</span>
         </h2>
-        <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+        <p class="text-xs text-[var(--text-secondary)] leading-relaxed" data-i18n="kt.card1_body">
           Repeatedly tap a key to test switch bounce. If a single stroke produces multiple registrations or fails intermittently, the physical switch contact is chattering.
         </p>
       </div>
@@ -298,9 +309,9 @@ const faqs = [
       <div class="p-5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] space-y-2">
         <h2 class="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
           <Icon name="speed" class="w-4 h-4 text-[#0072F5]" />
-          N-Key Rollover (NKRO)
+          <span data-i18n="kt.card2_title">N-Key Rollover (NKRO)</span>
         </h2>
-        <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+        <p class="text-xs text-[var(--text-secondary)] leading-relaxed" data-i18n="kt.card2_body">
           Press 4 or 6 keys together. Quality mechanical keyboards register all simultaneous keys, while budget membrane boards block after 2 or 3 strokes.
         </p>
       </div>
@@ -308,16 +319,16 @@ const faqs = [
       <div class="p-5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] space-y-2">
         <h2 class="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
           <Icon name="info" class="w-4 h-4 text-amber-500" />
-          Dead Keys & Accents
+          <span data-i18n="kt.card3_title">Dead Keys &amp; Accents</span>
         </h2>
-        <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+        <p class="text-xs text-[var(--text-secondary)] leading-relaxed" data-i18n="kt.card3_body">
           On international keyboards, keys like accent marks wait for a companion letter. Our tester detects these dead key signals without getting locked up.
         </p>
       </div>
     </div>
 
     <!-- FAQ Accordion -->
-    <FAQ items={faqs} title="Frequently Asked Questions About Keyboard Testing" />
+    <FAQ items={faqs} title="Frequently Asked Questions About Keyboard Testing" titleKey="faq.kt.title" />
   </div>
 </Layout>
 
@@ -372,10 +383,15 @@ const faqs = [
 </style>
 
 <script>
+  import { t, getLanguage, type SupportedLanguage } from '../i18n';
+
   (function() {
     const testedCodes = new Set<string>();
     const heldCodes = new Set<string>();
     let peakHeld = 0;
+    let lastLocation: number | null = null;
+    let lastDeadCode: string | null = null;
+    let lastWasSpace = false;
 
     const statTestedCount = document.getElementById('stat-tested-count');
     const statActiveKeys = document.getElementById('stat-active-keys');
@@ -391,19 +407,21 @@ const faqs = [
     const btnReset = document.getElementById('btn-reset-tester');
     const chkPrevent = document.getElementById('chk-prevent-shortcuts') as HTMLInputElement | null;
 
-    function getLocationName(loc: number): string {
+    function getLocationName(loc: number, lang?: SupportedLanguage): string {
+      const activeLang = lang || getLanguage();
       switch (loc) {
-        case 1: return 'Left';
-        case 2: return 'Right';
-        case 3: return 'Numpad';
-        default: return 'Standard';
+        case 1: return t('kt.loc_left', activeLang);
+        case 2: return t('kt.loc_right', activeLang);
+        case 3: return t('kt.loc_numpad', activeLang);
+        default: return t('kt.loc_standard', activeLang);
       }
     }
 
-    function updateStats() {
+    function updateStats(lang?: SupportedLanguage) {
+      const activeLang = lang || getLanguage();
       if (statTestedCount) statTestedCount.textContent = String(testedCodes.size);
       if (statActiveKeys) statActiveKeys.textContent = String(heldCodes.size);
-      if (statPeakKeys) statPeakKeys.textContent = `peak: ${peakHeld}`;
+      if (statPeakKeys) statPeakKeys.textContent = t('kt.stat_peak', activeLang, { count: peakHeld });
     }
 
     window.addEventListener('keydown', (e: KeyboardEvent) => {
@@ -416,6 +434,7 @@ const faqs = [
       }
 
       const code = e.code;
+      const activeLang = getLanguage();
       heldCodes.add(code);
       testedCodes.add(code);
       if (heldCodes.size > peakHeld) peakHeld = heldCodes.size;
@@ -423,16 +442,23 @@ const faqs = [
       // Check for dead key
       const isDead = e.key === 'Dead' || e.code.startsWith('Dead');
       if (isDead && deadKeyBanner && deadKeyText) {
-        deadKeyText.textContent = `Dead combining key detected (${code}): Ready to combine with following keystroke.`;
+        lastDeadCode = code;
+        deadKeyText.removeAttribute('data-i18n');
+        deadKeyText.textContent = t('kt.dead_banner_code', activeLang, { code });
         deadKeyBanner.classList.remove('hidden');
       }
 
       // Update inspector
-      if (statLastCode) statLastCode.textContent = code || e.key;
-      if (inspectKey) inspectKey.textContent = e.key === ' ' ? 'Space' : e.key;
+      if (statLastCode) {
+        statLastCode.removeAttribute('data-i18n');
+        statLastCode.textContent = code || e.key;
+      }
+      lastWasSpace = e.key === ' ';
+      if (inspectKey) inspectKey.textContent = lastWasSpace ? t('kt.space_name', activeLang) : e.key;
       if (inspectCode) inspectCode.textContent = code;
       if (inspectKeycode) inspectKeycode.textContent = String(e.keyCode || e.which);
-      if (inspectLocation) inspectLocation.textContent = getLocationName(e.location);
+      lastLocation = e.location;
+      if (inspectLocation) inspectLocation.textContent = getLocationName(e.location, activeLang);
 
       // Light up corresponding keycap
       const keyEl = document.querySelector<HTMLElement>(`.kt-key[data-code="${code}"]`);
@@ -442,7 +468,7 @@ const faqs = [
         if (isDead) keyEl.classList.add('is-dead');
       }
 
-      updateStats();
+      updateStats(activeLang);
     });
 
     window.addEventListener('keyup', (e: KeyboardEvent) => {
@@ -464,23 +490,47 @@ const faqs = [
     });
 
     btnReset?.addEventListener('click', () => {
+      const activeLang = getLanguage();
       testedCodes.clear();
       heldCodes.clear();
       peakHeld = 0;
+      lastLocation = null;
+      lastDeadCode = null;
+      lastWasSpace = false;
       document.querySelectorAll('.kt-key').forEach(el => {
         el.classList.remove('is-down', 'is-tested', 'is-dead');
       });
-      if (statLastCode) statLastCode.textContent = 'None';
+      if (statLastCode) {
+        statLastCode.setAttribute('data-i18n', 'kt.none');
+        statLastCode.textContent = t('kt.none', activeLang);
+      }
       if (inspectKey) inspectKey.textContent = '-';
       if (inspectCode) inspectCode.textContent = '-';
       if (inspectKeycode) inspectKeycode.textContent = '-';
       if (inspectLocation) inspectLocation.textContent = '-';
       if (deadKeyBanner) deadKeyBanner.classList.add('hidden');
-      updateStats();
+      if (deadKeyText) deadKeyText.setAttribute('data-i18n', 'kt.dead_banner_init');
+      updateStats(activeLang);
     });
 
     btnDismissDead?.addEventListener('click', () => {
       deadKeyBanner?.classList.add('hidden');
     });
+
+    window.addEventListener('instanttyping:languagechange', (e: any) => {
+      const activeLang = (e.detail && e.detail.language) || getLanguage();
+      updateStats(activeLang);
+      if (lastLocation !== null && inspectLocation) {
+        inspectLocation.textContent = getLocationName(lastLocation, activeLang);
+      }
+      if (lastWasSpace && inspectKey) {
+        inspectKey.textContent = t('kt.space_name', activeLang);
+      }
+      if (lastDeadCode && deadKeyText && !deadKeyBanner?.classList.contains('hidden')) {
+        deadKeyText.textContent = t('kt.dead_banner_code', activeLang, { code: lastDeadCode });
+      }
+    });
+
+    updateStats();
   })();
 </script>

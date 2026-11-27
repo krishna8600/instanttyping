@@ -1,0 +1,110 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout
+  title="Typing Speed Glossary: WPM, Accuracy, CPM, KPH & Touch Typing — Instant Typing"
+  description="Plain-English glossary of typing speed terms: WPM, accuracy, CPM, KPH, touch typing, and Net vs. Gross WPM, with links to live typing tests and the WPM calculator."
+  canonicalPath="/glossary"
+>
+  <article class="max-w-3xl mx-auto space-y-10 text-[var(--text-primary)] py-4">
+    <!-- Header -->
+    <header class="border-b border-[#E5E5E5] dark:border-white/10 pb-6 space-y-3">
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-neutral-100 dark:bg-white/10 text-[var(--text-secondary)] border border-[#E5E5E5] dark:border-white/10">
+        <Icon name="school" class="w-3.5 h-3.5" />
+        <span data-i18n="glossary.badge">Reference Guide</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.1] text-balance text-[var(--text-primary)]" data-i18n="glossary.h1">
+        Typing Speed Glossary
+      </h1>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+        <span data-i18n="glossary.intro_a">Plain-English definitions for the core metrics used in keyboard testing and employment exams. Measure your live score on our </span><a href="/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.intro_link">free typing speed test</a><span data-i18n="glossary.intro_b"> or convert keystroke totals in the </span><a href="/wpm-calculator/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.intro_calc">WPM calculator</a><span data-i18n="glossary.intro_c">.</span>
+      </p>
+    </header>
+
+    <!-- Terms Grid / List -->
+    <section class="space-y-4" aria-labelledby="terms-heading">
+      <h2 id="terms-heading" class="sr-only" data-i18n="glossary.terms_sr">Core Typing Terms</h2>
+
+      <dl class="space-y-4">
+        <!-- 1. WPM -->
+        <div id="wpm" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] space-y-2 scroll-mt-28">
+          <dt class="text-lg font-semibold text-[var(--text-primary)]" data-i18n="glossary.wpm_term">
+            WPM (Words Per Minute)
+          </dt>
+          <dd class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            <span data-i18n="glossary.wpm_def_a">WPM measures how many standardized words you type each minute. Because real dictionary words vary in length, typing tests define one word as exactly 5 keystrokes, including spaces and punctuation. Check your live WPM on our </span><a href="/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.wpm_link_test">typing speed test</a><span data-i18n="glossary.wpm_def_b"> or work out scores manually with the </span><a href="/wpm-calculator/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.wpm_link_calc">WPM calculator</a><span data-i18n="glossary.wpm_def_c">.</span>
+          </dd>
+        </div>
+
+        <!-- 2. Accuracy -->
+        <div id="accuracy" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] space-y-2 scroll-mt-28">
+          <dt class="text-lg font-semibold text-[var(--text-primary)]" data-i18n="glossary.acc_term">
+            Accuracy
+          </dt>
+          <dd class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            <span data-i18n="glossary.acc_def_a">Accuracy is the percentage of keystrokes you type correctly during a test. Fixing a mistake costs extra keystrokes and breaks your rhythm, so hitting 98%+ accuracy usually produces higher speeds than rushing with typos. Read </span><a href="/how-we-measure/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.acc_link_measure">how accuracy is calculated</a><span data-i18n="glossary.acc_def_b"> or practice clean bursts on the </span><a href="/1-minute-typing-test/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.acc_link_1min">1-minute typing test</a><span data-i18n="glossary.acc_def_c">.</span>
+          </dd>
+        </div>
+
+        <!-- 3. CPM -->
+        <div id="cpm" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] space-y-2 scroll-mt-28">
+          <dt class="text-lg font-semibold text-[var(--text-primary)]" data-i18n="glossary.cpm_term">
+            CPM (Characters Per Minute)
+          </dt>
+          <dd class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            <span data-i18n="glossary.cpm_def_a">CPM counts the exact number of characters you type in one minute, including letters, numbers, spaces, and punctuation. One WPM equals 5 CPM (for example, 250 CPM equals 50 WPM), making CPM helpful for comparing speeds across different languages. Convert CPM to WPM instantly in the </span><a href="/wpm-calculator/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.cpm_link_calc">WPM calculator</a><span data-i18n="glossary.cpm_def_b">.</span>
+          </dd>
+        </div>
+
+        <!-- 4. KPH -->
+        <div id="kph" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] space-y-2 scroll-mt-28">
+          <dt class="text-lg font-semibold text-[var(--text-primary)]" data-i18n="glossary.kph_term">
+            KPH (Keystrokes Per Hour)
+          </dt>
+          <dd class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            <span data-i18n="glossary.kph_def_a">KPH measures hourly keystroke output and equals CPM multiplied by 60 (for instance, 200 CPM equals 12,000 KPH). Employers use KPH benchmarks for numeric billing, invoice processing, and data entry roles. Build speed with digits and symbols on our </span><a href="/numbers-punctuation-typing-test/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.kph_link_num">numbers and data entry test</a><span data-i18n="glossary.kph_def_b"> or the </span><a href="/3-minute-typing-test/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.kph_link_3min">3-minute employment test</a><span data-i18n="glossary.kph_def_c">.</span>
+          </dd>
+        </div>
+
+        <!-- 5. Touch Typing -->
+        <div id="touch-typing" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] space-y-2 scroll-mt-28">
+          <dt class="text-lg font-semibold text-[var(--text-primary)]" data-i18n="glossary.touch_term">
+            Touch Typing
+          </dt>
+          <dd class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            <span data-i18n="glossary.touch_def_a">Touch typing is typing by muscle memory without looking at the keyboard, keeping your fingers anchored on the home row (ASDF and JKL;). Using all fingers keeps your eyes on the screen and prevents the pauses common in two-finger hunt-and-peck typing. Learn proper finger placement on our </span><a href="/typing-test-for-beginners/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.touch_link_beg">typing test for beginners</a><span data-i18n="glossary.touch_def_b">.</span>
+          </dd>
+        </div>
+
+        <!-- 6. Net vs Gross WPM -->
+        <div id="net-vs-gross-wpm" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] space-y-2 scroll-mt-28">
+          <dt class="text-lg font-semibold text-[var(--text-primary)]" data-i18n="glossary.netgross_term">
+            Net WPM vs. Gross (Raw) WPM
+          </dt>
+          <dd class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            <span data-i18n="glossary.netgross_def_a">Gross (Raw) WPM measures total keystrokes divided by 5 per minute, regardless of errors. Net WPM deducts mistakes so only accurate, usable output counts, making Net WPM the score employers check against </span><a href="/average-typing-speed/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.netgross_link_avg">average typing speed benchmarks</a><span data-i18n="glossary.netgross_def_b">. See the exact formula on </span><a href="/how-we-measure/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.netgross_link_measure">How We Measure</a><span data-i18n="glossary.netgross_def_c">.</span>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Cluster Navigation -->
+    <nav aria-label="Related typing resources" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+      <a href="/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
+        <Icon name="keyboard" class="w-4 h-4 shrink-0" />
+        <span data-i18n="glossary.nav_home">Main Typing Test</span>
+      </a>
+      <a href="/wpm-calculator/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
+        <Icon name="calculate" class="w-4 h-4 shrink-0" />
+        <span data-i18n="glossary.nav_calc">WPM Calculator</span>
+      </a>
+      <a href="/average-typing-speed/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
+        <Icon name="analytics" class="w-4 h-4 shrink-0" />
+        <span data-i18n="glossary.nav_avg">Average Typing Speed</span>
+      </a>
+    </nav>
+  </article>
+</Layout>
+
