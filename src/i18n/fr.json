@@ -867,8 +867,8 @@
   "page_3min.th_duration": "Durée",
   "page_3min.th_role": "Poste",
   "page_3min.th_speed": "Vitesse typique",
-  "page_3min.worked_example_body": "Exemple concret : 780 caractères corrects en 3 minutes. 780 ÷ 5 = 156 mots. 156 ÷ 3 minutes = 52 WPM.",
-  "page_3min.worked_example_heading": "Exemple concret : à quoi correspondent 40+ WPM sur 3 minutes",
+  "page_3min.worked_example_body": "Exemple concret : 600 caractères corrects en 3 minutes. 600 ÷ 5 = 120 mots. 120 ÷ 3 minutes = 40 MPM.",
+  "page_3min.worked_example_heading": "Exemple concret : à quoi correspondent 40 MPM sur 3 minutes",
   "page_beginner.link_1min": "Test repère de 1 minute",
   "page_beginner.link_home": "Test principal",
   "page_beginner.link_measure": "Comment mesurer les WPM",
@@ -1048,5 +1048,6 @@
   "results.replay_subtitle": "Revoyez votre rythme et vos fautes dans l’ordre.",
   "results.replay_play": "Voir le replay",
   "results.replay_stop": "Arrêter",
-  "results.pb_gap_goal": "{gap} MPM avant votre record de {pb} MPM"
+  "results.pb_gap_goal": "{gap} MPM avant votre record de {pb} MPM",
+  "test.paused": "En pause — tapez pour reprendre"
 }

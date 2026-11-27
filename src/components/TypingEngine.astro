@@ -55,7 +55,7 @@ const {
   <!-- Mode & Configuration Bar -->
   <div
     id="engine-toolbar"
-    class="relative z-30 premium-card !mb-0 flex flex-wrap items-center justify-between gap-1.5 !py-1.5 !px-3 text-xs sm:text-sm"
+    class="relative z-30 premium-card !mb-0 flex flex-wrap items-center justify-between gap-1.5 !py-1.5 !px-3 text-xs sm:text-sm max-w-full min-w-0"
   >
     <!-- Test Type Selector -->
     <div
@@ -121,7 +121,7 @@ const {
     <!-- Duration / Count Options -->
     <div
       id="time-options"
-      class="flex items-center gap-1.5 font-mono animate-spring-enter shrink-0"
+      class="flex items-center gap-1.5 font-mono animate-spring-enter max-w-full min-w-0"
     >
       <span
         class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] hidden sm:inline uppercase tracking-wide font-semibold"
@@ -136,11 +136,15 @@ const {
         <label class="seg-opt"><input type="radio" name="dur" value="120" checked={initialDuration === 120}><span>120s</span></label>
         <label class="seg-opt"><input type="radio" name="dur" value="180" checked={initialDuration === 180}><span>180s</span></label>
       </div>
+      <span
+        id="preset-duration-pill"
+        class="hidden px-3 py-1.5 rounded-full bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] text-xs font-semibold whitespace-nowrap"
+      ></span>
     </div>
 
     <div
       id="words-options"
-      class="hidden items-center gap-1.5 font-mono animate-spring-enter shrink-0"
+      class="hidden items-center gap-1.5 font-mono animate-spring-enter max-w-full min-w-0 flex-wrap"
     >
       <span
         class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] hidden sm:inline uppercase tracking-wide font-semibold"
@@ -176,17 +180,17 @@ const {
     <!-- Wordbank Difficulty Selector -->
     <div
       id="wordbank-select-container"
-      class="flex items-center gap-1.5 font-mono shrink-0"
+      class="flex items-center gap-1.5 font-mono w-full sm:w-auto max-w-full min-w-0"
     >
       <label
         for="wordbank-select"
-        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] hidden sm:inline uppercase tracking-wide font-semibold"
+        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] hidden sm:inline uppercase tracking-wide font-semibold shrink-0"
         data-i18n="settings.language"
         >Corpus:</label
       >
       <select
         id="wordbank-select"
-        class="h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] shrink-0 appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        class="w-full sm:w-auto max-w-full min-w-0 flex-1 sm:flex-initial truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
        data-i18n-aria-label="a11y.select_word_bank" aria-label="Select word bank">
         <option class="dark:bg-[#1D1D1F]" value="top200" data-i18n="options.corpus_top200"
           >Common Words (Top 200)</option
@@ -230,17 +234,17 @@ const {
     <!-- Difficulty Tier Selector (Separate axis from languages) -->
     <div
       id="tier-select-container"
-      class="flex items-center gap-1.5 font-mono shrink-0 transition-opacity duration-200"
+      class="flex items-center gap-1.5 font-mono max-w-[calc(100%-3.5rem)] sm:max-w-full min-w-0 transition-opacity duration-200"
     >
       <label
         for="tier-select"
-        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] hidden sm:inline uppercase tracking-wide font-semibold"
+        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] hidden sm:inline uppercase tracking-wide font-semibold shrink-0"
         data-i18n="settings.tier"
         >Tier:</label
       >
       <select
         id="tier-select"
-        class="h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] shrink-0 appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        class="max-w-full min-w-0 truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
         data-i18n-aria-label="a11y.difficulty_tier" aria-label="Difficulty tier"
         data-i18n-aria-label="settings.tier_aria"
       >
@@ -266,20 +270,20 @@ const {
       <div id="settings-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden"></div>
 <div
         id="settings-panel"
-        class="hidden absolute top-full right-0 mt-2 p-4 premium-card flex-col gap-4 min-w-[240px] max-w-[calc(100vw-24px)] rounded-xl shadow-2xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#1C1C1E] z-50"
+        class="hidden absolute top-full right-0 mt-2 p-4 flex-col gap-4 min-w-[240px] max-w-[calc(100vw-24px)] rounded-xl shadow-2xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#1C1C1E] z-50"
       >
 <!-- Sound Theme Selector -->
     <div
       id="sound-select-container"
-      class="flex items-center justify-between w-full gap-2 font-mono shrink-0"
+      class="flex items-center justify-between w-full gap-2 font-mono min-w-0"
     >
       <label
         for="sound-select"
-        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold"
+        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold shrink-0"
         data-i18n="settings.sound"
         >Sound:</label
       >
-      <div class="flex items-center gap-1.5 shrink-0">
+      <div class="flex items-center gap-1.5 min-w-0 flex-1 justify-end">
         <button
           id="btn-settings-sound-toggle"
           type="button"
@@ -304,7 +308,7 @@ const {
         </button>
         <select
           id="sound-select"
-          class="h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] shrink-0 appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+          class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
         >
           <option class="dark:bg-[#1D1D1F]" value="mechanical" data-i18n="options.sound_mechanical">Mechanical</option>
           <option class="dark:bg-[#1D1D1F]" value="click" data-i18n="options.sound_click">Click</option>
@@ -313,21 +317,21 @@ const {
           <option class="dark:bg-[#1D1D1F]" value="nature" data-i18n="options.sound_nature">Nature</option>
           <option class="dark:bg-[#1D1D1F]" value="creative" data-i18n="options.sound_creative">Creative</option>
         </select>
-        <input type="range" id="engine-volume-slider" min="0" max="100" title="Volume" aria-label="Volume" class="vol-slider w-24 h-8 ml-1 appearance-none bg-transparent cursor-pointer" />
+        <input type="range" id="engine-volume-slider" min="0" max="100" title="Volume" aria-label="Volume" class="vol-slider w-20 sm:w-24 shrink-0 h-8 ml-1 appearance-none bg-transparent cursor-pointer" />
       </div>
     </div>
 
     <!-- Visual Theme Selector -->
-    <div class="flex items-center justify-between w-full gap-2 font-mono shrink-0">
+    <div class="flex items-center justify-between w-full gap-2 font-mono min-w-0">
       <label
         for="theme-select"
-        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold"
+        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold shrink-0"
         data-i18n="settings.theme"
         >Theme:</label
       >
       <select
         id="theme-select"
-        class="h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none shrink-0 appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
       >
         <option class="dark:bg-[#1D1D1F]" value="default" data-i18n="options.theme_default">Default</option>
         <option class="dark:bg-[#1D1D1F]" value="theme-cyberpunk" data-i18n="options.theme_cyberpunk"
@@ -343,17 +347,17 @@ const {
     <!-- Backspace Behavior Selector -->
     <div
       id="backspace-select-container"
-      class="flex items-center justify-between w-full gap-2 font-mono shrink-0"
+      class="flex items-center justify-between w-full gap-2 font-mono min-w-0"
     >
       <label
         for="backspace-select"
-        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold"
+        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold shrink-0"
         data-i18n="test.backspace"
         >Backspace:</label
       >
       <select
         id="backspace-select"
-        class="h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] shrink-0 appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
       >
         <option class="dark:bg-[#1D1D1F]" value="full" data-i18n="options.backspace_full">Full</option>
         <option class="dark:bg-[#1D1D1F]" value="current" data-i18n="options.backspace_current">Current Word Only</option>
@@ -363,17 +367,17 @@ const {
     <!-- Stop on Error Selector -->
     <div
       id="stop-on-error-container"
-      class="flex items-center justify-between w-full gap-2 font-mono shrink-0"
+      class="flex items-center justify-between w-full gap-2 font-mono min-w-0"
     >
       <label
         for="stop-on-error-select"
-        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold"
+        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold shrink-0"
         data-i18n="settings.stop_on_error"
         >Stop on Error:</label
       >
       <select
         id="stop-on-error-select"
-        class="h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] shrink-0 appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
       >
         <option class="dark:bg-[#1D1D1F]" value="off" data-i18n="options.off">Off</option>
         <option class="dark:bg-[#1D1D1F]" value="on" data-i18n="options.on">On</option>
@@ -383,15 +387,15 @@ const {
     <!-- Mascot Selector -->
     <div
       id="mascot-mode-container"
-      class="flex items-center justify-between w-full gap-2 font-mono shrink-0"
+      class="flex items-center justify-between w-full gap-2 font-mono min-w-0"
     >
       <label
         for="mascot-mode-select"
-        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold"
+        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold shrink-0"
       >Mascot</label>
       <select
         id="mascot-mode-select"
-        class="h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] shrink-0 appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
       >
         <option class="dark:bg-[#1D1D1F]" value="off" data-i18n="options.off">Off</option>
         <option class="dark:bg-[#1D1D1F]" value="on" data-i18n="options.on">On</option>
@@ -401,16 +405,16 @@ const {
     <!-- Roast Mode Selector -->
     <div
       id="roast-mode-container"
-      class="flex items-center justify-between w-full gap-2 font-mono shrink-0"
+      class="flex items-center justify-between w-full gap-2 font-mono min-w-0"
     >
       <label
         for="roast-mode-select"
-        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold"
+        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold shrink-0"
         data-i18n="settings.roast_mode"
       >Roast Mode</label>
       <select
         id="roast-mode-select"
-        class="h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] shrink-0 appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
       >
         <option class="dark:bg-[#1D1D1F]" value="off" data-i18n="options.off">Off</option>
         <option class="dark:bg-[#1D1D1F]" value="on" data-i18n="options.on">On</option>
@@ -534,7 +538,7 @@ const {
         ></div>
         <div
           id="words-wrapper"
-          class="relative flex flex-wrap items-start content-start gap-x-3.5 sm:gap-x-4 lg:gap-x-5 gap-y-2 w-full will-change-transform"
+          class="relative flex flex-wrap items-start content-start gap-x-3.5 sm:gap-x-4 lg:gap-x-5 gap-y-2 w-full px-1.5 will-change-transform"
         >
           <!-- Words rendered dynamically here -->
         </div>
@@ -567,16 +571,16 @@ const {
         </div>
       </div>
 
-      <!-- Idle pause indicator -->
+      <!-- Idle pause indicator (non-blocking corner pill so passage stays clear) -->
       <div
         id="idle-pause-prompt"
-        class="hidden absolute inset-0 z-10 flex items-center justify-center rounded-[20px] pointer-events-none bg-white/85 dark:bg-[#1D1D1F]/85"
+        class="hidden absolute bottom-2.5 right-3 z-10 pointer-events-none"
       >
         <div
-          class="caps-pill px-5 py-2.5 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7] text-white dark:text-black text-sm font-semibold flex items-center gap-2.5 shadow-xl border border-black/10 dark:border-white/10"
+          class="caps-pill px-3.5 py-1.5 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7] text-white dark:text-black text-xs font-semibold flex items-center gap-2 shadow-lg border border-black/10 dark:border-white/10"
         >
-          <Icon name="timer" class="w-4 h-4 text-current" />
-          <span>Paused — type to resume</span>
+          <Icon name="timer" class="w-3.5 h-3.5 text-current" />
+          <span data-i18n="test.paused">Paused — type to resume</span>
         </div>
       </div>
       <style>
@@ -632,13 +636,27 @@ const {
   margin: 0 !important;
 }
 
+#settings-panel {
+  background: #ffffff !important;
+}
+:global(html.dark) #settings-panel {
+  background: #1C1C1E !important;
+}
+#typing-test-container.theme-cyberpunk #settings-panel {
+  background: #0c1222 !important;
+}
+#typing-test-container.theme-gradient #settings-panel {
+  background: #0f1e37 !important;
+}
+
 /* MOBILE FIX 3/4/5: Layout overflow, stats, keyboard */
 @media (max-width: 768px) {
   /* Settings modal solid */
   #settings-panel {
-    background: rgba(11, 19, 30, 0.97) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
+    background: #ffffff !important;
+  }
+  :global(html.dark) #settings-panel {
+    background: #1C1C1E !important;
   }
   /* Mode/time pills scroll */
   .seg {
@@ -705,9 +723,10 @@ const {
       <style is:global>
         /* ── Hamster Mascot Companion ── */
         #mascot-wrap {
-          width: 112px; height: 112px; flex-shrink: 0;
+          width: 72px; height: 72px; flex-shrink: 0;
           pointer-events: none; user-select: none;
           position: relative;
+          margin: 12px auto 0;
         }
         #mascot {
           width: 100%; height: 100%; object-fit: cover;
@@ -723,14 +742,6 @@ const {
         }
         #mascot-fallback.hidden { display: none; }
         #mascot-wrap.mascot-hidden { display: none; }
-        @media (max-width: 1023px) {
-          #mascot-wrap { width: 72px; height: 72px; margin: 14px auto 0; }
-        }
-        @media (min-width: 1440px) {
-          #mascot-wrap {
-            position: fixed; right: 3%; top: 30%; z-index: 5;
-          }
-        }
         /* Moods — transform/opacity only */
         #mascot.m-idle, #mascot-fallback.m-idle { animation: m-bounce 1.8s ease-in-out infinite; }
         @keyframes m-bounce {
@@ -2065,7 +2076,7 @@ const {
       const relativeRow = rowPitch > 0 ? Math.max(0, Math.round((wOffset.y - firstRowY) / rowPitch)) : 0;
       targetScrollY = relativeRow > 1 ? Math.max(0, wOffset.y - firstRowY - rowPitch) : 0;
 
-      targetCaretX = Math.max(0, wOffset.x + localCharX - 1);
+      targetCaretX = Math.max(0, wOffset.x + localCharX - 3);
       targetCaretY = Math.max(0, (wOffset.y - targetScrollY) + caretYOffset);
 
       if ((window as any).__smoothCaretTo) {
@@ -2333,6 +2344,13 @@ const {
       }
       document.body.classList.remove("engine-running");
       idlePausedAt = performance.now();
+      // Freeze visible timer at exact pause instant
+      if (currentMode === "time" && startTime > 0) {
+        const frozenElapsed = Math.max(0, (idlePausedAt - startTime) / 1000);
+        const remaining = Math.max(0, Math.ceil(targetDuration - frozenElapsed));
+        const frozenText = `${remaining}s`;
+        if (timerMetric.textContent !== frozenText) timerMetric.textContent = frozenText;
+      }
       if (animationFrameId) {
         cancelAnimationFrame(animationFrameId);
         animationFrameId = null;
@@ -2347,24 +2365,30 @@ const {
         testContainer.classList.add("engine-running");
       }
       document.body.classList.add("engine-running");
-      // Shift startTime forward by the paused duration so elapsed time is preserved
+      // Shift startTime forward by the paused duration so elapsed time stays frozen while paused
       startTime += performance.now() - idlePausedAt;
       lastKeystrokeTime = performance.now();
       idlePausePrompt.classList.add("hidden");
       runTimerLoop();
     }
 
+    function handleVisibilityPause() {
+      if (document.hidden && testActive && !testCompleted) {
+        pauseForIdle();
+      }
+    }
+    document.addEventListener("visibilitychange", handleVisibilityPause);
+
     function runTimerLoop() {
       if (!testActive || isIdlePaused) return;
 
       const now = performance.now();
-      elapsedSeconds = (now - startTime) / 1000;
-
-      // Idle detection: pause after 10s of no typing
+      // Idle detection before advancing timer so hidden/idle time does not burn countdown
       if (now - lastKeystrokeTime > IDLE_PAUSE_MS) {
         pauseForIdle();
         return;
       }
+      elapsedSeconds = (now - startTime) / 1000;
 
       const currentSecInt = Math.floor(elapsedSeconds);
       while (currentSecInt > lastSecondRecorded) {
@@ -2437,6 +2461,7 @@ const {
         testContainer.classList.remove("engine-running");
       }
       document.body.classList.remove("engine-running");
+      const effectiveNow = isIdlePaused && idlePausedAt > 0 ? idlePausedAt : performance.now();
       isIdlePaused = false;
       idlePausePrompt.classList.add("hidden");
       capsLockWarning.classList.add("hidden");
@@ -2456,7 +2481,7 @@ const {
       focusPrompt.style.display = "none";
 
       // Item 9: Synchronously flush test timing & metrics including final keystrokes
-      const now = performance.now();
+      const now = effectiveNow;
       if (startTime > 0) {
         elapsedSeconds = (now - startTime) / 1000;
         const currentSecInt = Math.floor(elapsedSeconds);
@@ -4109,13 +4134,35 @@ const {
     });
 
     const segControl = timeOptions.querySelector(".seg");
+    const presetDurationPill = document.getElementById("preset-duration-pill");
+    function syncDurationUi(dur: number) {
+      if (segControl) {
+        const radios = segControl.querySelectorAll<HTMLInputElement>('input[name="dur"]');
+        let matched = false;
+        radios.forEach((r) => {
+          const isMatch = parseInt(r.value, 10) === dur;
+          r.checked = isMatch;
+          if (isMatch) matched = true;
+        });
+        segControl.classList.toggle("preset-custom-dur", !matched);
+        if (presetDurationPill) {
+          if (!matched) {
+            const mins = Math.round(dur / 60);
+            presetDurationPill.textContent = `${dur}s (${mins}m)`;
+            presetDurationPill.classList.remove("hidden");
+          } else {
+            presetDurationPill.classList.add("hidden");
+          }
+        }
+      }
+    }
     if (segControl) {
-      const initialRadio = segControl.querySelector<HTMLInputElement>(`input[value="${targetDuration}"]`);
-      if (initialRadio) initialRadio.checked = true;
+      syncDurationUi(targetDuration);
       segControl.addEventListener("change", (e) => {
         const target = e.target as HTMLInputElement;
         if (target && target.value) {
           targetDuration = parseInt(target.value, 10);
+          syncDurationUi(targetDuration);
           resetTest();
           focusTyping();
         }
@@ -4217,6 +4264,7 @@ const {
           const preset = EXAM_PRESETS[currentWordbankName];
           currentMode = "time";
           targetDuration = preset.durationSeconds;
+          syncDurationUi(targetDuration);
           modeBtns.forEach((b) => {
             const isTime = (b as HTMLElement).dataset.modeBtn === "time";
             b.classList.toggle("active-mode-btn", isTime);
@@ -4235,6 +4283,9 @@ const {
           customTextContainer.classList.add("hidden");
           customTextContainer.classList.remove("flex");
           typingSurfaceWrapper.classList.remove("hidden");
+        } else if (segControl?.classList.contains("preset-custom-dur")) {
+          targetDuration = initialDurationAttr;
+          syncDurationUi(targetDuration);
         }
         updateTierControlAvailability();
         resetTest();
@@ -4272,8 +4323,9 @@ const {
               currentWordbankName = lang;
               wordbankSelect.value = lang;
             } else {
-              currentWordbankName = "top1000";
-              wordbankSelect.value = "top1000";
+              const fallbackEn = initialWordbankAttr === "top200" ? "top200" : "top1000";
+              currentWordbankName = fallbackEn;
+              wordbankSelect.value = fallbackEn;
             }
             resetTest();
           });
@@ -4847,6 +4899,7 @@ const {
       window.removeEventListener("keydown", handleKeydown);
       window.removeEventListener("resize", onLayoutChange);
       window.removeEventListener("instanttyping:languagechange", handleLanguageChange);
+      document.removeEventListener("visibilitychange", handleVisibilityPause);
       if (hiddenInput) {
         hiddenInput.removeEventListener("focus", focusTyping);
         hiddenInput.removeEventListener("blur", blurTyping);
@@ -5135,10 +5188,13 @@ const {
         if (vid2) {
           var vSrc = moodVideos[m];
           if (vSrc) {
-            if (vid2.getAttribute('src') !== vSrc) vid2.src = vSrc;
-            el.style.display = 'none';
-            vid2.style.display = 'block';
-            vid2.play().catch(function(){});
+            requestAnimationFrame(function() {
+              if (current !== m || !el) return;
+              if (vid2.getAttribute('src') !== vSrc) vid2.src = vSrc;
+              el.style.display = 'none';
+              vid2.style.display = 'block';
+              vid2.play().catch(function(){});
+            });
           } else {
             vid2.pause();
             vid2.style.display = 'none';

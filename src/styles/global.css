@@ -231,7 +231,7 @@ html.dark .btn-secondary:hover {
 
 .char-untyped,
 .char-pending {
-  color: #8E8E93;
+  color: #52525B;
   font-weight: 500;
   font-variation-settings: 'wght' 500;
 }

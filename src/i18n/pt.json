@@ -867,8 +867,8 @@
   "page_3min.th_duration": "Duração",
   "page_3min.th_role": "Função",
   "page_3min.th_speed": "Velocidade típica",
-  "page_3min.worked_example_body": "Exemplo prático: 780 caracteres corretos em 3 minutos. 780 ÷ 5 = 156 palavras. 156 ÷ 3 minutos = 52 WPM.",
-  "page_3min.worked_example_heading": "Exemplo prático: como funcionam 40+ WPM em 3 minutos",
+  "page_3min.worked_example_body": "Exemplo prático: 600 caracteres corretos em 3 minutos. 600 ÷ 5 = 120 palavras. 120 ÷ 3 minutos = 40 PPM.",
+  "page_3min.worked_example_heading": "Exemplo prático: como funcionam 40 PPM em 3 minutos",
   "page_beginner.link_1min": "Teste de referência 1 min",
   "page_beginner.link_home": "Teste principal",
   "page_beginner.link_measure": "Como medimos WPM",
@@ -1048,5 +1048,6 @@
   "results.replay_subtitle": "Veja seu ritmo e seus erros em sequência.",
   "results.replay_play": "Ver replay",
   "results.replay_stop": "Parar replay",
-  "results.pb_gap_goal": "{gap} PPM para o seu recorde de {pb} PPM"
+  "results.pb_gap_goal": "{gap} PPM para o seu recorde de {pb} PPM",
+  "test.paused": "Pausado — digite para retomar"
 }

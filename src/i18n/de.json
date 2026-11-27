@@ -867,8 +867,8 @@
   "page_3min.th_duration": "Dauer",
   "page_3min.th_role": "Beruf",
   "page_3min.th_speed": "Typisches Tempo",
-  "page_3min.worked_example_body": "Rechenbeispiel: 780 korrekt getippte Zeichen in 3 Minuten. 780 ÷ 5 = 156 Wörter. 156 ÷ 3 Minuten = 52 WPM.",
-  "page_3min.worked_example_heading": "Rechenbeispiel: Wie 40+ WPM in 3 Minuten aussehen",
+  "page_3min.worked_example_body": "Rechenbeispiel: 600 korrekt getippte Zeichen in 3 Minuten. 600 ÷ 5 = 120 Wörter. 120 ÷ 3 Minuten = 40 WPM.",
+  "page_3min.worked_example_heading": "Rechenbeispiel: Wie 40 WPM in 3 Minuten aussehen",
   "page_beginner.link_1min": "1-Minuten-Richtwerttest",
   "page_beginner.link_home": "Haupt-Tipptest",
   "page_beginner.link_measure": "Wie wir WPM messen",
@@ -1048,5 +1048,6 @@
   "results.replay_subtitle": "Tempo und Tippfehler in zeitlicher Reihenfolge ansehen.",
   "results.replay_play": "Replay starten",
   "results.replay_stop": "Replay stoppen",
-  "results.pb_gap_goal": "{gap} WPM bis zu deinem {pb} WPM Rekord"
+  "results.pb_gap_goal": "{gap} WPM bis zu deinem {pb} WPM Rekord",
+  "test.paused": "Pausiert — tippen zum Fortsetzen"
 }

@@ -867,8 +867,8 @@
   "page_3min.th_duration": "時間",
   "page_3min.th_role": "職種",
   "page_3min.th_speed": "一般的な速度",
-  "page_3min.worked_example_body": "計算例：3分間で780文字を正確に入力。780 ÷ 5 = 156単語。156 ÷ 3分 = 52 WPM。",
-  "page_3min.worked_example_heading": "計算例：3分間で40+ WPMのイメージ",
+  "page_3min.worked_example_body": "計算例：3分間で600文字を正確に入力。600 ÷ 5 = 120単語。120 ÷ 3分 = 40 WPM。",
+  "page_3min.worked_example_heading": "計算例：3分間で40 WPMのイメージ",
   "page_beginner.link_1min": "1分間基準テスト",
   "page_beginner.link_home": "メインテスト",
   "page_beginner.link_measure": "WPMの測定方法",
@@ -1048,5 +1048,6 @@
   "results.replay_subtitle": "入力ペースと誤入力を順番に再生します。",
   "results.replay_play": "リプレイ再生",
   "results.replay_stop": "停止",
-  "results.pb_gap_goal": "自己ベスト ({pb} WPM) まであと {gap} WPM"
+  "results.pb_gap_goal": "自己ベスト ({pb} WPM) まであと {gap} WPM",
+  "test.paused": "一時停止中 — キーを押して再開"
 }

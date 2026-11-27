@@ -867,8 +867,8 @@
   "page_3min.th_duration": "시간",
   "page_3min.th_role": "직무",
   "page_3min.th_speed": "일반적 속도",
-  "page_3min.worked_example_body": "계산 예시: 3분 동안 780자를 정확히 입력하면 780 ÷ 5 = 156단어, 156 ÷ 3분 = 52 WPM입니다.",
-  "page_3min.worked_example_heading": "계산 예시: 3분 테스트에서 40+ WPM 기준",
+  "page_3min.worked_example_body": "계산 예시: 3분 동안 600자를 정확히 입력하면 600 ÷ 5 = 120단어, 120 ÷ 3분 = 40 WPM입니다.",
+  "page_3min.worked_example_heading": "계산 예시: 3분 테스트에서 40 WPM 기준",
   "page_beginner.link_1min": "1분 기준 테스트",
   "page_beginner.link_home": "메인 타자 테스트",
   "page_beginner.link_measure": "WPM 측정 방식",
@@ -1048,5 +1048,6 @@
   "results.replay_subtitle": "입력 리듬과 오타를 순서대로 다시 봅니다.",
   "results.replay_play": "리플레이 보기",
   "results.replay_stop": "중지",
-  "results.pb_gap_goal": "최고 기록({pb} WPM)까지 {gap} WPM 남음"
+  "results.pb_gap_goal": "최고 기록({pb} WPM)까지 {gap} WPM 남음",
+  "test.paused": "일시 정지 — 입력하면 재개됩니다"
 }

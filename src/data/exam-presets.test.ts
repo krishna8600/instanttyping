@@ -16,8 +16,10 @@ test('isExamPreset recognizes all SSC, UK, and Mobile presets', () => {
 
 test('buildPresetWordStream supplies prose stream up to minWords', () => {
   const stream = buildPresetWordStream('ssc-chsl', 240);
+  const deoStream = buildPresetWordStream('ssc-deo', 240);
   assert.ok(stream.length >= 240);
   assert.ok(stream.includes('administration'));
+  assert.notEqual(stream.slice(0, 8).join(' '), deoStream.slice(0, 8).join(' '));
 });
 
 test('evaluatePresetResult scores SSC CHSL KDPH and pass status accurately', () => {

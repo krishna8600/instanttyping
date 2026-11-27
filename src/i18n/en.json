@@ -680,7 +680,7 @@
   "page_1min.link_calc": "WPM Calculator",
   "page_3min.h1": "3 Minute Typing Test",
   "page_3min.worked_example_heading": "Worked example: what 40 WPM looks like in 3 minutes",
-  "page_3min.worked_example_body": "Worked example: 780 characters typed correctly in 3 minutes. 780 ÷ 5 = 156 words. 156 ÷ 3 minutes = 52 WPM.",
+  "page_3min.worked_example_body": "Worked example: 600 characters typed correctly in 3 minutes. 600 ÷ 5 = 120 words. 120 ÷ 3 minutes = 40 WPM.",
   "page_3min.employers_label": "Standards",
   "page_3min.employers_heading": "What employers ask for — UK / US / Canada",
   "page_3min.th_role": "Role",
@@ -1048,5 +1048,6 @@
   "results.replay_subtitle": "Watch your pacing and typos in sequence.",
   "results.replay_play": "Watch Replay",
   "results.replay_stop": "Stop Replay",
-  "results.pb_gap_goal": "{gap} WPM to your {pb} WPM PB"
+  "results.pb_gap_goal": "{gap} WPM to your {pb} WPM PB",
+  "test.paused": "Paused — type to resume"
 }

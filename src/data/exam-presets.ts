@@ -24,6 +24,9 @@ const SSC_PROSE_PASSAGE =
 const SSC_PROSE_SECOND =
   'Digital governance initiatives connect regional treasuries, municipal portals, and public grievance cells through standardized electronic workflows. Each operator enters verified ledger figures, validates postal codes, updates file movement timestamps, and archives signed acknowledgements. Because a single transposed digit can alter an entire voucher schedule, steady rhythm matters far more than brief bursts of speed. Regular timed prose practice builds the calm focus required to clear key depression benchmarks cleanly.';
 
+const SSC_DEO_PROSE =
+  'Audit teams compile quarterly expenditure statements, reconcile treasury vouchers, and validate departmental asset registers across central and state offices. Data entry operators process statistical tables, verify alphanumeric voucher codes, tabulate revenue receipts, and prepare structured returns for senior reviewing officers. Maintaining uniform finger rhythm at fifteen thousand key depressions per hour demands calm posture, light keystrokes, and minimal corrective backspacing across long technical passages.';
+
 const UK_ADMIN_PROSE =
   'The local council programme coordinates housing applications, library renewals, and community centre bookings throughout the financial year. Administrative officers draft letters to residents, organise committee minutes before Tuesday briefings, and verify invoices received from regional suppliers. Careful attention to British spelling, formal salutations, and date formatting ensures every public response meets service standards and avoids unnecessary follow-up enquiries.';
 
@@ -65,7 +68,7 @@ export const EXAM_PRESETS: Record<PresetId, ExamPreset> = {
     targetKdph: 15000,
     minAccuracy: 95,
     scoringKind: 'ssc',
-    passageWords: tokenize(`${SSC_PROSE_PASSAGE} ${SSC_PROSE_SECOND}`),
+    passageWords: tokenize(`${SSC_DEO_PROSE} ${SSC_PROSE_SECOND}`),
     labelKey: 'options.preset_ssc_deo',
     descKey: 'results.preset_desc_ssc_deo',
   },

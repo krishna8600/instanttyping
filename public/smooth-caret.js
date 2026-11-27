@@ -128,10 +128,11 @@
     toX = nx;
     toY = ny;
 
-    // If we're already there (or extremely close), skip the tween.
+    // If switching lines (wrap or scroll jump) or already at target, snap cleanly
+    // so the caret never sweeps diagonally across wrapped text.
     var dx = toX - fromX;
     var dy = toY - fromY;
-    if (dx * dx + dy * dy < 0.25) {
+    if (Math.abs(dy) > 8 || dx * dx + dy * dy < 0.25) {
       curX = toX;
       curY = toY;
       write(c, curX, curY);
