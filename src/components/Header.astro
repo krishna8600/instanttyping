@@ -178,11 +178,12 @@ const navItems = [
     aria-haspopup="dialog"
     title="View your level, streak, and achievements"
   >
-    <span class="level-orbit" aria-hidden="true"></span>
+    <svg class="chip-user" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 5 0 0 1 16 0v2"/>
+    </svg>
     <span id="nav-profile-level">Lv 1</span>
-    <span class="opacity-40">·</span>
-    <span class="inline-flex items-center gap-1">
-      <span class="text-orange-400 text-xs">🔥</span>
+    <span class="chip-streak">
+      <svg width="15" height="17" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M11 1c1 6-4 7-3 12-2-1-3-3-3-5C-3 16 4 23 10 23s14-7 4-17c1 5-1 5-1 5 1-5-1-9-2-10Z"/></svg>
       <span id="nav-profile-streak">0</span>
     </span>
   </button>
@@ -1056,7 +1057,7 @@ const navItems = [
         const profile = loadProfile();
         const progress = getXpProgressForLevel(profile.xp);
 
-        btnChip?.style.setProperty('--level-progress', progress.progressPercent + '%');
+        btnChip?.setAttribute('aria-label', headerText('profile.title') + ', ' + headerText('results.xp_level', {level: progress.level}) + ', ' + headerText('profile.streak') + ' ' + profile.streak.current);
         if (levelLabel) levelLabel.textContent = `Lv ${progress.level}`;
         if (streakLabel) streakLabel.textContent = String(profile.streak.current);
 

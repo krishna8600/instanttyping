@@ -102,6 +102,23 @@ const faqs = [
       <HomeMascot />
       <a class="launch-test" href="/typing-test/"><span data-i18n="hero.cta">Start typing</span><span aria-hidden="true">→</span></a>
       <script>
+        const desktopMotion = matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px) and (prefers-reduced-motion:no-preference)');
+        for (const card of document.querySelectorAll<HTMLElement>('.guide-card')) {
+          card.onpointermove = event => {
+            if (!desktopMotion.matches || event.pointerType !== 'mouse') return;
+            const box = card.getBoundingClientRect();
+            card.style.setProperty('--light-x', (event.clientX-box.left)+'px');
+            card.style.setProperty('--light-y', (event.clientY-box.top)+'px');
+          };
+        }
+        const launch = document.querySelector<HTMLElement>('.launch-test')!;
+        launch.onpointermove = event => {
+          if (!desktopMotion.matches || event.pointerType !== 'mouse') return;
+          const box = launch.getBoundingClientRect();
+          launch.style.translate = `${(event.clientX-box.x-box.width/2)*.07}px ${(event.clientY-box.y-box.height/2)*.13}px`;
+        };
+        launch.onpointerleave = launch.onpointercancel = () => launch.style.translate = '';
+        desktopMotion.onchange = () => launch.style.translate = '';
         if (new URLSearchParams(location.search).get("mode") === "quote")
           location.replace("/typing-test/?mode=quote");
       </script>
@@ -121,41 +138,21 @@ const faqs = [
  </div>
 
  <div class="home-guide-grid">
- <div class="guide-card guide-card-speed">
- <div class="guide-visual speed-visual" aria-hidden="true">
-   <div class="speed-keys">
-     {['W', 'O', 'R', 'D', '␣'].map((key) => <span class="demo-key">{key}</span>)}
-   </div>
-   <div class="speed-equation"><span>5</span><span class="equation-symbol">=</span><span>1</span></div>
- </div>
- <div class="guide-copy">
- <Icon name="timer" class="w-5 h-5 text-sky-600" aria-hidden="true" />
- <h3><span data-i18n="index.card1_title">What counts as a word?</span></h3>
- <p class="font-normal text-pretty text-sm leading-relaxed text-ds-text-secondary "><span data-i18n="index.card1_body">Five characters count as one word. Type “word” and a space, and you’ve typed one word toward your WPM.</span></p>
- </div>
- </div>
-
- <div class="guide-card guide-card-accuracy">
- <div class="guide-visual accuracy-visual" aria-hidden="true">
-   <div class="accuracy-dial"><span>98<small>%</small></span></div>
- </div>
- <div class="guide-copy">
- <Icon name="target" class="w-5 h-5 text-emerald-600" aria-hidden="true" />
- <h3><span data-i18n="index.card2_title">Try a clean run</span></h3>
- <p class="font-normal text-pretty text-sm leading-relaxed text-ds-text-secondary "><span data-i18n="index.card2_body">Aim for 98% accuracy. If you keep reaching for Backspace, slow down for one line and see where you stumble.</span></p>
- </div>
- </div>
-
- <div class="guide-card guide-card-keys">
- <div class="guide-visual weak-visual" aria-hidden="true">
-   <div class="weak-keys">{['Q', 'W', 'E', 'A', 'S', 'D', 'Z', 'X', 'C'].map((key) => <span class:list={['demo-key', { 'weak-key': ['Q', 'Z'].includes(key) }]}>{key}</span>)}</div>
- </div>
- <div class="guide-copy">
- <Icon name="keyboard" class="w-5 h-5 text-violet-600" aria-hidden="true" />
- <h3><span data-i18n="index.card3_title">Practice what you missed</span></h3>
- <p class="font-normal text-pretty text-sm leading-relaxed text-ds-text-secondary "><span data-i18n="index.card3_body">Missed the same key twice? After the test, practice the words you got wrong while the movement is still fresh.</span></p>
- </div>
- </div>
+   <article class="guide-card">
+     <div class="guide-visual" aria-hidden="true"><div class="key-strip">{['W','O','R','D','␣'].map(key => <kbd>{key}</kbd>)}</div></div>
+     <h3><span data-i18n="index.card1_title">What counts as a word?</span></h3>
+     <p><span data-i18n="index.card1_body">Five characters count as one word. Type “word” and a space, and you’ve typed one word toward your WPM.</span></p>
+   </article>
+   <article class="guide-card">
+     <div class="guide-visual" aria-hidden="true"><div class="score-dial"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="98 2"/></svg><strong>98<small>%</small></strong></div></div>
+     <h3><span data-i18n="index.card2_title">Try a clean run</span></h3>
+     <p><span data-i18n="index.card2_body">Aim for 98% accuracy. If you keep reaching for Backspace, slow down for one line and see where you stumble.</span></p>
+   </article>
+   <article class="guide-card">
+     <div class="guide-visual" aria-hidden="true"><div class="key-strip practice-strip">{['Q','W','E','A','S','D'].map(key => <kbd>{key}</kbd>)}</div></div>
+     <h3><span data-i18n="index.card3_title">Practice what you missed</span></h3>
+     <p><span data-i18n="index.card3_body">Missed the same key twice? After the test, practice the words you got wrong while the movement is still fresh.</span></p>
+   </article>
  </div>
 
  <!-- Typing Speed Milestones Table -->
@@ -341,140 +338,49 @@ const faqs = [
 
   .home-section-heading p { font-size: 15px; line-height: 1.75; }
 
-  .home-guide-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: 14px;
-    margin-bottom: clamp(24px, 4vw, 40px);
+  .home-guide .home-section-heading {text-align:center;display:grid;justify-items:center;gap:8px}
+  .home-guide .home-section-heading > div {color:var(--guide-accent);margin:0}
+  .home-guide .home-section-heading p {max-width:62ch;margin:0;text-wrap:pretty}
+  .home-guide {--guide-accent:#006860;--guide-surface:#ffffffb8;--guide-edge:#ffffffaa;--shine:#52e9cb36}
+  :global(html.dark) .home-guide {--guide-accent:#8ce8d7;--guide-surface:#10212588;--guide-edge:#ffffff24;--shine:#80f8da1c}
+  .home-guide-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 48px}
+  .guide-card {position:relative;isolation:isolate;overflow:hidden;padding:clamp(18px,2.2vw,30px);border:1px solid var(--guide-edge);border-radius:22px;background:var(--guide-surface);backdrop-filter:blur(18px);box-shadow:inset 0 1px #ffffff0c,0 12px 32px #08152110}
+  .guide-card h3 {font-size:clamp(19px,1.7vw,23px);font-weight:620;line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
+  .guide-card p {margin-top:10px;color:var(--text-secondary);font-size:15px;line-height:1.65;text-wrap:pretty}
+  .guide-visual {height:128px;display:grid;place-items:center;margin-bottom:16px}
+  .key-strip {display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:min(100%,218px);transform:perspective(600px) rotateX(18deg) rotateZ(-5deg)}
+  .key-strip kbd {display:grid;place-items:center;aspect-ratio:1;border-radius:8px;background:linear-gradient(155deg,#fff,#cad7e3);color:#183142;box-shadow:0 4px #7e91a2,0 9px 10px #0003;font:600 16px var(--font-mono);padding:0;border:none}
+  .practice-strip {grid-template-columns:repeat(3,1fr);width:126px;gap:8px 6px}
+  .practice-strip kbd:nth-child(n+4){translate:10px 0}
+  .key-strip:not(.practice-strip) kbd:last-child,.practice-strip kbd:is(:first-child,:last-child) {background:linear-gradient(145deg,#95ffe6,#49c6c6);box-shadow:0 4px #21888c,0 9px 12px #0003}
+  .score-dial {width:100px;aspect-ratio:1;position:relative;display:grid;place-items:center;color:var(--guide-accent)}
+  .score-dial svg {position:absolute;inset:0;rotate:-90deg;fill:none;stroke:currentColor;stroke-width:6}
+  .score-dial circle:first-child {opacity:.13}
+  .score-dial strong {font-size:30px;letter-spacing:-.05em}
+  .score-dial small {font-size:16px;margin-left:2px}
+  @media(max-width:840px){
+    .home-guide-grid {grid-template-columns:1fr;gap:12px}
+    .guide-card {display:grid;grid-template-columns:30% 1fr;column-gap:18px;align-content:center}
+    .guide-visual {grid-row:span 2;height:auto;margin:0;min-height:96px}
+    .guide-card h3 {align-self:end}
+    .guide-card p {font-size:14px}
+    .key-strip {gap:2px}
+    .key-strip kbd {font-size:clamp(10px,2.4vw,15px);border-radius:4px}
+    .practice-strip {width:min(90%,114px);row-gap:6px}
+    .score-dial {width:min(100%,88px)}
+    .score-dial strong {font-size:22px}
   }
-
-  .guide-card {
-    display: grid;
-    grid-template-columns: minmax(106px, .85fr) minmax(0, 1.15fr);
-    overflow: clip;
-    border-radius: 22px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    box-shadow: var(--shadow-card);
+  @media(max-width:480px){
+    .guide-card {display:block;text-align:center}
+    .guide-visual {margin-bottom:12px}
+    .key-strip {width:168px;gap:5px}
+    .practice-strip {width:100px;row-gap:8px}
+    .key-strip kbd {font-size:14px;border-radius:6px}
   }
-
-  .guide-card-speed {
-    grid-row: span 2;
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(240px, 1fr) auto;
+  @media(hover:hover) and (pointer:fine) and (min-width:900px) and (prefers-reduced-motion:no-preference) {
+    .guide-card::before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(225px at var(--light-x) var(--light-y),var(--shine),transparent);opacity:0;transition:opacity .2s}
+    .guide-card:hover::before {opacity:1}
   }
-
-  .guide-copy {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 9px;
-    padding: clamp(16px, 2.8vw, 28px);
-  }
-
-  .guide-copy h3 {
-    font-size: clamp(17px, 2vw, 24px);
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -.035em;
-  }
-
-  .guide-visual {
-    display: grid;
-    place-items: center;
-    min-height: 150px;
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    perspective: 650px;
-    background: #101827;
-    color: #f8fafc;
-  }
-
-  .speed-visual {
-    align-content: center;
-    gap: 10px;
-    padding: 30px 16px;
-    background: radial-gradient(ellipse at 50% 80%, #126866 0, #123944 37%, #101827 76%);
-  }
-
-  .speed-visual::before {
-    content: '';
-    position: absolute;
-    inset: -35% -20%;
-    z-index: -1;
-    opacity: .2;
-    background-image: linear-gradient(#8effec45 1px, transparent 1px), linear-gradient(90deg, #8effec45 1px, transparent 1px);
-    background-size: 26px 26px;
-    transform: rotateX(54deg) translateY(30%);
-    mask-image: radial-gradient(ellipse, #000, transparent 72%);
-  }
-
-  .speed-keys, .weak-keys {
-    display: grid;
-    gap: 5px;
-    transform: rotateX(24deg) rotateZ(-6deg);
-  }
-
-  .speed-keys { grid-template-columns: repeat(5, 1fr); width: min(92%, 340px); }
-  .demo-key {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
-    border: 1px solid #ffffff40;
-    border-radius: 9px;
-    background: linear-gradient(150deg, #44556d, #202e42 72%);
-    box-shadow: inset 0 1px #ffffff35, 0 5px 0 #111c2c, 0 9px 14px #0008;
-    font: 600 clamp(14px, 2.8vw, 22px)/1 var(--font-mono);
-  }
-
-  .speed-keys .demo-key:last-child {
-    color: #092a35;
-    background: linear-gradient(150deg, #8cf9e3, #39bbbe);
-    box-shadow: inset 0 1px #ffffff50, 0 5px #095557, 0 9px 14px #0008;
-  }
-
-  .speed-equation {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font: 550 clamp(28px, 5vw, 52px)/1.1 var(--font-mono);
-    letter-spacing: -.07em;
-  }
-  .equation-symbol { color: #82ebdc; font-size: .55em; }
-
-  .accuracy-visual { background: radial-gradient(ellipse, #174952, #101827 75%); }
-  .accuracy-dial {
-    display: grid;
-    place-items: center;
-    width: min(77%, 132px);
-    aspect-ratio: 1;
-    padding: 9px;
-    border-radius: 50%;
-    background: conic-gradient(#6ee7d2 0% 98%, #35565b 98% 100%);
-    box-shadow: 0 12px 26px #0005, 0 0 40px #6ee7d222;
-    transform: rotateX(14deg) rotateY(-12deg);
-  }
-  .accuracy-dial > span {
-    display: grid;
-    grid-auto-flow: column;
-    align-content: center;
-    justify-content: center;
-    align-items: baseline;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: #112532;
-    font: 600 clamp(17px, 3vw, 32px)/1 var(--font-mono);
-    letter-spacing: -.08em;
-  }
-  .accuracy-dial small { font-size: .52em; color: #a2e4df; }
-
-  .weak-visual { background: radial-gradient(ellipse at 50% 45%, #21505c, #101827 75%); }
-  .weak-keys { grid-template-columns: repeat(3, 1fr); width: min(67%, 132px); gap: 4px; }
-  .weak-keys .demo-key { font-size: clamp(10px, 1.6vw, 15px); border-radius: 5px; box-shadow: inset 0 1px #ffffff25, 0 3px #101b29, 0 5px 8px #0007; }
-  .weak-keys .weak-key { color: #092a35; background: linear-gradient(#8cf9e3, #39bbbe); }
 
   .home-test-links a {
     min-height: 66px;
@@ -484,42 +390,6 @@ const faqs = [
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .home-test-links a:hover { transform: translateY(-3px); }
-  }
-
-  /* Only the decorative models move. The accessible copy remains in its final position. */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .speed-keys, .weak-keys {
-        animation: guide-key-tilt 1s linear both;
-        animation-timeline: view(block);
-        animation-range: entry 0% cover 50%;
-      }
-      .accuracy-dial {
-        animation: guide-dial-tilt 1s linear both;
-        animation-timeline: view(block);
-        animation-range: entry 0% cover 50%;
-      }
-      @keyframes guide-key-tilt {
-        from { transform: rotateX(45deg) rotateZ(-13deg) translateY(12px) scale(.86); }
-        to { transform: rotateX(24deg) rotateZ(-6deg) translateY(0) scale(1); }
-      }
-      @keyframes guide-dial-tilt {
-        from { transform: rotateX(48deg) rotateY(-24deg) scale(.82); }
-        to { transform: rotateX(14deg) rotateY(-12deg) scale(1); }
-      }
-    }
-  }
-
-  @media (max-width: 760px) {
-    .home-guide-grid { grid-template-columns: 1fr; }
-    .guide-card-speed { grid-row: auto; grid-template-rows: minmax(190px, auto) auto; }
-    .guide-card:not(.guide-card-speed) { grid-template-columns: minmax(96px, .8fr) minmax(0, 1.4fr); }
-    .guide-copy { padding: 18px; }
-  }
-
-  @media (max-width: 350px) {
-    .guide-card:not(.guide-card-speed) { grid-template-columns: 1fr; }
-    .guide-visual { min-height: 130px; }
   }
 
   @media (prefers-reduced-motion: reduce) {

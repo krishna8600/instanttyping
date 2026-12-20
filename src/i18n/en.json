@@ -1073,6 +1073,8 @@
   "results.exam_caveat": "Practice score only — confirm exact parameters against the latest official exam or employer notice.",
   "results.replay_title": "Run Replay",
   "results.replay_subtitle": "Watch your pacing and typos in sequence.",
+  "results.replay_pause": "Pause",
+  "results.replay_resume": "Resume",
   "results.replay_play": "Watch Replay",
   "results.replay_stop": "Stop Replay",
   "results.pb_gap_goal": "{gap} WPM to your {pb} WPM PB",

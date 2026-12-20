@@ -1073,6 +1073,8 @@
   "results.exam_caveat": "Nur Übungswert — genaue Vorgaben bitte in der aktuellen offiziellen Prüfungsordnung prüfen.",
   "results.replay_title": "Lauf-Wiedergabe",
   "results.replay_subtitle": "Tempo und Tippfehler in zeitlicher Reihenfolge ansehen.",
+  "results.replay_pause": "Pause",
+  "results.replay_resume": "Fortsetzen",
   "results.replay_play": "Replay starten",
   "results.replay_stop": "Replay stoppen",
   "results.pb_gap_goal": "{gap} WPM bis zu deinem {pb} WPM Rekord",

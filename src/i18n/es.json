@@ -1073,6 +1073,8 @@
   "results.exam_caveat": "Solo puntuación de práctica — confirma los requisitos en la convocatoria oficial vigente.",
   "results.replay_title": "Repetición de la prueba",
   "results.replay_subtitle": "Observa tu ritmo y errores en secuencia.",
+  "results.replay_pause": "Pausar",
+  "results.replay_resume": "Continuar",
   "results.replay_play": "Ver repetición",
   "results.replay_stop": "Detener repetición",
   "results.pb_gap_goal": "{gap} PPM para superar tu récord de {pb} PPM",

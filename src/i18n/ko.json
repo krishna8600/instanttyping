@@ -1073,6 +1073,8 @@
   "results.exam_caveat": "연습용 점수입니다. 최신 공식 시험 공고에서 정확한 기준을 확인하세요.",
   "results.replay_title": "타이핑 리플레이",
   "results.replay_subtitle": "입력 리듬과 오타를 순서대로 다시 봅니다.",
+  "results.replay_pause": "일시 정지",
+  "results.replay_resume": "계속",
   "results.replay_play": "리플레이 보기",
   "results.replay_stop": "중지",
   "results.pb_gap_goal": "최고 기록({pb} WPM)까지 {gap} WPM 남음",

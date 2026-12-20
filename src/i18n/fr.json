@@ -1073,6 +1073,8 @@
   "results.exam_caveat": "Score d’entraînement uniquement — vérifiez les critères dans l’avis officiel en vigueur.",
   "results.replay_title": "Relecture de la session",
   "results.replay_subtitle": "Revoyez votre rythme et vos fautes dans l’ordre.",
+  "results.replay_pause": "Pause",
+  "results.replay_resume": "Reprendre",
   "results.replay_play": "Voir le replay",
   "results.replay_stop": "Arrêter",
   "results.pb_gap_goal": "{gap} MPM avant votre record de {pb} MPM",

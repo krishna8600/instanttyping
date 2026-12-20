@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import geistUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import monoUrl from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
@@ -121,6 +122,8 @@ const ogImage = `${siteUrl}/og-image.png`;
       navigation: auto;
     }
 
+    ::view-transition { pointer-events: none; }
+
     ::view-transition-old(root) {
       animation: ptt-vt-fade-out 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
       mix-blend-mode: plus-lighter;
@@ -133,12 +136,14 @@ const ogImage = `${siteUrl}/og-image.png`;
 
     @keyframes ptt-vt-fade-out {
       to {
+        translate: -14px 0;
         opacity: 0;
       }
     }
 
     @keyframes ptt-vt-fade-in {
       from {
+        translate: 18px 0;
         opacity: 0;
       }
     }

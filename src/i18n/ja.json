@@ -1073,6 +1073,8 @@
   "results.exam_caveat": "練習用スコアです。最新の公式要項で正確な基準をご確認ください。",
   "results.replay_title": "入力リプレイ",
   "results.replay_subtitle": "入力ペースと誤入力を順番に再生します。",
+  "results.replay_pause": "一時停止",
+  "results.replay_resume": "再開",
   "results.replay_play": "リプレイ再生",
   "results.replay_stop": "停止",
   "results.pb_gap_goal": "自己ベスト ({pb} WPM) まであと {gap} WPM",

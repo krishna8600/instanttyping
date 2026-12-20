@@ -847,7 +847,9 @@ const {
         type="button"
         class="btn-secondary min-h-[44px] sm:min-h-[32px] sm:h-8 px-3 text-xs flex items-center gap-1.5"
       >
-        <Icon name="replay" class="w-4 h-4" />
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path pathLength="1" d="M4 11a8 8 0 1 1 2 7"/><path d="M4 5v6h6"/>
+        </svg>
         <span data-i18n="test.restart">Restart</span>
       </button>
       <span class="hidden sm:inline font-mono text-[11px] text-[#5e5e62] dark:text-[#86868B]">
@@ -899,7 +901,9 @@ const {
         type="button"
         class="btn-primary"
       >
-        <Icon name="replay" class="w-4 h-4" />
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path pathLength="1" d="M4 11a8 8 0 1 1 2 7"/><path d="M4 5v6h6"/>
+        </svg>
         <span data-i18n="results.retry">Restart Test</span>
       </button>
       </div>
@@ -1175,6 +1179,7 @@ const {
             type="button"
             class="btn-secondary text-xs !py-1.5 !px-3 min-h-[36px] inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]"
           >
+            <svg width="15" height="15" viewBox="0 0 16 16" class="replay-symbol" aria-hidden="true" fill="currentColor"><path d="M0 0H16V16H0Z"/><path d="M0 0H16V16H0Z"/></svg>
             <span id="replay-btn-label" data-i18n="results.replay_play">Watch Replay</span>
           </button>
         </div>
@@ -1326,8 +1331,7 @@ const {
       settingsBtn?.setAttribute('aria-expanded', String(open));
       settingsPanel.classList.toggle('hidden', !open);
       settingsPanel.classList.toggle('flex', open);
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      settingsPanel.classList.toggle('animate-spring-enter', open && !prefersReduced);
+      settingsPanel.inert = !open;
       if (settingsBackdropEl) settingsBackdropEl.classList.toggle('hidden', !open);
     }
     if (settingsBtn && settingsPanel) {
@@ -1426,7 +1430,7 @@ const {
   };
   import { animate } from "animejs";
   import { getLanguage, updateDOM, t, loadLanguage, type SupportedLanguage } from "../i18n";
-  import { recordTest, recordModePb, getLevel, getDailyProgress, loadProgress } from "../scripts/progress";
+  import { recordTest, recordModePb, getDailyProgress } from "../scripts/progress";
   import {
     EXAM_PRESETS,
     isExamPreset,
@@ -1443,7 +1447,7 @@ const {
   }
   import { createDock } from "../scripts/dock";
   import { createCopyButton } from "../scripts/copy-button";
-  import { countUp } from "../scripts/count-up";
+  import { cancelCounters, countUp } from "../scripts/count-up";
   import {
     TOP_200_WORDS,
     TOP_1000_WORDS,
@@ -2173,7 +2177,19 @@ const {
     // Other modules may mount after the first passage has been drawn.
     window.addEventListener("typing-guide-ready", dispatchNextChar);
 
+    let surfaceMotion: Animation | undefined;
+    function enterPanel(el: HTMLElement, direction: number) {
+      surfaceMotion?.cancel();
+      if (cachedPrefersReduced) return;
+      surfaceMotion = el.animate([
+        { opacity: .64, transform: `translateX(${direction * 18}px) scale(.976)` },
+        { opacity: 1, transform: "none" }
+      ], { duration: 230, easing: "cubic-bezier(.2,.8,.2,1)" });
+    }
     function resetTest(userInitiated: boolean = false) {
+      cancelCounters(resultsPanel);
+      surfaceMotion?.cancel();
+      const returning = !resultsPanel.classList.contains("hidden");
       const wasActiveOrCompleted = testActive || testCompleted;
       if (testActive) {
         emitTyping('typing-stop');
@@ -2230,6 +2246,17 @@ const {
       actionBar.classList.remove("hidden");
       
       resultsPanel.classList.add("hidden");
+      if (returning) enterPanel(typingSurfaceWrapper, -1);
+      if (!cachedPrefersReduced && (userInitiated || wasActiveOrCompleted)) {
+        const glyph = restartBtn.querySelector("svg");
+        glyph?.getAnimations().forEach(a => a.cancel());
+        const arc = glyph?.querySelector("path");
+        arc?.getAnimations().forEach(animation => animation.cancel());
+        arc?.animate([{strokeDasharray:"1",strokeDashoffset:".72"},{strokeDasharray:"1",strokeDashoffset:"0"}],
+          {duration:300,easing:"ease-out"});
+        glyph?.animate([{rotate:"-210deg",scale:".78"},{rotate:"0deg",scale:"1"}],
+          {duration:320,easing:"cubic-bezier(.2,.8,.2,1)"});
+      }
       focusPrompt.classList.remove("hidden");
       focusPrompt.classList.remove("opacity-0", "pointer-events-none");
       focusPrompt.style.display = "";
@@ -2518,8 +2545,9 @@ const {
         if (isDailyQuoteActive) {
           window.dispatchEvent(new CustomEvent('daily-quote-completed', { detail: currentQuoteObj }));
         }
-        (window as any).__lastProfileResult = lastProfileResult;
+
       } catch (e) {
+        lastProfileResult = null;
         console.error("Failed to update profile after test:", e);
       }
 
@@ -2594,9 +2622,9 @@ const {
           ? `${targetDuration}s`
           : currentMode === "words"
             ? `${targetWordCount} ${t("test.words", lang)}`
-            : currentMode;
+            : t("test.mode_" + currentMode, lang);
         const corpusOption = wordbankSelect?.selectedOptions?.[0]?.textContent?.trim() || currentWordbankName;
-        ctxEl.textContent = `${modeLabel} · ${corpusOption} · ${lang.toUpperCase()}`;
+        ctxEl.textContent = [modeLabel, ...(currentMode === "time" || currentMode === "words" ? [corpusOption] : []), lang.toUpperCase()].join(" · ");
       }
 
       const bandEl = document.getElementById("res-band");
@@ -2870,36 +2898,44 @@ const {
         if (log.length >= 3) {
           replayCard.classList.remove("hidden");
           stopRunReplay();
-          replayBtn.onclick = () => {
-            if (replayTimers.length > 0) {
+          const start = log[0].timestamp;
+          const length = Math.max(1, log[log.length - 1].timestamp - start);
+          let cursor = 0;
+          let elapsed = 0;
+          let origin = 0;
+          function renderFrame(now: number) {
+            elapsed = Math.max(0, now - origin);
+            const before = cursor;
+            while (cursor < log.length && log[cursor].timestamp - start <= elapsed) {
+              const entry = log[cursor++];
+              const sp = document.createElement("span");
+              sp.textContent = entry.char;
+              sp.className = entry.isCorrect ? "char-correct" : "char-error";
+              replayViewport!.appendChild(sp);
+            }
+            if (cursor !== before) {
+              replayViewport!.scrollTop = replayViewport!.scrollHeight;
+              if (replayStatus) replayStatus.textContent =
+                `${(Math.min(elapsed,length)/1000).toFixed(1)}s / ${(length/1000).toFixed(1)}s`;
+            }
+            if (cursor === log.length) {
               stopRunReplay();
+              cursor = elapsed = 0;
+            } else replayFrame = requestAnimationFrame(renderFrame);
+          }
+          replayBtn.onclick = () => {
+            if (replayFrame !== undefined) {
+              elapsed = performance.now() - origin;
+              stopRunReplay("results.replay_resume");
               return;
             }
             replayViewport.classList.remove("hidden");
-            replayViewport.innerHTML = "";
-            replayBtnLabel.textContent = t("results.replay_stop", lang);
-            const tStart = log[0].timestamp;
-            const totalElapsed = Math.max(0.1, (log[log.length - 1].timestamp - tStart) / 1000);
-            for (let i = 0; i < log.length; i++) {
-              const entry = log[i];
-              const delay = Math.min(20000, Math.max(0, entry.timestamp - tStart));
-              const tid = window.setTimeout(() => {
-                const sp = document.createElement("span");
-                sp.textContent = entry.char;
-                sp.className = entry.isCorrect ? "char-correct" : "char-error";
-                replayViewport.appendChild(sp);
-                replayViewport.scrollTop = replayViewport.scrollHeight;
-                if (replayStatus) {
-                  const sec = ((entry.timestamp - tStart) / 1000).toFixed(1);
-                  replayStatus.textContent = `${sec}s / ${totalElapsed.toFixed(1)}s`;
-                }
-                if (i === log.length - 1) {
-                  replayTimers = [];
-                  replayBtnLabel.textContent = t("results.replay_play", lang);
-                }
-              }, delay);
-              replayTimers.push(tid);
-            }
+            if (!cursor) replayViewport.replaceChildren();
+            replayBtn.dataset.playing = "true";
+            replayBtnLabel.dataset.i18n = "results.replay_pause";
+            replayBtnLabel.textContent = t("results.replay_pause");
+            origin = performance.now() - elapsed;
+            replayFrame = requestAnimationFrame(renderFrame);
           };
         } else {
           replayCard.classList.add("hidden");
@@ -2940,7 +2976,7 @@ const {
       const xpProgressPercent = document.getElementById("xp-receipt-progress-percent");
       const xpProgressBar = document.getElementById("xp-receipt-progress-bar");
 
-      const profileResult = lastProfileResult || (window as any).__lastProfileResult;
+      const profileResult = lastProfileResult;
       if (xpReceipt && profileResult && profileResult.xpAwarded.eligible) {
         xpReceipt.classList.remove("hidden");
         if (xpTotalEl) countUp(xpTotalEl, profileResult.xpAwarded.total, { duration: 800, prefix: "+", suffix: " XP" });
@@ -3020,14 +3056,13 @@ const {
       if (psych) {
         const strip = document.getElementById("res-progress-strip");
         if (strip) strip.classList.remove("hidden");
-        const prog = loadProgress();
-        const lvl = getLevel(prog.xp);
+        const level = getXpProgressForLevel(lastProfileResult?.profile.xp ?? 0);
         const daily = getDailyProgress();
-        document.getElementById("res-streak")!.textContent = String(psych.streak);
-        document.getElementById("res-level-title")!.textContent = t("level." + lvl.title.toLowerCase()) || lvl.title;
-        (document.getElementById("res-xp-bar")! as HTMLElement).style.width = `${Math.round(lvl.progress * 100)}%`;
+        countUp(document.getElementById("res-streak")!, lastProfileResult?.profile.streak.current ?? psych.streak, {duration:560});
+        document.getElementById("res-level-title")!.textContent = t("results.xp_level", {level: level.level});
+        (document.getElementById("res-xp-bar")! as HTMLElement).style.width = `${Math.round(level.progressPercent)}%`;
         const resXpTextEl = document.getElementById("res-xp-text");
-        if (resXpTextEl) countUp(resXpTextEl, psych.xpGained, { duration: 800, prefix: "+", suffix: " XP" });
+        if (resXpTextEl) countUp(resXpTextEl, lastProfileResult?.xpAwarded.total ?? 0, { duration: 800, prefix: "+", suffix: " XP" });
         document.getElementById("res-daily")!.textContent = `${daily.done}/${daily.goal}`;
         const pbKey = isExamPreset(currentWordbankName)
           ? currentWordbankName
@@ -3059,6 +3094,7 @@ const {
         }
       }
       resultsPanel.classList.remove("hidden");
+      enterPanel(resultsPanel, 1);
       renderTimelineChart(
         summary.perSecondInstantWpm || perSecondInstantWpm,
         summary.secondBySecondWpm || secondBySecondWpm
@@ -3403,6 +3439,8 @@ const {
     });
 
     function handleCharacterInput(char: string) {
+      surfaceMotion?.cancel();
+      surfaceMotion = undefined;
       if (testCompleted) return;
       if (strict && testActive && currentMode === "time" && performance.now() - startTime >= targetDuration * 1000) {
         finishTest();
@@ -3951,9 +3989,11 @@ const {
       const slider = document.getElementById("mode-tab-slider");
       if (!slider) return;
       const applyPos = () => {
+        if (activeBtn.getAttribute("aria-pressed") !== "true") return;
         const x = activeBtn.offsetLeft;
         const w = activeBtn.offsetWidth;
-        slider.style.transform = `translate3d(${x}px, 0, 0) scaleX(${w / 64})`;
+        slider.style.width = w + "px";
+        slider.style.transform = `translate3d(${x}px, 0, 0)`;
       };
       applyPos();
       requestAnimationFrame(applyPos);
@@ -4236,34 +4276,21 @@ const {
     });
 
     function crossfadeWords(onSwap: () => void) {
-      const reduced = typeof window !== "undefined" &&
-        typeof window.matchMedia === "function" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      if (reduced) {
-        onSwap();
-        return;
-      }
-
-      wordsWrapper.classList.add("words-crossfade-out");
-      safeSetTimeout(() => {
-        onSwap();
-        wordsWrapper.classList.remove("words-crossfade-out");
-        wordsWrapper.classList.add("words-crossfade-in");
-        safeSetTimeout(() => {
-          wordsWrapper.classList.remove("words-crossfade-in");
-        }, 90);
-      }, 90);
+      onSwap();
+      if (!testActive && !testCompleted) enterPanel(typingSurfaceWrapper, -1);
     }
 
-    let replayTimers: number[] = [];
-    function stopRunReplay() {
-      for (let i = 0; i < replayTimers.length; i++) {
-        clearTimeout(replayTimers[i]);
-      }
-      replayTimers = [];
+    let replayFrame: number | undefined;
+    function stopRunReplay(label = "results.replay_play") {
+      if (replayFrame !== undefined) cancelAnimationFrame(replayFrame);
+      replayFrame = undefined;
+      const button = document.getElementById("btn-replay-run");
+      if (button) button.dataset.playing = "false";
       const btnLabel = document.getElementById("replay-btn-label");
-      if (btnLabel) btnLabel.textContent = t("results.replay_play");
+      if (btnLabel) {
+        btnLabel.dataset.i18n = label;
+        btnLabel.textContent = t(label);
+      }
     }
 
     wordbankSelect.addEventListener("change", () => {

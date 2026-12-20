@@ -1073,6 +1073,8 @@
   "results.exam_caveat": "Apenas pontuação de prática — confirme as regras no edital oficial atualizado.",
   "results.replay_title": "Replay da tentativa",
   "results.replay_subtitle": "Veja seu ritmo e seus erros em sequência.",
+  "results.replay_pause": "Pausar",
+  "results.replay_resume": "Continuar",
   "results.replay_play": "Ver replay",
   "results.replay_stop": "Parar replay",
   "results.pb_gap_goal": "{gap} PPM para o seu recorde de {pb} PPM",

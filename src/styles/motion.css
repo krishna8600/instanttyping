@@ -1,0 +1,59 @@
+/* Motion changes presentation only. Native controls remain interactive throughout. */
+.replay-symbol path:first-child {clip-path:polygon(16% 8%,51% 29%,51% 71%,16% 92%)}
+.replay-symbol path:last-child {clip-path:polygon(49% 28%,88% 50%,88% 50%,49% 72%)}
+[data-playing=true] .replay-symbol path:first-child {clip-path:polygon(15% 10%,40% 10%,40% 90%,15% 90%)}
+[data-playing=true] .replay-symbol path:last-child {clip-path:polygon(60% 10%,85% 10%,85% 90%,60% 90%)}
+
+#ach-grid {align-items:start}
+#ach-grid summary {cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;list-style:none}
+#ach-grid summary::-webkit-details-marker {display:none}
+#ach-grid summary span:first-child {margin-right:auto}
+#ach-grid summary::after {content:'+';font-size:20px}
+#ach-grid details[open] summary::after {rotate:45deg}
+#ach-grid details[open] {background:#60e0c312;border-color:#37a99599;opacity:1}
+.faq-item:has([aria-expanded=true]) {background:#72c7bd12;border-radius:16px;padding-inline:16px}
+#engine-toolbar #mode-tab-slider {transform-origin:left center}
+#engine-toolbar :is(#time-options,#words-options) {animation:none}
+#results-panel :is(#res-net-wpm,#res-accuracy,#res-streak,#res-xp-text) {font-variant-numeric:tabular-nums}
+
+@media(prefers-reduced-motion:no-preference) {
+  :is(.launch-test,#btn-restart-test,#btn-modal-restart,#btn-next-test,#btn-start-custom,#engine-toolbar .mode-tab-btn,#engine-toolbar .word-count-btn,.seg-opt span) {
+    transition:scale .19s cubic-bezier(.15,.85,.22,1.4),translate .16s ease-out,background-color .18s,color .15s,transform .18s ease-out;
+  }
+  :is(.launch-test,#btn-restart-test,#btn-modal-restart,#btn-next-test,#btn-start-custom,#engine-toolbar .mode-tab-btn,#engine-toolbar .word-count-btn):active,
+  .seg-opt:active span {scale:.94;transition-duration:55ms}
+  #engine-toolbar .mode-tab-btn:active {transform:none}
+  #engine-toolbar .mode-tab-btn {transition:scale .16s ease-out,color .14s ease-out!important}
+  #engine-toolbar #settings-panel {
+    animation:none;transform-origin:top right;
+    transition:opacity .16s,translate .19s ease-out,scale .19s ease-out,display .19s allow-discrete;
+  }
+  #engine-toolbar #settings-panel.hidden {opacity:0;translate:0 -10px;scale:.965;pointer-events:none}
+  @starting-style {
+    #engine-toolbar #settings-panel:not(.hidden) {opacity:0;translate:0 -10px;scale:.965}
+  }
+  #engine-toolbar #mode-tab-slider {transition:transform .24s cubic-bezier(.2,.85,.2,1),width .24s cubic-bezier(.2,.85,.2,1)}
+  #time-options .seg-pill {transition:transform .24s cubic-bezier(.2,.85,.2,1),opacity .12s}
+  .replay-symbol path {transition:clip-path .18s ease-out}
+  #btn-theme-toggle, #btn-sound-toggle, #btn-settings-sound-toggle {display:grid;place-items:center}
+  :is(#btn-theme-toggle,#btn-sound-toggle,#btn-settings-sound-toggle) > span[id*="icon"] {
+    grid-area:1/1;display:flex!important;align-items:center;justify-content:center;
+    transition:opacity .15s,rotate .23s ease-out,scale .22s ease-out;
+  }
+  html.dark #btn-theme-toggle #theme-icon-moon,html:not(.dark) #btn-theme-toggle #theme-icon-sun,
+  :is(#btn-sound-toggle,#btn-settings-sound-toggle) > span.hidden {opacity:0;scale:.4;rotate:-65deg;pointer-events:none}
+  #ach-grid summary::after {transition:rotate .18s}
+  #ach-grid details {transition:background-color .2s,border-color .2s,opacity .2s}
+  #ach-grid details::details-content {
+    interpolate-size:allow-keywords;block-size:0;overflow:hidden;
+    transition:block-size .22s ease-out,content-visibility .22s allow-discrete;
+  }
+  #ach-grid details[open]::details-content {block-size:auto}
+  .faq-item {transition:background-color .22s,padding-inline .22s,border-radius .22s}
+  .faq-answer {transition:grid-template-rows .24s cubic-bezier(.2,.8,.2,1)}
+  #profile-popover:not(.hidden),#run-achievements span {animation:unfold .2s ease-out;transform-origin:top center}
+  @keyframes unfold {from {opacity:0;scale:.96;translate:0 -5px}}
+}
+@media(prefers-reduced-motion:reduce){
+  .faq-answer,.faq-icon,#mode-tab-slider,#time-options .seg-pill {transition:none!important}
+}

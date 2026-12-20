@@ -1,7 +1,7 @@
 /**
  * src/scripts/count-up.ts
  * Vanilla JS/TS count-up for headline KPI numbers (WPM, Accuracy, XP).
- * Uses IntersectionObserver + requestAnimationFrame.
+ * Only the most recent animation for each result may write to it.
  * Resolves instantly when prefers-reduced-motion is active.
  * Zero external libraries, zero copied code.
  */
@@ -19,6 +19,16 @@ export interface CountUpOptions {
   onDone?: () => void;
 }
 
+const pending = new Map<HTMLElement, number>();
+
+export function cancelCounters(panel: HTMLElement): void {
+  for (const [el, id] of pending) {
+    if (!panel.contains(el)) continue;
+    cancelAnimationFrame(id);
+    pending.delete(el);
+  }
+}
+
 export function countUp(
   el: HTMLElement,
   target: number,
@@ -32,6 +42,11 @@ export function countUp(
     onDone,
   } = options;
 
+  const previous = pending.get(el);
+  if (previous !== undefined) {
+    cancelAnimationFrame(previous);
+    pending.delete(el);
+  }
   const isReduced = typeof window !== "undefined" &&
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -45,55 +60,16 @@ export function countUp(
     return;
   }
 
-  let hasAnimated = false;
-  const startAnimation = () => {
-    if (hasAnimated) return;
-    hasAnimated = true;
-    el.textContent = format(0);
-    const startTs = performance.now();
-
-    function step(now: number) {
-      const elapsed = now - startTs;
-      const progress = Math.min(1, elapsed / duration);
-      // easeOutCubic: fast initial burst, decelerates softly to target
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = target * eased;
-      el.textContent = format(current);
-
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      } else {
-        el.textContent = format(target);
-        onDone?.();
-      }
+  const start = performance.now();
+  el.textContent = format(0);
+  function step(now: number) {
+    const progress = Math.max(0, Math.min(1, (now - start) / duration));
+    el.textContent = format(target * (1 - (1 - progress) ** 3));
+    if (progress < 1) pending.set(el, requestAnimationFrame(step));
+    else {
+      pending.delete(el);
+      onDone?.();
     }
-
-    requestAnimationFrame(step);
-  };
-
-  if (typeof IntersectionObserver !== "undefined") {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            observer.disconnect();
-            startAnimation();
-            break;
-          }
-        }
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(el);
-
-    // Safeguard fallback: if observer doesn't trigger within 250ms, animate anyway
-    setTimeout(() => {
-      if (!hasAnimated) {
-        try { observer.disconnect(); } catch {}
-        startAnimation();
-      }
-    }, 250);
-  } else {
-    startAnimation();
   }
+  pending.set(el, requestAnimationFrame(step));
 }

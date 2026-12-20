@@ -1073,6 +1073,8 @@
   "results.exam_caveat": "Solo punteggio di pratica — verifica i requisiti nel bando ufficiale aggiornato.",
   "results.replay_title": "Replay della prova",
   "results.replay_subtitle": "Rivedi il tuo ritmo e gli errori in sequenza.",
+  "results.replay_pause": "Pausa",
+  "results.replay_resume": "Riprendi",
   "results.replay_play": "Guarda replay",
   "results.replay_stop": "Ferma replay",
   "results.pb_gap_goal": "{gap} WPM al tuo record di {pb} WPM",
