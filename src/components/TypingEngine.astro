@@ -257,9 +257,10 @@ const {
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
       </button>
 
-      <div id="settings-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden"></div>
+      <div id="settings-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden" hidden></div>
 <div
         id="settings-panel"
+        hidden
         class="hidden absolute top-full right-0 mt-2 p-4 flex-col gap-4 min-w-[240px] max-w-[calc(100vw-24px)] rounded-xl shadow-2xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#1C1C1E] z-50"
       >
     <div class="settings-heading">
@@ -874,6 +875,7 @@ const {
   <!-- ── Premium Apple-Style Results Panel (inline flow, no overlap) ── -->
   <section
     id="results-panel"
+    hidden
     class="hidden w-full space-y-8 scroll-mt-[90px] sm:scroll-mt-[110px]"
     aria-label="Test results" data-i18n-aria-label="engine.aria_results"
   >
@@ -938,7 +940,7 @@ const {
     </div>
 
     <!-- Roast Mascot Card -->
-    <div id="roast-card" class="premium-card flex flex-col sm:flex-row items-center gap-6 hidden">
+    <div id="roast-card" hidden class="premium-card flex flex-col sm:flex-row items-center gap-6 hidden">
       <div class="relative w-[120px] h-[120px] shrink-0 rounded-2xl overflow-hidden bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm flex items-center justify-center">
         <img id="roast-img" class="absolute inset-0 w-full h-full object-cover" src="/images/mascot-roast.webp" alt="" />
         <video id="roast-video" muted playsinline preload="none" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover hidden" src="/videos/mascot-roast.mp4"></video>
@@ -1223,7 +1225,7 @@ const {
     </div>
 
     <!-- 6. Personal Best Badge -->
-    <div id="personal-best-banner" class="hidden premium-card flex items-center justify-center gap-2 text-sm mb-6 sm:mb-8">
+    <div id="personal-best-banner" hidden class="hidden premium-card flex items-center justify-center gap-2 text-sm mb-6 sm:mb-8">
       <span id="personal-best-label" class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]"></span>
     </div>
 
@@ -1292,14 +1294,19 @@ const {
           import('../scripts/confirm-morph'),
           import('../scripts/notify'),
           import('../i18n')
-        ]).then(([{ createConfirmMorph }, { notify }, { t }]) => {
-          function renderWipeMorph() {
+        ]).then(async ([{ createConfirmMorph }, { notify }, { t, loadLanguage, getLanguage }]) => {
+          const tr = (key: string, fallback: string) => {
+            const val = t(key);
+            return val && val !== key ? val : fallback;
+          };
+          async function renderWipeMorph() {
+            await loadLanguage(getLanguage());
             const morph = createConfirmMorph({
-              idleLabel: t('privacy.delete_data'),
-              confirmText: t('privacy.confirm_prompt'),
-              yesLabel: t('privacy.confirm_yes'),
-              noLabel: t('privacy.confirm_no'),
-              doneLabel: t('privacy.confirm_done'),
+              idleLabel: tr('privacy.delete_data', 'Delete my data'),
+              confirmText: tr('privacy.confirm_prompt', 'Delete everything? Cannot be undone.'),
+              yesLabel: tr('privacy.confirm_yes', 'Yes, delete'),
+              noLabel: tr('privacy.confirm_no', 'Keep'),
+              doneLabel: tr('privacy.confirm_done', 'Deleted'),
               className: 'text-xs',
               onConfirm: () => {
                 const keys = [];
@@ -1312,7 +1319,7 @@ const {
                 try {
                   window.dispatchEvent(new CustomEvent('it-profile-updated'));
                 } catch {}
-                notify({ title: t('privacy.deleted_title'), description: t('privacy.deleted_desc'), icon: 'check' });
+                notify({ title: tr('privacy.deleted_title', 'Data Deleted'), description: tr('privacy.deleted_desc', 'All local typing data has been wiped.'), icon: 'check' });
                 setTimeout(() => location.reload(), 600);
               },
             });
@@ -1335,10 +1342,14 @@ const {
     function setSettingsPanelOpen(open: boolean) {
       if (!settingsPanel) return;
       settingsBtn?.setAttribute('aria-expanded', String(open));
+      settingsPanel.hidden = !open;
       settingsPanel.classList.toggle('hidden', !open);
       settingsPanel.classList.toggle('flex', open);
       settingsPanel.inert = !open;
-      if (settingsBackdropEl) settingsBackdropEl.classList.toggle('hidden', !open);
+      if (settingsBackdropEl) {
+        settingsBackdropEl.hidden = !open;
+        settingsBackdropEl.classList.toggle('hidden', !open);
+      }
     }
     if (settingsBtn && settingsPanel) {
       document.getElementById('close-settings')?.addEventListener('click', () => {
@@ -1371,6 +1382,7 @@ const {
   <!-- Skill Certificate Modal (overlay isolated from page flow) -->
   <div
     id="certificate-modal"
+    hidden
     class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
   >
     <div
@@ -2251,6 +2263,7 @@ const {
       metricsStrip.classList.remove("hidden");
       actionBar.classList.remove("hidden");
       
+      resultsPanel.hidden = true;
       resultsPanel.classList.add("hidden");
       if (returning) enterPanel(typingSurfaceWrapper, -1);
       if (!cachedPrefersReduced && (userInitiated || wasActiveOrCompleted)) {
@@ -2284,6 +2297,7 @@ const {
       errMetric.textContent = "0";
       lastStatUpdate = 0;
 
+      certModal.hidden = true;
       certModal.classList.add("hidden");
       activeBackspaceMode = selectedBackspaceMode;
       // Item 10 & 3: Reset caret, scroll, and word inputs
@@ -2836,6 +2850,7 @@ const {
             const pair = worstTransition?.pair.replace("→", "") ?? "";
             customMistakeWords = targetedDrill(wordsList, getSelectedCorpus(), [pair, ...drillKeys.slice(0, 3)]);
             if (!customMistakeWords.length) return;
+            resultsPanel.hidden = true;
             resultsPanel.classList.add("hidden");
             resetTest();
           };
@@ -2952,6 +2967,7 @@ const {
       const pb = getPersonalBest();
       const isNewBest = pb.totalTests <= 1 || activeSummary.netWpm >= pb.highestWpm;
       if (personalBestBanner && personalBestLabel) {
+        personalBestBanner.hidden = false;
         personalBestBanner.classList.remove("hidden");
         if (isNewBest && pb.totalTests > 1) {
           personalBestLabel.textContent = `🏆 ${t("results.new_best", lang)} — ${activeSummary.netWpm} ${t("results.wpm_short", lang)}`;
@@ -2959,6 +2975,7 @@ const {
           personalBestLabel.textContent = `${t("results.best", lang)}: ${pb.highestWpm} ${t("results.wpm_short", lang)}`;
           personalBestBanner.classList.remove("aurora-border");
         } else {
+          personalBestBanner.hidden = true;
           personalBestBanner.classList.add("hidden");
         }
       }
@@ -3104,6 +3121,7 @@ const {
           if (nudge) nudge.classList.add("hidden");
         }
       }
+      resultsPanel.hidden = false;
       resultsPanel.classList.remove("hidden");
       enterPanel(resultsPanel, 1);
       renderTimelineChart(
@@ -3164,6 +3182,7 @@ const {
       (async function showRoast() {
         if (!roastCard || !roastText) return;
         if (!roastModeEnabled) {
+          roastCard.hidden = true;
           roastCard.classList.add("hidden");
           return;
         }
@@ -3191,6 +3210,7 @@ const {
         currentRoastKey = prefix + n;
         const roastLine = t(currentRoastKey, lang);
         roastText.textContent = "\u201C" + roastLine + "\u201D";
+        roastCard.hidden = false;
         roastCard.classList.remove("hidden");
         if (roastVideo && roastImg) {
           roastImg.parentElement!.classList.toggle('hidden',dash.hidden);
@@ -3873,6 +3893,7 @@ const {
 
       if (e.key === "Escape") {
         if (!certModal.classList.contains("hidden")) {
+          certModal.hidden = true;
           certModal.classList.add("hidden");
           return;
         }
@@ -4428,14 +4449,19 @@ const {
     btnOpenCert.addEventListener("click", () => {
       if (!lastCompletedSummary) return;
       generateCertificateCanvas(lastCompletedSummary);
+      certModal.hidden = false;
       certModal.classList.remove("hidden");
     });
 
-    btnCloseCert.addEventListener("click", () =>
-      certModal.classList.add("hidden"),
-    );
+    btnCloseCert.addEventListener("click", () => {
+      certModal.hidden = true;
+      certModal.classList.add("hidden");
+    });
     certModal.addEventListener("click", (e) => {
-      if (e.target === certModal) certModal.classList.add("hidden");
+      if (e.target === certModal) {
+        certModal.hidden = true;
+        certModal.classList.add("hidden");
+      }
     });
 
     async function generateCertificateCanvas(summary: MetricSummary) {
@@ -4926,6 +4952,7 @@ const {
             const summary = lastCompletedSummary || (window as any).__lastTestSummary;
             if (summary) {
               generateCertificateCanvas(summary);
+              certModal.hidden = false;
               certModal.classList.remove("hidden");
             }
           },

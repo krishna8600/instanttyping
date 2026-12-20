@@ -6,6 +6,7 @@ const links = [
   ['/1-minute-typing-test/', 'page_1min.h1', '1 Minute Typing Test', 'timer'],
   ['/wpm-percentile/', 'tools.percentile', 'WPM Percentile', 'analytics'],
   ['/numbers-punctuation-typing-test/', 'nav.numbers', 'Numbers & Symbols', 'numbers'],
+  ['/keyboard-tester/', 'footer.keyboard_tester', 'Keyboard Tester', 'tune'],
 ];
 ---
 <nav class="tool-shelf" aria-label="Typing tools" data-i18n-aria-label="tools.label">
@@ -19,11 +20,64 @@ const links = [
   ))}
 </nav>
 <style>
-.tool-shelf {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:9px;border-radius:24px;background:#ffffff98;border:1px solid #fff9;backdrop-filter:blur(20px);margin:0 auto 26px;box-shadow:0 12px 34px #011b2312}
-:global(html.dark) .tool-shelf {background:#0c1b21aa;border-color:#ffffff24}
-a {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:94px;padding:10px;border-radius:16px;text-align:center;font-weight:580;font-size:14px;line-height:1.32;color:var(--text-primary);overflow-wrap:anywhere}
-.mark {display:grid;place-items:center;color:#076b65;font:600 24px/1 var(--font-mono);height:26px}
-:global(html.dark) .mark {color:#85ebd8}
-a:hover,a:focus-visible {background:#44cfb529}
-@media(max-width:760px){.tool-shelf{grid-template-columns:1fr 1fr;gap:4px}a{font-size:13px;min-height:82px}a:last-child{grid-column:1/-1;min-height:48px;flex-direction:row}}
+.tool-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  margin: 0 auto 26px;
+  box-shadow: 0 12px 34px rgba(1, 27, 35, 0.07);
+}
+:global(html.dark) .tool-shelf {
+  background: rgba(12, 27, 33, 0.72);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+}
+a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 88px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  text-align: center;
+  font-weight: 580;
+  font-size: 14px;
+  line-height: 1.32;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  color: #076b65;
+  font: 600 22px/1 var(--font-mono);
+  height: 26px;
+}
+:global(html.dark) .mark {
+  color: #85ebd8;
+}
+a:hover, a:focus-visible {
+  background: rgba(68, 207, 181, 0.16);
+}
+@media (max-width: 760px) {
+  .tool-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+  }
+  a {
+    font-size: 13px;
+    min-height: 82px;
+    padding: 10px 8px;
+  }
+}
 </style>

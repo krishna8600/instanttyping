@@ -54,9 +54,10 @@ export function createConfirmMorph(options: ConfirmMorphOptions): HTMLElement {
   idleBtn.textContent = idleLabel;
   idleFace.appendChild(idleBtn);
 
-  // Confirm face
+  // Confirm face (native hidden prevents dumping open when CSS fails to load)
   const confirmFace = document.createElement('span');
   confirmFace.className = 'cmorph-face cmorph-confirm';
+  confirmFace.hidden = true;
   const qText = document.createElement('span');
   qText.className = 'cmorph-text';
   qText.textContent = confirmText;
@@ -70,10 +71,11 @@ export function createConfirmMorph(options: ConfirmMorphOptions): HTMLElement {
   noBtn.textContent = noLabel;
   confirmFace.append(qText, yesBtn, noBtn);
 
-  // Done face
+  // Done face (native hidden prevents dumping open when CSS fails to load)
   const doneFace = document.createElement('span');
   doneFace.className = 'cmorph-face cmorph-done';
   doneFace.textContent = doneLabel;
+  doneFace.hidden = true;
 
   // Live region for screen readers
   const sr = document.createElement('span');
@@ -86,6 +88,9 @@ export function createConfirmMorph(options: ConfirmMorphOptions): HTMLElement {
   let timer: number | undefined;
   const setState = (s: 'idle' | 'confirm' | 'done'): void => {
     root.dataset.state = s;
+    idleFace.hidden = s !== 'idle';
+    confirmFace.hidden = s !== 'confirm';
+    doneFace.hidden = s !== 'done';
     sr.textContent = s === 'confirm' ? confirmText : s === 'done' ? doneLabel : '';
   };
 

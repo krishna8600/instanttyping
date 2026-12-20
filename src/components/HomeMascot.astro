@@ -100,16 +100,89 @@
   window.addEventListener('resize',rest);
 </script>
 <style>
-  #home-mascot {position:absolute;right:3%;bottom:5%;width:clamp(50px,6vw,80px);aspect-ratio:1;cursor:grab;touch-action:none;user-select:none;border-radius:50%;border:2px solid #85e4d6;background:#142435;box-shadow:0 8px 24px #08172536;z-index:4}
-  img,video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none}
-  span {position:absolute;bottom:-5px;left:50%;translate:-50%;padding:1px 8px;border-radius:12px;background:#94ecdc;color:#0a2830;font:bold 11px/16px system-ui}
-  @media(prefers-reduced-motion:no-preference){
-    video {transition:rotate .2s ease-out; animation:greet .75s ease-out}
-    [data-held] video {animation:squirm .22s ease-in-out infinite alternate}
-    @keyframes greet {30%{transform:translateY(-10%) rotate(-12deg)}65%{transform:rotate(8deg)}}
-    @keyframes squirm {from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+  #home-mascot {
+    position: absolute;
+    right: 3%;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    width: clamp(52px, 6vw, 80px);
+    aspect-ratio: 1;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: #f1f5f9;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+    z-index: 4;
   }
-  #home-mascot[data-held] {cursor:grabbing;scale:1.06}
-  @media(prefers-reduced-motion:no-preference){#home-mascot:not([data-held]){transition:translate .44s cubic-bezier(.2,.8,.28,1)}}
-  @media(max-width:580px){#home-mascot{bottom:8px;right:4px}}
+  :global(html.dark) #home-mascot {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: #101923;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  }
+  /* Inner edge vignette overlay sitting above image/video to soften baked-in edges */
+  #home-mascot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.12);
+  }
+  :global(html.dark) #home-mascot::after {
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
+  }
+  img, video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+  }
+  :global(html.dark) #home-mascot :is(img, video) {
+    filter: brightness(0.84) contrast(1.06);
+  }
+  span {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    translate: -50%;
+    z-index: 3;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #0f524d;
+    border: 1px solid rgba(13, 148, 136, 0.28);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font: 600 11px/16px var(--font-sans, system-ui);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  :global(html.dark) #home-mascot span {
+    background: rgba(12, 20, 29, 0.9);
+    color: #5eead4;
+    border-color: rgba(45, 212, 191, 0.3);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    video { transition: rotate .2s ease-out; animation: greet .75s ease-out; }
+    [data-held] video { animation: squirm .22s ease-in-out infinite alternate; }
+    @keyframes greet { 30% { transform: translateY(-10%) rotate(-12deg); } 65% { transform: rotate(8deg); } }
+    @keyframes squirm { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+  }
+  #home-mascot[data-held] { cursor: grabbing; scale: 1.06; }
+  @media (prefers-reduced-motion: no-preference) {
+    #home-mascot:not([data-held]) { transition: translate .44s cubic-bezier(.2,.8,.28,1); }
+  }
+  @media (max-width: 580px) {
+    #home-mascot {
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      right: 4px;
+      width: 52px;
+    }
+  }
 </style>

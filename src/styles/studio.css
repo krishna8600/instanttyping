@@ -283,11 +283,13 @@ html.dark body .it-notify .it-notify-icon:is([data-icon="check"],[data-icon="cop
 html.dark {--ink-caret:#70fce1}
 
 /* Account progress and practice surfaces */
-#btn-profile-chip {background:#0c1013e8;color:#f2f8f9;min-height:42px;gap:7px;padding-inline:13px;border:1px solid #ffffff29;box-shadow:inset 0 1px #ffffff0a,0 5px 18px #06152b24;font:600 13px var(--font-sans);font-variant-numeric:tabular-nums}
-#btn-profile-chip .chip-user {color:#92ecda}
-.chip-streak {display:flex;align-items:center;gap:4px;border-left:1px solid #ffffff38;padding-left:9px;margin-left:2px}
-.chip-streak svg {color:#ffc28a}
-#profile-popover {background:#122234;max-height:calc(100svh - 98px);overflow:auto;max-width:calc(100vw - 20px);color:#f3faff}
+#btn-profile-chip {min-height:36px;gap:7px;padding-inline:12px;font:600 13px var(--font-sans);font-variant-numeric:tabular-nums}
+#btn-profile-chip .chip-user {color:#0d7a72}
+html.dark #btn-profile-chip .chip-user {color:#79e8d5}
+.chip-streak {display:flex;align-items:center;gap:4px;border-left:1px solid rgba(0,0,0,0.12);padding-left:8px;margin-left:1px}
+html.dark .chip-streak {border-left-color:rgba(255,255,255,0.22)}
+.chip-streak svg {color:#ea580c}
+html.dark .chip-streak svg {color:#fdba74}
 #popover-xp-bar,.profile-page .xpbar-fill {background:linear-gradient(90deg,#148d8c,#58e2c3)}
 .profile-page {margin-block:clamp(20px,5vh,70px);padding:clamp(6px,2vw,18px);font-variant-numeric:tabular-nums}
 html.dark .profile-page {color:#ecf6fa}
@@ -325,15 +327,15 @@ html.dark .profile-page .text-neutral-500 {color:#afc1d0}
 html.dark #typing-test-section #gk-key-label {color:#81fbe0}
 #typing-test-section #gk-root {padding-inline:12px}
 @media(max-width:640px){
-  #btn-profile-chip {height:44px;gap:4px;padding-inline:9px;font-size:12px}
-  #profile-popover {position:fixed;top:68px;left:50%;translate:-50% 0;width:min(350px,94vw)}
-  .header-wrapper .pill-nav .brand {min-height:36px;gap:4px}
+  #btn-profile-chip {height:40px;gap:5px;padding-inline:9px;font-size:12px}
+  .header-wrapper .pill-nav .brand {min-height:36px;gap:7px}
   #welcome .welcome-copy p {max-width:32ch;margin:12px auto 0}
 }
 @media(max-width:380px){
-  #btn-profile-chip {padding-inline:8px;font-size:11px}
+  #btn-profile-chip {padding-inline:8px;font-size:11.5px;gap:4px}
   #btn-profile-chip .chip-user {display:none}
-  .header-wrapper .pill-nav .brand-text {font-size:12px}
+  .chip-streak {padding-left:6px}
+  .header-wrapper .pill-nav .brand-text {font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){#welcome #gk-keyboard {transition:none}}
 @media(min-width:769px){#settings-toggle-btn[aria-expanded="true"] {position:relative;z-index:51}}

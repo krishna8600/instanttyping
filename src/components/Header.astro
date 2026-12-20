@@ -19,12 +19,12 @@ const navItems = [
   <a href="/" class="brand" aria-label="Instant Typing — Home" data-i18n-aria-label="header.aria_home">
     <img
       src="/favicon.svg"
-      alt="Instant Typing"
-      width="40"
-      height="40"
-      class="w-10 h-10 rounded-md"
+      alt=""
+      width="32"
+      height="32"
+      class="brand-logo"
     />
-    <span class="brand-text">Instant Typing</span>
+    <span class="brand-text"><span class="brand-primary">Instant</span> <span class="brand-secondary">Typing</span></span>
   </a>
 
   <nav aria-label="Main Navigation" data-i18n-aria-label="header.aria_main_nav">
@@ -141,6 +141,7 @@ const navItems = [
       <div
         id="volume-popover"
         class="volume-popover hidden"
+        hidden
         role="dialog"
         aria-label="Volume control popover" data-i18n-aria-label="header.aria_volume_popover"
       >
@@ -188,72 +189,75 @@ const navItems = [
     </span>
   </button>
 
-  <!-- Profile Popover -->
+  <!-- Profile Popover Backdrop & Dialog (portaled to document.body at runtime so no header transform/backdrop-filter traps position: fixed) -->
+  <div id="profile-popover-backdrop" class="profile-popover-backdrop hidden" hidden aria-hidden="true"></div>
   <div
     id="profile-popover"
     class="profile-popover hidden"
+    hidden
     role="dialog"
+    aria-modal="false"
     data-i18n-aria-label="a11y.profile_stats_achievements" aria-label="Profile stats and achievements"
   >
     <div class="popover-inner space-y-3">
       <!-- Header: Level & Lifetime XP -->
-      <div class="flex items-baseline justify-between border-b border-white/10 pb-2.5">
+      <div class="popover-top-row flex items-baseline justify-between pb-2.5">
         <div class="flex items-baseline gap-2">
-          <span id="popover-level" class="text-base font-bold text-white font-mono">Level 1</span>
-          <span id="popover-total-xp" class="text-xs text-[#A1A1A6] font-mono">0 XP</span>
+          <span id="popover-level" class="popover-title-text text-base font-bold font-mono">Level 1</span>
+          <span id="popover-total-xp" class="popover-muted text-xs font-mono">0 XP</span>
         </div>
       </div>
 
       <!-- XP Progress to Next Level -->
       <div class="space-y-1.5">
-        <div class="flex items-center justify-between text-[11px] font-mono text-[#A1A1A6]">
+        <div class="popover-muted flex items-center justify-between text-[11px] font-mono">
           <span id="popover-xp-label">100 XP to Level 2</span>
           <span id="popover-xp-percent">0%</span>
         </div>
-        <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-          <div id="popover-xp-bar" class="h-full bg-[#0072F5] rounded-full transition-all duration-300" style="width: 0%"></div>
+        <div class="popover-xp-track w-full h-1.5 rounded-full overflow-hidden">
+          <div id="popover-xp-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
       <!-- Streak & Freezes -->
       <div class="grid grid-cols-2 gap-2 text-xs font-mono">
-        <div class="p-2 rounded-lg bg-white/5 border border-white/10 space-y-0.5">
-          <span class="text-[10px] uppercase text-[#A1A1A6] block" data-i18n="profile.streak">Streak</span>
+        <div class="popover-tile p-2.5 rounded-lg space-y-0.5">
+          <span class="popover-muted text-[10px] uppercase block" data-i18n="profile.streak">Streak</span>
           <div class="flex items-center gap-1.5">
-            <span class="text-orange-400">🔥</span>
-            <span id="popover-streak-current" class="font-bold text-white">0 days</span>
+            <span class="text-orange-500 dark:text-orange-400">🔥</span>
+            <span id="popover-streak-current" class="popover-title-text font-bold">0 days</span>
           </div>
-          <span id="popover-streak-longest" class="text-[10px] text-[#A1A1A6] block">Longest: 0</span>
+          <span id="popover-streak-longest" class="popover-muted text-[10px] block">Longest: 0</span>
         </div>
 
-        <div class="p-2 rounded-lg bg-white/5 border border-white/10 space-y-0.5">
-          <span class="text-[10px] uppercase text-[#A1A1A6] block" data-i18n="profile.freezes">Freeze</span>
+        <div class="popover-tile p-2.5 rounded-lg space-y-0.5">
+          <span class="popover-muted text-[10px] uppercase block" data-i18n="profile.freezes">Freeze</span>
           <div class="flex items-center gap-1.5">
-            <span class="text-sky-400">❄️</span>
-            <span id="popover-freeze-status" class="font-bold text-white">1 ready</span>
+            <span class="text-sky-500 dark:text-sky-400">❄️</span>
+            <span id="popover-freeze-status" class="popover-title-text font-bold">1 ready</span>
           </div>
         </div>
       </div>
 
       <!-- Lifetime Records -->
-      <div class="p-2 rounded-lg bg-white/5 border border-white/10 grid grid-cols-3 gap-1 text-center font-mono text-xs">
+      <div class="popover-tile p-2.5 rounded-lg grid grid-cols-3 gap-1 text-center font-mono text-xs">
         <div>
-          <span class="text-[10px] text-[#A1A1A6] block" data-i18n="profile.stat_tests">Tests</span>
-          <span id="popover-stat-tests" class="font-semibold text-white">0</span>
+          <span class="popover-muted text-[10px] block" data-i18n="profile.stat_tests">Tests</span>
+          <span id="popover-stat-tests" class="popover-title-text font-semibold">0</span>
         </div>
         <div>
-          <span class="text-[10px] text-[#A1A1A6] block" data-i18n="profile.stat_best_wpm">Best WPM</span>
-          <span id="popover-stat-wpm" class="font-semibold text-white">0</span>
+          <span class="popover-muted text-[10px] block" data-i18n="profile.stat_best_wpm">Best WPM</span>
+          <span id="popover-stat-wpm" class="popover-title-text font-semibold">0</span>
         </div>
         <div>
-          <span class="text-[10px] text-[#A1A1A6] block" data-i18n="profile.stat_best_accuracy">Best Acc</span>
-          <span id="popover-stat-acc" class="font-semibold text-white">0%</span>
+          <span class="popover-muted text-[10px] block" data-i18n="profile.stat_best_accuracy">Best Acc</span>
+          <span id="popover-stat-acc" class="popover-title-text font-semibold">0%</span>
         </div>
       </div>
 
       <!-- Achievements Row -->
-      <div class="space-y-1.5 pt-1 border-t border-white/10">
-        <div class="flex items-center justify-between text-[11px] font-mono text-[#A1A1A6]">
+      <div class="popover-section space-y-1.5 pt-2">
+        <div class="popover-muted flex items-center justify-between text-[11px] font-mono">
           <span data-i18n="profile.achievements">Launch Achievements</span>
           <span id="popover-achievements-count">0 / 8</span>
         </div>
@@ -263,15 +267,15 @@ const navItems = [
       </div>
 
       <!-- Footnote -->
-      <div class="pt-0.5 text-[10px] text-center text-[#86868B] font-mono" data-i18n="profile.privacy_note">
+      <div class="popover-muted pt-0.5 text-[10px] text-center font-mono" data-i18n="profile.privacy_note">
         Your data never leaves this browser
       </div>
-      <div id="popover-wipe-slot" class="pt-2 border-t border-white/10 flex justify-center w-full"></div>
-      <div class="pt-2 border-t border-white/10 flex justify-center w-full">
+      <div id="popover-wipe-slot" class="popover-section pt-2 flex justify-center w-full"></div>
+      <div class="popover-section pt-2 flex justify-center w-full">
         <a
           href="/profile"
           id="popover-view-profile-btn"
-          class="w-full text-center py-2 px-3 rounded-xl text-xs font-medium text-white/90 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-[#0072F5]/50"
+          class="popover-profile-link w-full text-center py-2 px-3 rounded-xl text-xs font-medium transition-colors flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-[#0072F5]/50"
         >
           <span data-i18n="header.view_profile">View full profile →</span>
         </a>
@@ -343,14 +347,21 @@ const navItems = [
     display: flex;
     align-items: center;
     gap: 6px;
-    background: #0c0c0e;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-radius: 999px;
-    padding: 8px 14px;
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    padding: 6px 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
     flex-shrink: 0;
+  }
+  :global(html.dark) .pill-nav {
+    background: rgba(12, 18, 26, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
   }
   .pill-nav::-webkit-scrollbar {
     display: none;
@@ -358,35 +369,77 @@ const navItems = [
   .pill-nav .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     text-decoration: none;
-    margin-right: 8px;
+    margin-right: 6px;
+    padding: 2px 4px 2px 2px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    flex-shrink: 0;
+    display: block;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  }
+  :global(html.dark) .brand-logo {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
   }
   .brand-text {
-    color: #fff;
-    font-size: 17px;
-    font-weight: 600;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.24em;
+    font-size: 15.5px;
+    letter-spacing: -0.025em;
+    line-height: 1;
     white-space: nowrap;
+  }
+  .brand-primary {
+    color: #171717;
+    font-weight: 600;
+  }
+  :global(html.dark) .brand-primary {
+    color: #f8fafc;
+  }
+  .brand-secondary {
+    color: #52525b;
+    font-weight: 500;
+  }
+  :global(html.dark) .brand-secondary {
+    color: #94a3b8;
   }
   .pill-nav nav {
     display: flex;
     gap: 2px;
   }
   .pill-nav nav a {
-    color: #d7d7db;
+    color: #3f3f46;
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
     padding: 8px 14px;
     border-radius: 999px;
-    transition: transform 150ms ease, opacity 150ms ease;
+    transition: transform 150ms ease, opacity 150ms ease, background-color 150ms ease, color 150ms ease;
     white-space: nowrap;
   }
+  :global(html.dark) .pill-nav nav a {
+    color: #d7d7db;
+  }
   .pill-nav nav a:hover {
+    color: #171717;
+    background: rgba(0, 0, 0, 0.05);
+  }
+  :global(html.dark) .pill-nav nav a:hover {
     color: #fff;
     background: rgba(255, 255, 255, 0.07);
   }
   .pill-nav nav a.active {
+    color: #0f172a;
+    background: rgba(0, 0, 0, 0.08);
+  }
+  :global(html.dark) .pill-nav nav a.active {
     color: #fff;
     background: rgba(255, 255, 255, 0.13);
   }
@@ -405,14 +458,19 @@ const navItems = [
   .icon-btn {
     height: 36px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.05);
-    color: #d7d7db;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    background: rgba(0, 0, 0, 0.04);
+    color: #3f3f46;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 150ms ease, opacity 150ms ease;
+    transition: transform 150ms ease, opacity 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+  :global(html.dark) .icon-btn {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #d7d7db;
   }
   .sound-btn {
     padding-left: 10px;
@@ -422,9 +480,12 @@ const navItems = [
     position: absolute;
     inset: 0 0 0 auto;
     width: 24px;
-    color: #e2e8f0;
+    color: #52525b;
     cursor: pointer;
     border-radius: 12px;
+  }
+  :global(html.dark) .sound-caret {
+    color: #e2e8f0;
   }
   .sound-caret[aria-expanded="true"] svg { transform: rotate(180deg); }
   @media (prefers-reduced-motion: reduce) {
@@ -434,16 +495,30 @@ const navItems = [
     width: 36px;
     border-radius: 50%;
     flex-shrink: 0;
-    color: #fff;
-    background: #0c0c0e;
+    color: #171717;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  }
+  :global(html.dark) .theme-toggle-floating {
+    color: #f8fafc;
+    background: rgba(12, 18, 26, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      0 6px 22px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
   }
   .theme-toggle-floating:hover {
-    background: #1c1c20;
+    background: rgba(255, 255, 255, 0.98);
+  }
+  :global(html.dark) .theme-toggle-floating:hover {
+    background: rgba(26, 34, 46, 0.92);
   }
   .icon-btn:hover {
+    background: rgba(0, 0, 0, 0.08);
+    color: #171717;
+  }
+  :global(html.dark) .icon-btn:hover {
     background: #1c1c20;
     color: #fff;
   }
@@ -452,7 +527,7 @@ const navItems = [
     outline-offset: 2px;
   }
 
-  /* Profile Popover Styling */
+  /* Profile Chip Styling */
   .profile-chip-container {
     position: relative;
     display: inline-block;
@@ -461,77 +536,34 @@ const navItems = [
   .profile-chip-btn {
     height: 36px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: #0c0c0e;
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    color: #171717;
     padding: 0 12px;
     font-size: 13px;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 6px;
-    transition: transform 150ms ease, opacity 150ms ease;
+    transition: transform 150ms ease, opacity 150ms ease, background-color 150ms ease;
     white-space: nowrap;
   }
-  .profile-chip-btn:hover {
-    background: #1c1c20;
-    color: #fff;
-  }
-  .profile-popover {
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
-    width: 300px;
-    background: #111827;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 16px;
-    padding: 14px;
+  :global(html.dark) .profile-chip-btn {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(12, 18, 26, 0.78);
     box-shadow:
-      0 16px 40px rgba(0, 0, 0, 0.65),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    z-index: 250;
-    animation: popoverFadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+      0 6px 22px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    color: #f8fafc;
   }
-  #popover-wipe-slot {
-    width: 100%;
+  .profile-chip-btn:hover {
+    background: rgba(255, 255, 255, 0.98);
+    color: #09090b;
   }
-  #popover-wipe-slot .cmorph {
-    width: 100%;
-  }
-  #popover-wipe-slot .cmorph-face {
-    width: 100%;
-    justify-content: center;
-  }
-  #popover-wipe-slot .cmorph-confirm {
-    flex-wrap: wrap;
-    gap: 8px;
-    white-space: normal;
-    text-align: center;
-  }
-  #popover-wipe-slot .cmorph-confirm .cmorph-text {
-    width: 100%;
-    font-size: 11px;
-    line-height: 1.35;
-    color: rgba(255, 255, 255, 0.75);
-    white-space: normal;
-  }
-  #popover-wipe-slot .cmorph-btn {
-    padding: 6px 12px;
-    font-size: 11px;
-    border-radius: 8px;
-  }
-  @media (max-width: 640px) {
-    .profile-chip-btn {
-      padding: 0 8px;
-      font-size: 11px;
-    }
-    .profile-popover {
-      right: -30px;
-      width: 280px;
-    }
+  :global(html.dark) .profile-chip-btn:hover {
+    background: rgba(26, 34, 46, 0.92);
+    color: #fff;
   }
 
   /* Popover Styling */
@@ -643,7 +675,7 @@ const navItems = [
 
   @media (max-width: 900px) {
     .header-wrapper {
-      top: 16px;
+      top: 14px;
       width: calc(100% - 24px);
       max-width: calc(100vw - 24px);
       display: flex;
@@ -658,31 +690,38 @@ const navItems = [
     .pill-nav {
       display: flex;
       align-items: center;
-      padding: 4px 12px 4px 5px;
+      padding: 0;
       gap: 0;
-      border-radius: 999px;
+      border-radius: 10px;
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       flex-shrink: 1;
       min-width: 0;
+    }
+    :global(html.dark) .pill-nav {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
     }
     .pill-nav .brand {
       display: flex;
       align-items: center;
       gap: 8px;
       margin-right: 0;
+      padding: 0;
       min-width: 0;
     }
-    .pill-nav .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      flex-shrink: 0;
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
     }
     .brand-text {
-      display: inline-block !important;
-      color: #fff;
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-size: 15px;
+      letter-spacing: -0.025em;
       white-space: nowrap;
     }
     .pill-nav nav {
@@ -698,8 +737,8 @@ const navItems = [
       flex-shrink: 0;
     }
     .profile-chip-btn {
-      height: 44px;
-      min-height: 44px;
+      height: 40px;
+      min-height: 40px;
       padding: 0 10px;
       border-radius: 999px;
       font-size: 12px;
@@ -710,10 +749,10 @@ const navItems = [
     .icon-btn,
     .theme-toggle-floating,
     :global(.lang-switcher-btn) {
-      height: 44px;
-      min-height: 44px;
-      width: 44px;
-      min-width: 44px;
+      height: 40px;
+      min-height: 40px;
+      width: 40px;
+      min-width: 40px;
       border-radius: 999px;
       display: flex;
       align-items: center;
@@ -725,69 +764,216 @@ const navItems = [
   @media (max-width: 640px) {
     .header-wrapper {
       top: calc(12px + env(safe-area-inset-top));
-      width: calc(100% - 16px);
-      max-width: calc(100vw - 16px);
+      width: calc(100% - 20px);
+      max-width: calc(100vw - 20px);
       gap: 6px;
-    }
-    .pill-nav {
-      padding: 4px 10px 4px 4px;
     }
     .pill-nav .brand {
       gap: 7px;
     }
-    .pill-nav .brand img {
-      width: 34px;
-      height: 34px;
-    }
     .brand-text {
-      font-size: 13.5px;
+      font-size: 14.5px;
     }
     .header-right-cluster {
       gap: 5px;
     }
     .profile-chip-btn {
-      padding: 0 8px;
+      padding: 0 9px;
       font-size: 11.5px;
-    }
-    .profile-popover {
-      position: fixed;
-      max-height: calc(100dvh - 88px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      width: min(300px, calc(100vw - 20px));
-      max-width: calc(100vw - 20px);
-      right: 0;
     }
   }
 
   @media (max-width: 360px) {
     .header-wrapper {
       top: calc(10px + env(safe-area-inset-top));
-      width: calc(100% - 12px);
-      max-width: calc(100vw - 12px);
+      width: calc(100% - 16px);
+      max-width: calc(100vw - 16px);
       gap: 4px;
     }
-    .pill-nav {
-      padding: 3px 8px 3px 3px;
-    }
     .pill-nav .brand {
-      gap: 5px;
-    }
-    .pill-nav .brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 7px;
+      gap: 6px;
     }
     .brand-text {
-      font-size: 12px;
+      font-size: 13px;
     }
     .header-right-cluster {
       gap: 4px;
     }
     .profile-chip-btn {
-      padding: 0 6px;
+      padding: 0 7px;
       font-size: 11px;
     }
+  }
+</style>
+
+<style is:global>
+  /* Portaled Profile Popover & Backdrop (mounted on document.body) */
+  .profile-popover-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 240;
+    background: transparent;
+  }
+  @media (max-width: 639px) {
+    .profile-popover-backdrop {
+      background: rgba(15, 23, 42, 0.24);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+    html.dark .profile-popover-backdrop {
+      background: rgba(2, 6, 12, 0.48);
+    }
+  }
+  .profile-popover {
+    position: fixed;
+    z-index: 250;
+    width: 312px;
+    max-width: calc(100vw - 16px);
+    max-height: 80dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgba(255, 255, 255, 0.99);
+    color: #171717;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow:
+      0 18px 44px rgba(15, 23, 42, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    animation: popoverFadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html.dark .profile-popover {
+    background: rgba(16, 25, 35, 0.99);
+    color: #f3faff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 18px 46px rgba(0, 0, 0, 0.58),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .profile-popover.hidden,
+  .profile-popover-backdrop.hidden {
+    display: none;
+  }
+  @media (max-width: 639px) {
+    .profile-popover {
+      left: 12px;
+      right: 12px;
+      margin-inline: auto;
+      width: auto;
+      max-width: 380px;
+      max-height: 80dvh;
+    }
+  }
+  .profile-popover .popover-top-row {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  html.dark .profile-popover .popover-top-row {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+  }
+  .profile-popover .popover-section {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  html.dark .profile-popover .popover-section {
+    border-top-color: rgba(255, 255, 255, 0.1);
+  }
+  .profile-popover .popover-title-text {
+    color: #171717;
+  }
+  html.dark .profile-popover .popover-title-text {
+    color: #f8fafc;
+  }
+  .profile-popover .popover-muted {
+    color: #52525b;
+  }
+  html.dark .profile-popover .popover-muted {
+    color: #94a3b8;
+  }
+  .profile-popover .popover-xp-track {
+    background: rgba(0, 0, 0, 0.08);
+  }
+  html.dark .profile-popover .popover-xp-track {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .profile-popover #popover-xp-bar {
+    background: linear-gradient(90deg, #0d9488, #2dd4bf);
+  }
+  .profile-popover .popover-tile {
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+  }
+  html.dark .profile-popover .popover-tile {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .profile-popover .popover-ach-locked {
+    background: rgba(0, 0, 0, 0.025);
+    border-color: rgba(0, 0, 0, 0.07);
+    color: #52525b;
+  }
+  html.dark .profile-popover .popover-ach-locked {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+  }
+  .profile-popover .popover-ach-unlocked {
+    background: rgba(13, 148, 136, 0.1);
+    border-color: rgba(13, 148, 136, 0.28);
+    color: #0f524d;
+  }
+  html.dark .profile-popover .popover-ach-unlocked {
+    background: rgba(94, 234, 212, 0.12);
+    border-color: rgba(94, 234, 212, 0.28);
+    color: #f0fdfa;
+  }
+  .profile-popover .popover-profile-link {
+    color: #0f172a;
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  .profile-popover .popover-profile-link:hover {
+    background: rgba(0, 0, 0, 0.08);
+  }
+  html.dark .profile-popover .popover-profile-link {
+    color: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  html.dark .profile-popover .popover-profile-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+  #popover-wipe-slot {
+    width: 100%;
+  }
+  #popover-wipe-slot .cmorph {
+    width: 100%;
+  }
+  #popover-wipe-slot .cmorph-face {
+    width: 100%;
+    justify-content: center;
+  }
+  #popover-wipe-slot .cmorph-confirm {
+    flex-wrap: wrap;
+    gap: 8px;
+    white-space: normal;
+    text-align: center;
+  }
+  #popover-wipe-slot .cmorph-confirm .cmorph-text {
+    width: 100%;
+    font-size: 11px;
+    line-height: 1.35;
+    color: #52525b;
+    white-space: normal;
+  }
+  html.dark #popover-wipe-slot .cmorph-confirm .cmorph-text {
+    color: rgba(255, 255, 255, 0.78);
+  }
+  #popover-wipe-slot .cmorph-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+    border-radius: 8px;
   }
 </style>
 
@@ -851,6 +1037,7 @@ const navItems = [
   function openPopover(trigger = soundBtn) {
     returnFocus = trigger;
     if (!volumePopover) return;
+    volumePopover.hidden = false;
     volumePopover.classList.remove("hidden");
     volumeButton?.setAttribute("aria-expanded", "true");
     volumeSlider?.focus({ preventScroll: true });
@@ -858,6 +1045,7 @@ const navItems = [
 
   function closePopover() {
     if (!volumePopover) return;
+    volumePopover.hidden = true;
     volumePopover.classList.add("hidden");
     volumeButton?.setAttribute("aria-expanded", "false");
   }
@@ -1030,10 +1218,21 @@ const navItems = [
   });
 
   import { t as headerText } from "../i18n";
-  // ── Profile Popover Logic ────────────────────────────────────────────────
+  // ── Profile Popover Logic (portaled to document.body) ───────────────────
   (function() {
+    const headerWrapper = document.querySelector<HTMLElement>('.header-wrapper');
     const btnChip = document.getElementById('btn-profile-chip');
     const popover = document.getElementById('profile-popover');
+    const backdrop = document.getElementById('profile-popover-backdrop');
+
+    // Portal popover & backdrop outside .header-wrapper so transform/backdrop-filter cannot break position: fixed
+    if (backdrop && backdrop.parentElement !== document.body) {
+      document.body.appendChild(backdrop);
+    }
+    if (popover && popover.parentElement !== document.body) {
+      document.body.appendChild(popover);
+    }
+
     const levelLabel = document.getElementById('nav-profile-level');
     const streakLabel = document.getElementById('nav-profile-streak');
 
@@ -1050,6 +1249,64 @@ const navItems = [
     const popoverStatAcc = document.getElementById('popover-stat-acc');
     const popoverAchCount = document.getElementById('popover-achievements-count');
     const popoverAchList = document.getElementById('popover-achievements-list');
+
+    function positionProfilePopover() {
+      if (!popover || popover.classList.contains('hidden')) return;
+      const vw = window.innerWidth;
+      const headerBottom = headerWrapper
+        ? headerWrapper.getBoundingClientRect().bottom
+        : (btnChip?.getBoundingClientRect().bottom ?? 56);
+      const topPx = Math.max(56, Math.round(headerBottom + 8));
+
+      popover.style.transform = '';
+      popover.style.top = `${topPx}px`;
+
+      if (vw < 640) {
+        popover.style.left = '12px';
+        popover.style.right = '12px';
+        popover.style.width = 'auto';
+        popover.style.maxWidth = '380px';
+        popover.style.marginInline = 'auto';
+        popover.style.maxHeight = `min(80dvh, ${Math.max(240, window.innerHeight - topPx - 12)}px)`;
+      } else {
+        const triggerRect = btnChip?.getBoundingClientRect();
+        const popWidth = 312;
+        const clampedLeft = triggerRect
+          ? Math.max(8, Math.min(Math.round(triggerRect.right - popWidth), vw - popWidth - 8))
+          : Math.max(8, vw - popWidth - 16);
+        popover.style.left = `${clampedLeft}px`;
+        popover.style.right = 'auto';
+        popover.style.width = `${popWidth}px`;
+        popover.style.maxWidth = 'calc(100vw - 16px)';
+        popover.style.marginInline = '0';
+        popover.style.maxHeight = `min(80dvh, ${Math.max(260, window.innerHeight - topPx - 16)}px)`;
+      }
+    }
+
+    function openProfilePopover() {
+      if (!popover) return;
+      popover.hidden = false;
+      popover.classList.remove('hidden');
+      if (backdrop) {
+        backdrop.hidden = false;
+        backdrop.classList.remove('hidden');
+      }
+      btnChip?.setAttribute('aria-expanded', 'true');
+      positionProfilePopover();
+      syncProfileUI();
+    }
+
+    function closeProfilePopover(restoreFocus = false) {
+      if (!popover || popover.classList.contains('hidden')) return;
+      popover.hidden = true;
+      popover.classList.add('hidden');
+      if (backdrop) {
+        backdrop.hidden = true;
+        backdrop.classList.add('hidden');
+      }
+      btnChip?.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) btnChip?.focus({ preventScroll: true });
+    }
 
     async function syncProfileUI() {
       try {
@@ -1085,9 +1342,7 @@ const navItems = [
             const name = headerText(key + '.name');
             return `
               <div class="flex flex-col items-center p-1.5 rounded-lg border text-center transition-all ${
-                isUnlocked
-                  ? 'bg-white/10 border-white/20 text-white'
-                  : 'bg-white/5 border-white/5 text-[#b7c2d1]'
+                isUnlocked ? 'popover-ach-unlocked' : 'popover-ach-locked'
               }" title="${name} · ${headerText(key + '.desc')}">
                 <span class="text-base leading-none">${ach.icon}</span>
                 <span class="text-[10px] leading-tight break-words w-full mt-1">${name}</span>
@@ -1102,43 +1357,37 @@ const navItems = [
 
     btnChip?.addEventListener('click', (e) => {
       e.stopPropagation();
-      const isHidden = popover?.classList.contains('hidden');
-      if (isHidden) {
-        popover?.classList.remove('hidden');
-        btnChip?.setAttribute('aria-expanded', 'true');
-        syncProfileUI();
-        if (popover) {
-          popover.style.transform = '';
-          const rect = popover.getBoundingClientRect();
-          if (rect.left < 8) {
-            popover.style.transform = `translateX(${8 - rect.left}px)`;
-          } else if (rect.right > window.innerWidth - 8) {
-            popover.style.transform = `translateX(-${rect.right - (window.innerWidth - 8)}px)`;
-          }
-        }
+      if (popover?.classList.contains('hidden')) {
+        openProfilePopover();
       } else {
-        popover?.classList.add('hidden');
-        btnChip?.setAttribute('aria-expanded', 'false');
+        closeProfilePopover();
       }
     });
 
-    document.addEventListener('click', (e) => {
+    backdrop?.addEventListener('click', () => closeProfilePopover());
+
+    const onDocClick = (e: MouseEvent) => {
       if (popover && !popover.classList.contains('hidden')) {
-        const target = e.target as HTMLElement;
+        const target = e.target as Node;
         if (!popover.contains(target) && !btnChip?.contains(target)) {
-          popover.classList.add('hidden');
-          btnChip?.setAttribute('aria-expanded', 'false');
+          closeProfilePopover();
         }
       }
-    });
-
-    document.addEventListener('keydown', (e) => {
+    };
+    const onDocKeydown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && popover && !popover.classList.contains('hidden')) {
-        popover.classList.add('hidden');
-        btnChip?.setAttribute('aria-expanded', 'false');
+        e.preventDefault();
+        closeProfilePopover(true);
       }
-    });
+    };
+    const onResize = () => positionProfilePopover();
+    const onCloseForNav = () => closeProfilePopover();
 
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onDocKeydown);
+    window.addEventListener('resize', onResize, { passive: true });
+    document.addEventListener('astro:before-swap', onCloseForNav);
+    window.addEventListener('pagehide', onCloseForNav);
     window.addEventListener('it-profile-updated', () => {
       syncProfileUI();
     });
@@ -1151,17 +1400,23 @@ const navItems = [
           const { createConfirmMorph } = await import('../scripts/confirm-morph');
           const { deleteProfileData } = await import('../scripts/profile');
           const { notify } = await import('../scripts/notify');
-          const { t } = await import('../i18n');
+          const { t, loadLanguage, getLanguage } = await import('../i18n');
 
-          function renderPopoverWipe() {
+          const tr = (key: string, fallback: string) => {
+            const val = t(key);
+            return val && val !== key ? val : fallback;
+          };
+
+          async function renderPopoverWipe() {
             if (!wipeSlot) return;
+            await loadLanguage(getLanguage());
             wipeSlot.innerHTML = '';
             const morph = createConfirmMorph({
-              idleLabel: t('privacy.delete_data'),
-              confirmText: t('privacy.confirm_prompt'),
-              yesLabel: t('privacy.confirm_yes'),
-              noLabel: t('privacy.confirm_no'),
-              doneLabel: t('privacy.confirm_done'),
+              idleLabel: tr('privacy.delete_data', 'Delete my data'),
+              confirmText: tr('privacy.confirm_prompt', 'Delete everything? Cannot be undone.'),
+              yesLabel: tr('privacy.confirm_yes', 'Yes, delete'),
+              noLabel: tr('privacy.confirm_no', 'Keep'),
+              doneLabel: tr('privacy.confirm_done', 'Deleted'),
               className: 'text-xs',
               onConfirm: () => {
                 const keys = [];
@@ -1171,7 +1426,7 @@ const navItems = [
                 }
                 keys.forEach(k => localStorage.removeItem(k));
                 deleteProfileData();
-                notify({ title: t('privacy.deleted_title'), description: t('privacy.deleted_desc'), icon: 'check' });
+                notify({ title: tr('privacy.deleted_title', 'Data Deleted'), description: tr('privacy.deleted_desc', 'All local typing data has been wiped.'), icon: 'check' });
                 setTimeout(() => location.reload(), 600);
               },
             });

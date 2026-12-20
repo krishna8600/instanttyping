@@ -49,6 +49,7 @@ import { LANGUAGES } from "../i18n";
   <div
     id="lang-dropdown-menu"
     class="lang-dropdown-menu hidden"
+    hidden
     role="listbox"
     aria-label="Languages" data-i18n-aria-label="switcher.aria_languages"
   >
@@ -95,12 +96,10 @@ import { LANGUAGES } from "../i18n";
   .lang-switcher-btn {
     height: 36px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: #0c0c0e;
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    color: #171717;
     padding: 0 12px;
     display: inline-flex;
     align-items: center;
@@ -112,9 +111,24 @@ import { LANGUAGES } from "../i18n";
     outline: none;
   }
 
+  :global(html.dark) .lang-switcher-btn {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(12, 18, 26, 0.78);
+    box-shadow:
+      0 6px 22px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    color: #f5f5f7;
+  }
+
   .lang-switcher-btn:hover {
-    background: #1c1c20;
-    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.98);
+    border-color: rgba(0, 0, 0, 0.18);
+    color: #09090b;
+  }
+
+  :global(html.dark) .lang-switcher-btn:hover {
+    background: rgba(26, 34, 46, 0.92);
+    border-color: rgba(255, 255, 255, 0.22);
     color: #ffffff;
   }
 
@@ -124,12 +138,20 @@ import { LANGUAGES } from "../i18n";
   }
 
   .globe-icon {
-    color: #a1a1a6;
+    color: #52525b;
     flex-shrink: 0;
     transition: color 0.2s;
   }
 
+  :global(html.dark) .globe-icon {
+    color: #a1a1a6;
+  }
+
   .lang-switcher-btn:hover .globe-icon {
+    color: #171717;
+  }
+
+  :global(html.dark) .lang-switcher-btn:hover .globe-icon {
     color: #ffffff;
   }
 
@@ -139,31 +161,47 @@ import { LANGUAGES } from "../i18n";
   }
 
   .chevron-icon {
-    color: #a1a1a6;
+    color: #52525b;
     flex-shrink: 0;
     transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s;
   }
 
+  :global(html.dark) .chevron-icon {
+    color: #a1a1a6;
+  }
+
   .lang-switcher-btn[aria-expanded="true"] .chevron-icon {
     transform: rotate(180deg);
+    color: #171717;
+  }
+
+  :global(html.dark) .lang-switcher-btn[aria-expanded="true"] .chevron-icon {
     color: #ffffff;
   }
 
-  /* Dropdown Menu matching screenshot */
+  /* Dropdown Menu */
   .lang-dropdown-menu {
     position: absolute;
     top: calc(100% + 8px);
     left: 0;
     min-width: 165px;
-    background: #0d0d10;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 14px;
     padding: 6px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    z-index: 150;
+    animation: dropdownFadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :global(html.dark) .lang-dropdown-menu {
+    background: rgba(16, 25, 35, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow:
       0 16px 40px rgba(0, 0, 0, 0.6),
       0 0 0 1px rgba(255, 255, 255, 0.05);
-    z-index: 150;
-    animation: dropdownFadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   @keyframes dropdownFadeIn {
@@ -193,7 +231,7 @@ import { LANGUAGES } from "../i18n";
     border-radius: 8px;
     background: transparent;
     border: none;
-    color: #d1d1d6;
+    color: #3f3f46;
     font-size: 13px;
     font-weight: 500;
     text-align: left;
@@ -202,8 +240,18 @@ import { LANGUAGES } from "../i18n";
     outline: none;
   }
 
+  :global(html.dark) .lang-option-btn {
+    color: #d1d1d6;
+  }
+
   .lang-option-btn:hover,
   .lang-option-btn:focus-visible {
+    background: rgba(0, 0, 0, 0.06);
+    color: #09090b;
+  }
+
+  :global(html.dark) .lang-option-btn:hover,
+  :global(html.dark) .lang-option-btn:focus-visible {
     background: rgba(255, 255, 255, 0.1);
     color: #ffffff;
   }
@@ -213,9 +261,13 @@ import { LANGUAGES } from "../i18n";
   }
 
   .lang-check {
-    color: #ffffff;
+    color: #0d7a72;
     flex-shrink: 0;
     transition: opacity 0.15s;
+  }
+
+  :global(html.dark) .lang-check {
+    color: #79e8d5;
   }
 
   @media (max-width: 900px) {
@@ -257,6 +309,7 @@ import { LANGUAGES } from "../i18n";
     const menuEl = menu;
 
     function openMenu() {
+      menuEl.hidden = false;
       menuEl.classList.remove("hidden");
       btnEl.setAttribute("aria-expanded", "true");
       const r = menuEl.getBoundingClientRect();
@@ -272,6 +325,7 @@ import { LANGUAGES } from "../i18n";
     }
 
     function closeMenu() {
+      menuEl.hidden = true;
       menuEl.classList.add("hidden");
       btnEl.setAttribute("aria-expanded", "false");
     }
