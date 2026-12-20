@@ -8,6 +8,7 @@
 @import "./confirm-morph.css";
 @import "./heatmap.css";
 @import "./typing-motion.css";
+@import "./studio.css";
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -36,9 +37,10 @@
   --text-secondary: #4D4D4D;
   --border: rgba(0, 0, 0, 0.08);
   --accent: #0072F5;
+  --link-hover: #005ecf;
   --danger: #dc2626;
 
-  --radius-control: 8px;
+  --radius-control: 10px;
   --radius-card: 18px;
 
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
@@ -47,17 +49,21 @@
 
 html.dark {
   color-scheme: dark;
-  --bg: #000000;
-  --surface: rgba(10, 10, 12, 0.72);
-  --text-primary: #EDEDED;
-  --text-secondary: #A1A1AA;
-  --border: rgba(255, 255, 255, 0.1);
-  --danger: #ff453a;
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --bg: #07090F;
+  --surface: #111827;
+  --text-primary: #F8FAFC;
+  --text-secondary: #A7B4C8;
+  --border: rgba(255, 255, 255, 0.09);
+  --danger: #F43F5E;
+  --success: #22C55E;
+  --link-hover: #80bdff;
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.18);
+  background-image: linear-gradient(155deg, var(--bg), #0D1320);
+  background-attachment: fixed;
 }
 
 html {
-  background: var(--bg);
+  background-color: var(--bg);
   scroll-behavior: smooth;
   overflow-x: hidden;
 }
@@ -112,7 +118,7 @@ a {
 .premium-card {
   background: var(--surface);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-border), var(--shadow-card);
+  box-shadow: inset 0 1px 0 #ffffff08, var(--shadow-card);
   padding: var(--spacing-8);
   margin-bottom: var(--spacing-6);
   border: 1px solid var(--border);
@@ -162,11 +168,11 @@ html.dark #wordbank-select optgroup option {
   justify-content: center;
   gap: var(--spacing-2);
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: transform 140ms ease, opacity 140ms ease;
 }
 
 .btn-primary:hover {
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 /* Touch targets: 44px minimum on coarse pointers (phones/tablets) */
@@ -194,7 +200,7 @@ html.dark #wordbank-select optgroup option {
   justify-content: center;
   gap: var(--spacing-2);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: transform 140ms ease, opacity 140ms ease;
 }
 
 .btn-secondary:hover {
@@ -214,7 +220,7 @@ html.dark .btn-secondary:hover {
   --typing-fade-color: var(--surface);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-border), var(--shadow-card);
-  transition: box-shadow 0.2s;
+
 }
 
 /* Light mode: solid background for typing area to avoid expensive
@@ -238,7 +244,7 @@ html.dark .btn-secondary:hover {
 
 html.dark .char-untyped,
 html.dark .char-pending {
-  color: #6E6E73;
+  color: var(--text-secondary);
 }
 
 .char-correct {
@@ -257,7 +263,7 @@ html.dark .char-correct {
 }
 
 html.dark .char-error {
-  color: #FF453A;
+  color: var(--danger);
 }
 
 .char-extra {
@@ -266,7 +272,7 @@ html.dark .char-error {
 }
 
 html.dark .char-extra {
-  color: #FF6961;
+  color: var(--danger);
 }
 
 /* Caret — monochrome thin bar; blinks only while idle via .caret-idle-blink */
@@ -401,7 +407,7 @@ html.dark footer {
 }
 
 .mode-tab-btn {
-  transition: all 250ms var(--spring) !important;
+  transition: transform 140ms ease, opacity 140ms ease !important;
   flex-shrink: 0;
 }
 
@@ -409,7 +415,7 @@ html.dark footer {
   transform: scale(0.96);
 }
 
-button:not(.mode-tab-btn):active {
+button:not(.mode-tab-btn):enabled:active {
   transform: scale(0.98);
   transition: transform 150ms var(--spring-fast);
 }
@@ -468,9 +474,7 @@ h3,
 
 .btn-tactile,
 .mode-tab-btn {
-  transition: transform 150ms var(--ease-spring-tactile),
-    background-color 180ms ease-out,
-    box-shadow 180ms ease-out;
+  transition: transform 150ms ease, opacity 150ms ease;
 }
 
 .btn-tactile:active,
@@ -536,8 +540,25 @@ h3,
   animation-delay: 300ms;
 }
 
-html {
-  transition: background-color 300ms ease-out, color 300ms ease-out;
+#mode-tab-slider { transition: transform 160ms ease-out; }
+button:enabled { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+:is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #0072F5 !important;
+  outline-offset: 3px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.btn-primary, .btn-secondary, .btn-tactile):hover:not(:disabled):not(:active) {
+    transform: translateY(-1px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #mode-tab-slider, button, .btn-primary, .btn-secondary, .btn-tactile,
+  #settings-panel, [role="dialog"], .animate-spring-enter {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 input:focus,
@@ -545,7 +566,7 @@ textarea:focus {
   outline: none;
   border-color: #0072F5;
   box-shadow: 0 0 0 3px rgba(0, 114, 245, 0.15);
-  transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
+
 }
 
 a.link-animated {
@@ -659,20 +680,13 @@ html.dark select option {
 /* Applied to #typing-test-container via .theme-* classes */
 /* JS error class: .char-error (not .char-incorrect) */
 
-/* --- Theme transition --- */
-#typing-test-container,
-#typing-test-container .premium-card,
-#typing-test-container #typing-display {
-  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  #typing-test-container,
-  #typing-test-container .premium-card,
-  #typing-test-container #typing-display {
-    transition: none;
+@media (prefers-reduced-motion: no-preference) {
+  #settings-panel:not(.hidden), #certificate-modal:not(.hidden) > div {
+    animation: panel-in 150ms ease-out;
   }
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(4px); }
 }
 
 /* ——— Cyberpunk Neon → Hologlass ——— */
@@ -980,4 +994,164 @@ html.i18n-loading [data-i18n],
 html.i18n-loading [data-i18n-placeholder],
 html.i18n-loading .lang-switcher-current-label {
   visibility: hidden;
+}
+/* Studio layout. Reserve three rows before fonts and the word stream arrive. */
+#typing-test-section {
+  min-height: calc(100svh - 48px);
+  padding-block-start: clamp(8px, 3svh, 48px);
+}
+body:has(#typing-test-container) #sound-control-container,
+#time-options > span:first-child, #words-options > span,
+#wordbank-select-container > label, .coach-off #coaching-diagnosis-section { display: none; }
+#typing-test-container #engine-toolbar {
+  flex-wrap: nowrap;
+  gap: clamp(6px, 1vw, 16px);
+  padding: 9px 12px !important;
+  border-radius: 20px;
+  backdrop-filter: none;
+}
+#engine-toolbar #mode-tab-container { min-width: 0; width: auto; flex: 1 1 auto; }
+#mode-tab-container button { white-space: nowrap; flex-shrink: 0; }
+#engine-toolbar :is(#time-options,#words-options) { flex: 0 1 auto; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+#engine-toolbar #wordbank-select-container { flex: 0 1 155px; min-width: 0; }
+#engine-toolbar #wordbank-select { width: 100%; }
+#engine-toolbar #settings-panel {
+  width: min(390px, calc(100vw - 40px));
+  max-height: min(68dvh, 640px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 20px;
+  padding: 20px;
+  font: 500 13px/1.4 var(--font-sans);
+}
+#settings-panel > div, .studio-setting { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#settings-panel #tier-select-container { max-width: 100%; }
+#settings-panel #tier-select-container label { display: block; }
+#settings-panel #sound-select-container { display: grid; grid-template-columns: 1fr auto minmax(0, 60%); }
+#settings-panel #sound-select-container > div { display: contents; }
+#settings-panel #sound-select-container select { max-width: 100%; width: 100%; }
+#settings-panel #engine-volume-slider { grid-column: 2 / -1; width: 100%; height: 20px; margin: 0; }
+#settings-panel select { max-width: 60%; min-width: 0; }
+#strict-help { color: var(--ds-text-secondary); margin-top: -12px; font-size: 12px; }
+#typing-test-container #metrics-strip:not(.hidden) { display: flex; justify-content: center; gap: clamp(10px, 4vw, 50px); padding: 18px 0; }
+#metrics-strip > .premium-card {
+  display: flex; flex-direction: row; align-items: baseline; justify-content: center;
+  padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important;
+  backdrop-filter: none !important; gap: 8px; font-variant-numeric: tabular-nums;
+}
+#metrics-strip > .premium-card::before, #metrics-strip > .premium-card::after { display: none; }
+#metrics-strip :is(#metric-wpm, #metric-errors, #metric-timer, #metric-accuracy) {
+  min-width: 3ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#metrics-strip #metric-timer { min-width: 4ch; }
+#metrics-strip #metric-accuracy { min-width: 6ch; }
+html.dark #metrics-strip #metric-accuracy { color: var(--success); }
+.strict-run #metrics-strip > :has(#metric-wpm) { visibility: hidden; }
+#typing-test-container #typing-caret { background: var(--ink-caret, #007d74) !important; box-shadow: none; }
+#typing-test-container #words-viewport { height: calc(3lh + 20px); }
+#typing-test-section #typing-display { padding-block: clamp(18px, 3svh, 40px) !important; border-radius: 24px; }
+html.dark #typing-test-section #typing-test-container:not([class*="theme-"]) #typing-display {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px #ffffff0c, var(--shadow-card);
+}
+#typing-test-section #action-bar { margin-top: 6px; }
+body:has(#typing-test-container) :is(.header-wrapper,#engine-toolbar,#action-bar,#metrics-strip,#gk-root,#cookie-consent-banner) {
+  transition: opacity 210ms ease;
+}
+body.engine-running:not(.studio-zen) #typing-test-container :is(#engine-toolbar,#action-bar,#wordbank-select-container,#tier-select-container,#settings-toggle-btn) { opacity: 1; }
+body.studio-zen :is(.header-wrapper,#engine-toolbar,#action-bar,#cookie-consent-banner,.engine-intro,.studio-intro):not(:focus-within) { opacity: 0 !important; pointer-events: none; }
+body.studio-zen #metrics-strip { opacity: .5; }
+@media (max-width: 800px) {
+  #engine-toolbar #wordbank-select-container { flex-basis: 100px; }
+  #engine-toolbar :is(#time-options,#words-options) { max-width: 33%; }
+  #engine-toolbar #mode-tab-container { min-width: 68px; }
+  #metrics-strip > .premium-card { flex-direction: column; align-items: center; gap: 2px; }
+  #metrics-strip svg { display: none; }
+}
+@media (max-width: 520px) {
+  #typing-test-container #engine-toolbar { padding: 5px !important; gap: 4px; }
+  #engine-toolbar #wordbank-select-container { flex-basis: 78px; }
+  #engine-toolbar #wordbank-select { padding-inline: 6px 16px; }
+  #typing-test-section { padding-top: 1svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#typing-test-container) :is(.header-wrapper,#engine-toolbar,#action-bar,#metrics-strip,#gk-root,#cookie-consent-banner) { transition: none; }
+}
+
+html.dark #typing-test-section .char-untyped { color: #979ba5; }
+#typing-test-section #action-bar { justify-content: center; }
+#typing-test-section #action-bar button { border-color: transparent; background: transparent; }
+#typing-test-section #action-bar button:hover { background: #8882; }
+#typing-test-section #metrics-strip > div { min-width: 106px; }
+#typing-test-section #metrics-strip > div:nth-child(3) { min-width: 155px; }
+@media (max-width: 650px) {
+  #typing-test-section #metrics-strip > div:nth-child(n) { min-width: 0; }
+}
+
+.studio-compact { display: none; }
+@media (max-width: 880px) {
+  #engine-toolbar #time-options .seg, #engine-toolbar #words-options button { display: none; }
+  #engine-toolbar .studio-compact:not([hidden]) {
+    display: block; min-height: 38px; padding-inline: 10px; background: #8882;
+    border: 1px solid #8883; font: 500 13px var(--font-mono); border-radius: 22px;
+  }
+  #engine-toolbar #settings-panel #wordbank-select-container { flex: none; max-width: none; }
+  #settings-panel #wordbank-select-container > label { display: block; }
+  #engine-toolbar #settings-panel #wordbank-select { width: 60%; }
+}
+html.dark .studio-compact, html.dark #settings-panel select { color-scheme: dark; }
+
+#phone-mode, .phone-prompt { display: none; }
+@media (max-width: 640px) {
+  #main-content { padding-inline: 14px; padding-top: calc(76px + env(safe-area-inset-top)); }
+  #main-content #typing-test-section { padding: 8px 0 24px; min-height: auto; }
+  #typing-test-section .studio-intro h1 { font-size: clamp(26px, 7vw, 40px); }
+  #typing-test-section .studio-intro p { font-size: 14px; }
+  #typing-test-container[class*="theme-"] { padding: 8px !important; border-radius: 18px !important; }
+  #engine-toolbar #mode-tab-container { display: none; }
+  #engine-toolbar #phone-mode {
+    display: block; flex: 1; min-width: 0; padding-inline: 12px;
+    border-radius: 24px; background: var(--text-primary); color: var(--bg) !important;
+    font: 600 16px var(--font-sans);
+  }
+  #engine-toolbar :is(#phone-mode, #compact-time, #compact-count, #settings-toggle-btn) {
+    height: 44px; font-size: 16px;
+  }
+  #engine-toolbar #settings-toggle-btn { width: 44px; flex-shrink: 0; }
+  #engine-toolbar #settings-panel select { font-size: 16px; min-height: 40px; }
+  #typing-test-container #metrics-strip:not(.hidden) {
+    display: grid; grid-template-columns: 1fr 1fr 1.4fr 1fr;
+    gap: 2px; padding: 14px 0;
+  }
+  #typing-test-container #metrics-strip > .premium-card {
+    min-width: 0; gap: 3px; align-items: center; overflow: visible; padding: 4px 0 !important;
+  }
+  #metrics-strip > div > div:first-child > span:first-child { display: none; }
+  #metrics-strip > div > div:first-child span { font-size: clamp(9px, 2.6vw, 11px); letter-spacing: .02em; }
+  #typing-test-container #metrics-strip [id^="metric-"]:not(span) {
+    min-width: 0; text-align: center; font-size: 18px;
+  }
+  #typing-test-container #typing-display {
+    padding: 16px 12px 56px !important; border-radius: 18px;
+    font-size: clamp(18px, 5.1vw, 22px);
+  }
+  #typing-surface-wrapper:focus-within #typing-display { padding-bottom: 16px !important; }
+  #typing-display #focus-prompt { inset: auto 0 10px; display: flex; justify-content: center; }
+  #focus-prompt > div { min-height: 40px; padding-inline: 20px; font: 600 14px var(--font-sans); }
+  #typing-display #mascot-wrap { width: 44px; height: 44px; margin-top: 6px; }
+  #typing-test-container:has(#hidden-typing-input:focus) #mascot-wrap { display: none; }
+}
+@media (pointer: coarse) {
+  #focus-prompt .phone-prompt { display: inline; }
+  #focus-prompt [data-i18n="test.focus_unblocked"] { display: none; }
+}
+
+#typing-test-section:not(:has(#settings-panel #gk-toggle[aria-checked="true"])) #gk-root,
+#typing-test-section:has(#results-panel:not(.hidden)) #gk-root { display: none; }
+body.studio-zen .it-notify-stack { visibility: hidden; }
+@media (max-width: 880px) {
+  #engine-toolbar :is(#time-options,#words-options) { flex: none; }
 }

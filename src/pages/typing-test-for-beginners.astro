@@ -61,8 +61,7 @@ const faqs = [
 
  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 pt-2">
  {THEMED_PACK_METAS.map((pack) => (
- <a
- href={`#${pack.id}`}
+ <button type="button"
  data-theme-select={pack.id}
  class="theme-pack-btn px-3 py-2.5 text-left rounded-lg border border-[#E5E5E5] dark:border-white/10 bg-ds-bg-100 hover:border-[#1D1D1F] dark:hover:border-white/40 transition-all font-mono text-xs group focus:outline-none focus:ring-1 focus:ring-sky-500 cursor-pointer block"
  >
@@ -70,9 +69,9 @@ const faqs = [
  <span data-i18n={pack.labelKey}>{pack.defaultLabel}</span>
  </div>
  <div class="text-[10px] text-ds-text-secondary mt-0.5">
- {pack.wordCount} words
+ {pack.wordCount} <span data-i18n="test.words">Words</span>
  </div>
- </a>
+ </button>
  ))}
  </div>
  </section>
@@ -221,7 +220,7 @@ const faqs = [
         <Icon name="target" class="w-4 h-4 shrink-0" />
         <span data-i18n="page_beginner.link_measure">How We Measure WPM</span>
       </a>
-      <a href="/" class="flex items-center gap-2 px-4 py-3 rounded-lg shadow-ds-border bg-ds-bg-100 text-sm font-medium text-ds-text-primary hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
+      <a href="/typing-test/" class="flex items-center gap-2 px-4 py-3 rounded-lg shadow-ds-border bg-ds-bg-100 text-sm font-medium text-ds-text-primary hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
         <Icon name="keyboard" class="w-4 h-4 shrink-0" />
         <span data-i18n="page_beginner.link_home">Main Typing Test</span>
       </a>

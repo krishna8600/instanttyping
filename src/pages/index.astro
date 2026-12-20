@@ -1,10 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import TypingEngine from '../components/TypingEngine.astro';
-import FAQ from '../components/FAQ.astro';
-import ParticleHero from '../components/ParticleHero.astro';
-import Icon from '../components/Icon.astro';
+import HomeMascot from '../components/HomeMascot.astro';
 import GuidedKeyboard from '../components/GuidedKeyboard.astro';
+import FAQ from '../components/FAQ.astro';
+
+import Icon from '../components/Icon.astro';
+
 import DailyQuoteCard from '../components/DailyQuoteCard.astro';
 
 const faqs = [
@@ -28,7 +29,7 @@ const faqs = [
   },
   {
     question: "How can I test my typing speed?",
-    answer: "You can test your typing speed instantly using our free typing test at the top of this page. Simply select a duration like 1 minute or 3 minutes, start typing the highlighted prompt, and our engine calculates your real-time WPM, accuracy, and error breakdown. No account, download, or signup is required.",
+    answer: "Choose Start typing, pick a duration and type the first word to start the clock. When time runs out, you’ll see your speed, accuracy and the keys worth practicing. No account needed.",
     questionKey: "faq.idx.q9",
     answerKey: "faq.idx.a9"
   },
@@ -85,110 +86,72 @@ const faqs = [
 
 <Layout
   title="Free Typing Speed Test Online | WPM & Accuracy Check"
-  description="Test your typing speed free — no signup, instant WPM and accuracy. Typing tests for people who hate typing tests."
+  description="Take a free typing speed test on your phone or computer. Check your words per minute (WPM) and accuracy, then practice missed words. No signup required."
   canonicalPath="/"
 >
-  <ParticleHero />
-
-  <div class="space-y-4">
-    <h1 class="sr-only" data-i18n="index.h1">Free Typing Speed Test</h1>
-    <!-- Interactive Typing Engine Island -->
-    <section id="typing-test-section" class="relative">
-      <div class="mb-2 flex items-center justify-between text-xs text-ds-text-secondary">
-        <span class="inline-flex items-center gap-1.5 font-medium">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span data-i18n="index.hero_callout">Test your typing speed free — no signup, instant WPM and accuracy.</span>
-        </span>
+  <div class="home-experience space-y-4">
+    <section id="welcome" class="relative studio-intro">
+      <div class="welcome-copy">
+        <h1 data-i18n="index.h1">Free Typing Speed Test</h1>
+        <p data-i18n="hero.title">See how fast you type. Then practice the keys that slow you down.</p>
       </div>
-      <p class="text-sm text-ds-text-secondary mb-3 leading-snug" data-i18n="index.hero_subheading">Typing tests for people who hate typing tests. No signup. No ads while you type. Your score in seconds.</p>
-      <div class="mb-4 flex flex-wrap items-center gap-3">
-        <a
-          href="/wpm-calculator/"
-          class="wpm-calc-pill w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7] shadow-sm transition-all duration-150 hover:border-[#0072F5] hover:text-[#0072F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black cursor-pointer"
-          aria-label="WPM Calculator"
-        >
-          <!-- Calculator Icon -->
-          <svg
-            class="w-4 h-4 shrink-0 transition-colors"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-            <line x1="8" y1="6" x2="16" y2="6"></line>
-            <line x1="16" y1="14" x2="16" y2="14.01"></line>
-            <line x1="12" y1="14" x2="12" y2="14.01"></line>
-            <line x1="8" y1="14" x2="8" y2="14.01"></line>
-            <line x1="12" y1="18" x2="12" y2="18.01"></line>
-            <line x1="8" y1="18" x2="8" y2="18.01"></line>
-            <line x1="16" y1="10" x2="16" y2="10.01"></line>
-            <line x1="12" y1="10" x2="12" y2="10.01"></line>
-            <line x1="8" y1="10" x2="8" y2="10.01"></line>
-          </svg>
-          <span class="truncate" data-i18n="index.wpm_calculator_btn">WPM Calculator</span>
-        </a>
-        <a
-          href="/typing-test-for-beginners/"
-          class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7] shadow-sm transition-all duration-150 hover:border-[#0072F5] hover:text-[#0072F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black cursor-pointer"
-        >
-          <span class="truncate" data-i18n="index.learn_zero_btn">Learn from zero</span>
-        </a>
-      </div>
- <TypingEngine
- initialDuration={60}
- initialMode="time"
- initialWordbank="top1000"
- pageHeading="Free Typing Speed Test" pageHeadingKey="engine.idx.heading"
- pageSubheading="Measure your WPM with the best typing speed test online. Whether on desktop or taking a typing speed test mobile, our free keyboard typing speed test tracks your accuracy in real-time." pageSubheadingKey="engine.idx.subheading"
- />
-
- <GuidedKeyboard />
- </section>
+      <GuidedKeyboard preview />
+      <HomeMascot />
+      <a class="launch-test" href="/typing-test/"><span data-i18n="hero.cta">Start typing</span><span aria-hidden="true">→</span></a>
+      <script>
+        if (new URLSearchParams(location.search).get("mode") === "quote")
+          location.replace("/typing-test/?mode=quote");
+      </script>
+    </section>
 
   <!-- Quote of the Day Card -->
   <DailyQuoteCard />
 
  <!-- Educational & Authority Section (SEO & AdSense Compliant) -->
- <section class="border-t shadow-ds-border pt-10 space-y-8" aria-labelledby="guide-heading">
- <div class="space-y-2">
+ <section class="home-guide" aria-labelledby="guide-heading">
+ <div class="home-section-heading space-y-3">
  <div class="text-sm font-mono uppercase tracking-widest text-sky-700 dark:text-sky-600 font-semibold mb-1"><span data-i18n="index.learn_label">Learn</span></div>
- <h2 id="guide-heading" class="scroll-mt-28 text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-[1.2] text-balance text-ds-text-primary flex items-center gap-2">
- <Icon name="school" class="w-6 h-6 text-sky-600 " />
- <span data-i18n="index.learn_heading">How to Improve Your Online Typing Speed Test Score</span>
+ <h2 id="guide-heading" class="scroll-mt-28">
+ <span data-i18n="index.learn_heading">How to read your score</span>
  </h2>
- <p class="font-normal text-pretty text-sm leading-relaxed text-ds-text-secondary max-w-3xl"><span data-i18n="index.learn_intro">Touch typing is a foundational digital skill. Whether taking an average typing speed test for civil service examinations or coding efficiently, establishing high accuracy before chasing raw velocity is the scientifically proven path to peak performance.</span></p>
+ <p class="text-pretty text-ds-text-secondary max-w-3xl"><span data-i18n="index.learn_intro">Start with one line. Type it slowly enough to get every letter right, then repeat it a little faster. If you keep missing the same key, practice that reach on its own.</span></p>
  </div>
 
- <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
- <div class="p-6 rounded-xl shadow-ds-border bg-ds-bg-100 space-y-3 flex flex-col relative transition-colors hover:border-sky-300 ">
- <div class="absolute top-6 right-6 font-mono text-neutral-300 text-lg font-bold select-none">01</div>
- <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-sky-50 text-sky-600 " aria-hidden="true">
- <Icon name="timer" class="w-5 h-5" />
- </span>
- <h3 class="text-sm font-semibold tracking-[-0.01em] text-ds-text-primary "><span data-i18n="index.card1_title">The 5-Stroke Rule</span></h3>
- <p class="font-normal text-pretty text-sm leading-relaxed text-ds-text-secondary "><span data-i18n="index.card1_body">Standard tests measure speed using the international five-keystroke standard. Typing "unbelievable " counts as 2.4 words, eliminating bias between simple and sophisticated texts.</span></p>
+ <div class="home-guide-grid">
+ <div class="guide-card guide-card-speed">
+ <div class="guide-visual speed-visual" aria-hidden="true">
+   <div class="speed-keys">
+     {['W', 'O', 'R', 'D', '␣'].map((key) => <span class="demo-key">{key}</span>)}
+   </div>
+   <div class="speed-equation"><span>5</span><span class="equation-symbol">=</span><span>1</span></div>
+ </div>
+ <div class="guide-copy">
+ <Icon name="timer" class="w-5 h-5 text-sky-600" aria-hidden="true" />
+ <h3><span data-i18n="index.card1_title">What counts as a word?</span></h3>
+ <p class="font-normal text-pretty text-sm leading-relaxed text-ds-text-secondary "><span data-i18n="index.card1_body">Five characters count as one word. Type “word” and a space, and you’ve typed one word toward your WPM.</span></p>
+ </div>
  </div>
 
- <div class="p-6 rounded-xl shadow-ds-border bg-ds-bg-100 space-y-3 flex flex-col relative transition-colors hover:border-emerald-300 ">
- <div class="absolute top-6 right-6 font-mono text-neutral-300 text-lg font-bold select-none">02</div>
- <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 " aria-hidden="true">
- <Icon name="target" class="w-5 h-5" />
- </span>
- <h3 class="text-sm font-semibold tracking-[-0.01em] text-ds-text-primary "><span data-i18n="index.card2_title">Accuracy Over Speed</span></h3>
- <p class="font-normal text-pretty text-sm leading-relaxed text-ds-text-secondary "><span data-i18n="index.card2_body">A single mistake costs 3 to 5 keystrokes to backspace and correct. Aiming for 98%+ accuracy produces faster net typing speeds than racing ahead with typos.</span></p>
+ <div class="guide-card guide-card-accuracy">
+ <div class="guide-visual accuracy-visual" aria-hidden="true">
+   <div class="accuracy-dial"><span>98<small>%</small></span></div>
+ </div>
+ <div class="guide-copy">
+ <Icon name="target" class="w-5 h-5 text-emerald-600" aria-hidden="true" />
+ <h3><span data-i18n="index.card2_title">Try a clean run</span></h3>
+ <p class="font-normal text-pretty text-sm leading-relaxed text-ds-text-secondary "><span data-i18n="index.card2_body">Aim for 98% accuracy. If you keep reaching for Backspace, slow down for one line and see where you stumble.</span></p>
+ </div>
  </div>
 
- <div class="p-6 rounded-xl shadow-ds-border bg-ds-bg-100 space-y-3 flex flex-col relative transition-colors hover:border-violet-300 ">
- <div class="absolute top-6 right-6 font-mono text-neutral-300 text-lg font-bold select-none">03</div>
- <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-violet-50 text-violet-600 " aria-hidden="true">
- <Icon name="keyboard" class="w-5 h-5" />
- </span>
- <h3 class="text-sm font-semibold tracking-[-0.01em] text-ds-text-primary "><span data-i18n="index.card3_title">Weak-Key Remediation</span></h3>
- <p class="font-normal text-pretty text-sm leading-relaxed text-ds-text-secondary "><span data-i18n="index.card3_body">Typists usually stumble on specific finger transitions, such as pinky reaches (Q, Z, P) or top-row numbers. Targeted practice builds automatic muscle memory.</span></p>
+ <div class="guide-card guide-card-keys">
+ <div class="guide-visual weak-visual" aria-hidden="true">
+   <div class="weak-keys">{['Q', 'W', 'E', 'A', 'S', 'D', 'Z', 'X', 'C'].map((key) => <span class:list={['demo-key', { 'weak-key': ['Q', 'Z'].includes(key) }]}>{key}</span>)}</div>
+ </div>
+ <div class="guide-copy">
+ <Icon name="keyboard" class="w-5 h-5 text-violet-600" aria-hidden="true" />
+ <h3><span data-i18n="index.card3_title">Practice what you missed</span></h3>
+ <p class="font-normal text-pretty text-sm leading-relaxed text-ds-text-secondary "><span data-i18n="index.card3_body">Missed the same key twice? After the test, practice the words you got wrong while the movement is still fresh.</span></p>
+ </div>
  </div>
  </div>
 
@@ -255,7 +218,7 @@ const faqs = [
  </section>
 
   <!-- Average Typing Speed Benchmark Section -->
-  <section class="border-t shadow-ds-border pt-10 space-y-6" aria-labelledby="average-typing-speed-heading">
+  <section class="home-editorial space-y-6" aria-labelledby="average-typing-speed-heading">
     <div class="space-y-2">
       <div class="text-sm font-mono uppercase tracking-widest text-sky-600 font-semibold mb-1">
         <span data-i18n="index.avg_speed_label">Benchmarks</span>
@@ -311,7 +274,7 @@ const faqs = [
   </section>
 
   <!-- Choose Your Test section -->
-  <section class="border-t shadow-ds-border pt-10 space-y-6" aria-labelledby="choose-test-heading">
+  <section class="home-editorial space-y-6" aria-labelledby="choose-test-heading">
     <div class="space-y-2">
       <div class="text-sm font-mono uppercase tracking-widest text-sky-600 font-semibold mb-1">
         <span data-i18n="index.choose_test_label">Tests</span>
@@ -321,7 +284,7 @@ const faqs = [
         <span data-i18n="index.choose_test_heading">Choose your test</span>
       </h2>
     </div>
-    <nav aria-label="Typing test pages" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+    <nav aria-label="Typing test pages" class="home-test-links grid grid-cols-2 sm:grid-cols-3 gap-3">
       <a href="/1-minute-typing-test/" class="flex items-center gap-2 px-4 py-3 rounded-lg shadow-ds-border bg-ds-bg-100 text-sm font-medium text-ds-text-primary hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
         <Icon name="timer" class="w-4 h-4 shrink-0" />
         <span data-i18n="index.choose_1min">1 minute</span>
@@ -355,8 +318,209 @@ const faqs = [
 </Layout>
 
 <style>
-  .wpm-calc-pill:active {
-    transform: scale(0.96);
+  .home-guide, .home-editorial {
+    padding-block: clamp(36px, 7vw, 80px) 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .home-section-heading {
+    margin-bottom: clamp(24px, 4vw, 40px);
+  }
+
+  .home-section-heading h2 {
+    max-width: 24ch;
+    font-size: clamp(30px, 4.2vw, 52px);
+    font-weight: 600;
+    letter-spacing: -.045em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .home-section-heading p { font-size: 15px; line-height: 1.75; }
+
+  .home-guide-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 14px;
+    margin-bottom: clamp(24px, 4vw, 40px);
+  }
+
+  .guide-card {
+    display: grid;
+    grid-template-columns: minmax(106px, .85fr) minmax(0, 1.15fr);
+    overflow: clip;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .guide-card-speed {
+    grid-row: span 2;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(240px, 1fr) auto;
+  }
+
+  .guide-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 9px;
+    padding: clamp(16px, 2.8vw, 28px);
+  }
+
+  .guide-copy h3 {
+    font-size: clamp(17px, 2vw, 24px);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -.035em;
+  }
+
+  .guide-visual {
+    display: grid;
+    place-items: center;
+    min-height: 150px;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    perspective: 650px;
+    background: #101827;
+    color: #f8fafc;
+  }
+
+  .speed-visual {
+    align-content: center;
+    gap: 10px;
+    padding: 30px 16px;
+    background: radial-gradient(ellipse at 50% 80%, #126866 0, #123944 37%, #101827 76%);
+  }
+
+  .speed-visual::before {
+    content: '';
+    position: absolute;
+    inset: -35% -20%;
+    z-index: -1;
+    opacity: .2;
+    background-image: linear-gradient(#8effec45 1px, transparent 1px), linear-gradient(90deg, #8effec45 1px, transparent 1px);
+    background-size: 26px 26px;
+    transform: rotateX(54deg) translateY(30%);
+    mask-image: radial-gradient(ellipse, #000, transparent 72%);
+  }
+
+  .speed-keys, .weak-keys {
+    display: grid;
+    gap: 5px;
+    transform: rotateX(24deg) rotateZ(-6deg);
+  }
+
+  .speed-keys { grid-template-columns: repeat(5, 1fr); width: min(92%, 340px); }
+  .demo-key {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 1px solid #ffffff40;
+    border-radius: 9px;
+    background: linear-gradient(150deg, #44556d, #202e42 72%);
+    box-shadow: inset 0 1px #ffffff35, 0 5px 0 #111c2c, 0 9px 14px #0008;
+    font: 600 clamp(14px, 2.8vw, 22px)/1 var(--font-mono);
+  }
+
+  .speed-keys .demo-key:last-child {
+    color: #092a35;
+    background: linear-gradient(150deg, #8cf9e3, #39bbbe);
+    box-shadow: inset 0 1px #ffffff50, 0 5px #095557, 0 9px 14px #0008;
+  }
+
+  .speed-equation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 550 clamp(28px, 5vw, 52px)/1.1 var(--font-mono);
+    letter-spacing: -.07em;
+  }
+  .equation-symbol { color: #82ebdc; font-size: .55em; }
+
+  .accuracy-visual { background: radial-gradient(ellipse, #174952, #101827 75%); }
+  .accuracy-dial {
+    display: grid;
+    place-items: center;
+    width: min(77%, 132px);
+    aspect-ratio: 1;
+    padding: 9px;
+    border-radius: 50%;
+    background: conic-gradient(#6ee7d2 0% 98%, #35565b 98% 100%);
+    box-shadow: 0 12px 26px #0005, 0 0 40px #6ee7d222;
+    transform: rotateX(14deg) rotateY(-12deg);
+  }
+  .accuracy-dial > span {
+    display: grid;
+    grid-auto-flow: column;
+    align-content: center;
+    justify-content: center;
+    align-items: baseline;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #112532;
+    font: 600 clamp(17px, 3vw, 32px)/1 var(--font-mono);
+    letter-spacing: -.08em;
+  }
+  .accuracy-dial small { font-size: .52em; color: #a2e4df; }
+
+  .weak-visual { background: radial-gradient(ellipse at 50% 45%, #21505c, #101827 75%); }
+  .weak-keys { grid-template-columns: repeat(3, 1fr); width: min(67%, 132px); gap: 4px; }
+  .weak-keys .demo-key { font-size: clamp(10px, 1.6vw, 15px); border-radius: 5px; box-shadow: inset 0 1px #ffffff25, 0 3px #101b29, 0 5px 8px #0007; }
+  .weak-keys .weak-key { color: #092a35; background: linear-gradient(#8cf9e3, #39bbbe); }
+
+  .home-test-links a {
+    min-height: 66px;
+    border-radius: 15px;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .home-test-links a:hover { transform: translateY(-3px); }
+  }
+
+  /* Only the decorative models move. The accessible copy remains in its final position. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .speed-keys, .weak-keys {
+        animation: guide-key-tilt 1s linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% cover 50%;
+      }
+      .accuracy-dial {
+        animation: guide-dial-tilt 1s linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% cover 50%;
+      }
+      @keyframes guide-key-tilt {
+        from { transform: rotateX(45deg) rotateZ(-13deg) translateY(12px) scale(.86); }
+        to { transform: rotateX(24deg) rotateZ(-6deg) translateY(0) scale(1); }
+      }
+      @keyframes guide-dial-tilt {
+        from { transform: rotateX(48deg) rotateY(-24deg) scale(.82); }
+        to { transform: rotateX(14deg) rotateY(-12deg) scale(1); }
+      }
+    }
+  }
+
+  @media (max-width: 760px) {
+    .home-guide-grid { grid-template-columns: 1fr; }
+    .guide-card-speed { grid-row: auto; grid-template-rows: minmax(190px, auto) auto; }
+    .guide-card:not(.guide-card-speed) { grid-template-columns: minmax(96px, .8fr) minmax(0, 1.4fr); }
+    .guide-copy { padding: 18px; }
+  }
+
+  @media (max-width: 350px) {
+    .guide-card:not(.guide-card-speed) { grid-template-columns: 1fr; }
+    .guide-visual { min-height: 130px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-test-links a { transition: none; }
   }
 </style>
 

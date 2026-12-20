@@ -19,7 +19,7 @@ import Icon from '../components/Icon.astro';
         Typing Speed Glossary
       </h1>
       <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-        <span data-i18n="glossary.intro_a">Plain-English definitions for the core metrics used in keyboard testing and employment exams. Measure your live score on our </span><a href="/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.intro_link">free typing speed test</a><span data-i18n="glossary.intro_b"> or convert keystroke totals in the </span><a href="/wpm-calculator/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.intro_calc">WPM calculator</a><span data-i18n="glossary.intro_c">.</span>
+        <span data-i18n="glossary.intro_a">Plain-English definitions for the core metrics used in keyboard testing and employment exams. Measure your live score on our </span><a href="/typing-test/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.intro_link">free typing speed test</a><span data-i18n="glossary.intro_b"> or convert keystroke totals in the </span><a href="/wpm-calculator/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.intro_calc">WPM calculator</a><span data-i18n="glossary.intro_c">.</span>
       </p>
     </header>
 
@@ -29,17 +29,17 @@ import Icon from '../components/Icon.astro';
 
       <dl class="space-y-4">
         <!-- 1. WPM -->
-        <div id="wpm" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] space-y-2 scroll-mt-28">
+        <div id="wpm" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[var(--surface)] space-y-2 scroll-mt-28">
           <dt class="text-lg font-semibold text-[var(--text-primary)]" data-i18n="glossary.wpm_term">
             WPM (Words Per Minute)
           </dt>
           <dd class="text-sm text-[var(--text-secondary)] leading-relaxed">
-            <span data-i18n="glossary.wpm_def_a">WPM measures how many standardized words you type each minute. Because real dictionary words vary in length, typing tests define one word as exactly 5 keystrokes, including spaces and punctuation. Check your live WPM on our </span><a href="/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.wpm_link_test">typing speed test</a><span data-i18n="glossary.wpm_def_b"> or work out scores manually with the </span><a href="/wpm-calculator/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.wpm_link_calc">WPM calculator</a><span data-i18n="glossary.wpm_def_c">.</span>
+            <span data-i18n="glossary.wpm_def_a">WPM measures how many standardized words you type each minute. Because real dictionary words vary in length, typing tests define one word as exactly 5 keystrokes, including spaces and punctuation. Check your live WPM on our </span><a href="/typing-test/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.wpm_link_test">typing speed test</a><span data-i18n="glossary.wpm_def_b"> or work out scores manually with the </span><a href="/wpm-calculator/" class="text-[#0072F5] hover:underline font-medium" data-i18n="glossary.wpm_link_calc">WPM calculator</a><span data-i18n="glossary.wpm_def_c">.</span>
           </dd>
         </div>
 
         <!-- 2. Accuracy -->
-        <div id="accuracy" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] space-y-2 scroll-mt-28">
+        <div id="accuracy" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[var(--surface)] space-y-2 scroll-mt-28">
           <dt class="text-lg font-semibold text-[var(--text-primary)]" data-i18n="glossary.acc_term">
             Accuracy
           </dt>
@@ -49,7 +49,7 @@ import Icon from '../components/Icon.astro';
         </div>
 
         <!-- 3. CPM -->
-        <div id="cpm" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] space-y-2 scroll-mt-28">
+        <div id="cpm" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[var(--surface)] space-y-2 scroll-mt-28">
           <dt class="text-lg font-semibold text-[var(--text-primary)]" data-i18n="glossary.cpm_term">
             CPM (Characters Per Minute)
           </dt>
@@ -59,7 +59,7 @@ import Icon from '../components/Icon.astro';
         </div>
 
         <!-- 4. KPH -->
-        <div id="kph" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] space-y-2 scroll-mt-28">
+        <div id="kph" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[var(--surface)] space-y-2 scroll-mt-28">
           <dt class="text-lg font-semibold text-[var(--text-primary)]" data-i18n="glossary.kph_term">
             KPH (Keystrokes Per Hour)
           </dt>
@@ -69,7 +69,7 @@ import Icon from '../components/Icon.astro';
         </div>
 
         <!-- 5. Touch Typing -->
-        <div id="touch-typing" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] space-y-2 scroll-mt-28">
+        <div id="touch-typing" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[var(--surface)] space-y-2 scroll-mt-28">
           <dt class="text-lg font-semibold text-[var(--text-primary)]" data-i18n="glossary.touch_term">
             Touch Typing
           </dt>
@@ -79,7 +79,7 @@ import Icon from '../components/Icon.astro';
         </div>
 
         <!-- 6. Net vs Gross WPM -->
-        <div id="net-vs-gross-wpm" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] space-y-2 scroll-mt-28">
+        <div id="net-vs-gross-wpm" class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[var(--surface)] space-y-2 scroll-mt-28">
           <dt class="text-lg font-semibold text-[var(--text-primary)]" data-i18n="glossary.netgross_term">
             Net WPM vs. Gross (Raw) WPM
           </dt>
@@ -92,15 +92,15 @@ import Icon from '../components/Icon.astro';
 
     <!-- Cluster Navigation -->
     <nav aria-label="Related typing resources" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-      <a href="/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
+      <a href="/typing-test/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[var(--surface)] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
         <Icon name="keyboard" class="w-4 h-4 shrink-0" />
         <span data-i18n="glossary.nav_home">Main Typing Test</span>
       </a>
-      <a href="/wpm-calculator/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
+      <a href="/wpm-calculator/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[var(--surface)] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
         <Icon name="calculate" class="w-4 h-4 shrink-0" />
         <span data-i18n="glossary.nav_calc">WPM Calculator</span>
       </a>
-      <a href="/average-typing-speed/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#111113] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
+      <a href="/average-typing-speed/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[var(--surface)] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
         <Icon name="analytics" class="w-4 h-4 shrink-0" />
         <span data-i18n="glossary.nav_avg">Average Typing Speed</span>
       </a>

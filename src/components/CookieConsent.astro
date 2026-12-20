@@ -1,53 +1,42 @@
----
-// Lightweight, accessible cookie consent component
----
-
-<div
- id="cookie-consent-banner"
- class="hidden fixed bottom-4 right-4 max-w-sm p-4 glass-panel z-50 transition-transform duration-200"
- role="region"
- aria-label="Cookie Preferences" data-i18n-aria-label="cookie.aria_preferences"
->
- <div class="text-xs font-semibold mb-1" data-i18n="cookie.title">Cookie Preferences</div>
- <p class="font-normal text-pretty text-sm text-ds-text-secondary mb-3 leading-relaxed" data-i18n="cookie.desc">
- We use local storage strictly for tracking test history and saving your sound preferences. No tracking data is sold to third parties.
- </p>
- <div class="flex items-center gap-2">
- <button
- id="btn-cookie-accept"
- type="button"
- class="px-3 py-1.5 rounded-md glass-button text-ds-text-primary text-xs font-semibold"
- data-i18n="cookie.accept"
- >
- Accept
- </button>
- <a
- href="/privacy"
- class="text-xs text-ds-text-secondary hover:text-ds-text-primary underline px-1 py-1.5"
- data-i18n="cookie.learn_more"
- >Privacy Policy</a>
- </div>
+<div class="mx-auto px-5 pb-6 text-center text-xs text-ds-text-secondary">
+  <label class="inline-flex gap-2 items-center cursor-pointer">
+    <input id="analytics-consent" type="checkbox" class="accent-blue-500" />
+    <span data-i18n="studio.analytics">Allow optional Google Analytics cookies</span>
+  </label>
+  <a class="underline ml-3" href="/privacy/#cookies" data-i18n="cookie.learn_more">Learn more</a>
 </div>
 
 <script>
- const banner = document.getElementById('cookie-consent-banner');
- const acceptBtn = document.getElementById('btn-cookie-accept');
-
- if (typeof window !== 'undefined' && banner && acceptBtn) {
- try {
- const consented = localStorage.getItem('ptt_cookie_consent');
- if (!consented) {
- banner.classList.remove('hidden');
- }
- } catch {
- // ignore
- }
-
- acceptBtn.addEventListener('click', () => {
- try {
- localStorage.setItem('ptt_cookie_consent', 'accepted');
- } catch {}
- banner.classList.add('hidden');
- });
- }
+  // Prior storage preferences did not constitute analytics consent.
+  const consent = document.querySelector<HTMLInputElement>('#analytics-consent')!;
+  const key = 'it_analytics_opt_in_v1';
+  const id = 'G-B38EYQLM2V';
+  const host = window as unknown as Window & { dataLayer?: unknown[]; [key: string]: unknown };
+  function enable() {
+    host['ga-disable-' + id] = false;
+    if (document.getElementById('analytics-tag')) return;
+    const queue = host.dataLayer ??= [];
+    function tag(..._args: unknown[]) { queue.push(arguments); }
+    tag('js', new Date());
+    tag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: location.origin + location.pathname });
+    const script = document.createElement('script');
+    script.id = 'analytics-tag';
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(script);
+  }
+  function apply(allowed: boolean) {
+    consent.checked = allowed;
+    host['ga-disable-' + id] = !allowed;
+    if (allowed) enable();
+  }
+  try { apply(localStorage.getItem(key) === 'yes'); } catch { apply(false); }
+  consent.onchange = () => {
+    try { localStorage.setItem(key, consent.checked ? 'yes' : 'no'); } catch {}
+    apply(consent.checked);
+  };
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) apply(event.newValue === 'yes');
+  });
 </script>

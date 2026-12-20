@@ -1,12 +1,10 @@
 ---
-// GuidedKeyboard.astro — Unit 4 FINAL + keycap upgrade
-// Design law: monochrome + #0072F5 only on target key, active finger, focus rings
-// Instruction format: "Right index → J" (label, never sentence)
-// No photographs, no warm colors, no mascot voice
+interface Props { preview?: boolean }
+const { preview = false } = Astro.props;
 ---
 
 <div
-  id="gk-root"
+  id="gk-root" data-preview={preview ? "true" : "false"}
   class="block w-full max-w-3xl mx-auto mt-1 sm:mt-1.5 select-none"
   data-i18n-aria-label="a11y.finger_guide_keyboard" aria-label="Finger guide keyboard"
   role="region"
@@ -30,7 +28,7 @@
 
     <!-- Off-switch -->
     <div class="flex items-center gap-3 cursor-pointer" id="gk-toggle-label">
-      <span id="gk-toggle-text" class="text-[11px] font-mono text-ds-text-secondary uppercase tracking-wider transition-opacity duration-200">Keyboard</span>
+      <span id="gk-toggle-text" data-i18n="guide.keyboard" class="text-[11px] font-mono text-ds-text-secondary uppercase tracking-wider transition-opacity duration-200">Keyboard</span>
       <button
         id="gk-toggle"
         role="switch"
@@ -43,11 +41,11 @@
   </div>
 
   <!-- ② KEYBOARD CARD -->
-  <div id="gk-keyboard" class="premium-card !p-1 sm:!p-2 overflow-hidden !mb-0">
+  <div id="gk-keyboard" class="premium-card overflow-hidden !mb-0">
     <!-- Scaler container for mobile/tablet proportional fit -->
-    <div id="gk-scaler-container" class="w-full flex justify-center overflow-hidden">
+    <div id="gk-scaler-container" class="w-full flex items-start justify-center overflow-hidden">
       <!-- Keyboard rows -->
-      <div id="gk-board" class="flex flex-col gap-0.5 w-full min-w-[640px] shrink-0 origin-top">
+      <div id="gk-board" class="relative flex flex-col gap-0.5 w-full min-w-[640px] shrink-0 origin-top">
 
       <!-- Row 1: Digits -->
       <div class="flex gap-1">
@@ -161,7 +159,7 @@
         <div data-code="AltLeft" class="gk-key gk-key-mod h-8 text-[9px] hand-left">opt</div>
         <div data-code="MetaLeft" class="gk-key gk-key-mod h-8 text-[9px] hand-left">cmd</div>
         <!-- Space: 6.25u proportional -->
-        <div data-code="Space" class="gk-key gk-key-space h-8 hand-right"></div>
+        <div data-code="Space" class="gk-key gk-key-space h-8 hand-right">━</div>
         <div data-code="MetaRight" class="gk-key gk-key-mod h-8 text-[9px] hand-right">cmd</div>
         <div data-code="AltRight" class="gk-key gk-key-mod h-8 text-[9px] hand-right">opt</div>
         <div data-code="ControlRight" class="gk-key gk-key-mod h-8 text-[9px] hand-right">ctrl</div>
@@ -169,45 +167,33 @@
     </div>
   </div>
 
-    <!-- ③ FINGER ZONE DIAGRAM — below keyboard, inside card (compact dots only) -->
-    <div
-      id="gk-finger-zones"
-      class="mt-2 pt-1 border-t border-ds-border flex justify-between opacity-0 transition-opacity duration-200"
-    >
-      <!-- Left hand -->
-      <div class="flex gap-3 sm:gap-4 items-end">
-        {[
-          {id:'left_pinky',  label:'Pinky'},
-          {id:'left_ring',   label:'Ring'},
-          {id:'left_middle', label:'Middle'},
-          {id:'left_index',  label:'Index'},
-          {id:'thumb',       label:'Thumb', extra:'ml-3'},
-        ].map(f => (
-          <div class={`flex flex-col items-center ${f.extra ?? ''}`} title={f.label}>
-            <div
-              id={`gk-zone-${f.id}`}
-              class="zone-dot w-2 h-2 rounded-full bg-ds-border transition-all duration-150"
-            ></div>
-          </div>
+    <div id="gk-finger-zones" aria-hidden="true">
+      {!preview && <svg viewBox="0 0 760 300" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="skin" x2="1" y2=".15">
+            <stop stop-color="#975d45"/><stop offset=".35" stop-color="#e0a77e"/>
+            <stop offset=".68" stop-color="#f3c39b"/><stop offset="1" stop-color="#ab7055"/>
+          </linearGradient>
+          <linearGradient id="reach" x2="1" y2="0">
+            <stop stop-color="#007578"/><stop offset=".5" stop-color="#5cffee"/><stop offset="1" stop-color="#008e98"/>
+          </linearGradient>
+          <linearGradient id="blend" x2="0" y2="1">
+            <stop offset=".80" stop-color="white"/><stop offset="1" stop-color="black"/>
+          </linearGradient>
+          <mask id="joint" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="300"><rect width="760" height="210" fill="url(#blend)"/></mask>
+        </defs>
+        {['left','right'].map(side => (
+          <g transform={side==='right' ? 'translate(760 0) scale(-1 1)' : undefined}>
+            <path transform={side==='right' ? 'translate(36 0)' : 'translate(-20 0)'} fill="url(#skin)" d="M89 314 Q108 262 108 226 Q106 181 131 174 Q196 154 263 169 Q297 181 304 219 Q320 255 280 305 L268 320Z"/>
+            {['pinky','ring','middle','index','thumb'].map(name => (
+              <g id={`gk-zone-${side}_${name}`} class="digit">
+                <path mask={name==="thumb" ? undefined : "url(#joint)"}/><ellipse rx="10" ry="12" fill="#ffe1ce" opacity=".42"/>
+                <path fill="none" stroke="#78391b" opacity=".28"/>
+              </g>
+            ))}
+          </g>
         ))}
-      </div>
-      <!-- Right hand -->
-      <div class="flex gap-3 sm:gap-4 items-end flex-row-reverse">
-        {[
-          {id:'right_pinky',  label:'Pinky'},
-          {id:'right_ring',   label:'Ring'},
-          {id:'right_middle', label:'Middle'},
-          {id:'right_index',  label:'Index'},
-          {id:'right_thumb',  label:'Thumb', extra:'mr-3'},
-        ].map(f => (
-          <div class={`flex flex-col items-center ${f.extra ?? ''}`} title={f.label}>
-            <div
-              id={`gk-zone-${f.id}`}
-              class="zone-dot w-2 h-2 rounded-full bg-ds-border transition-all duration-150"
-            ></div>
-          </div>
-        ))}
-      </div>
+      </svg>}
     </div>
   </div>
 </div>
@@ -269,65 +255,8 @@
     pointer-events: none;
   }
 
-  :global(.dark) .gk-key {
-    background: linear-gradient(to bottom, #2a2a2e 0%, #212124 100%);
-    border-color: rgba(255,255,255,0.14);
-    border-bottom-color: rgba(255,255,255,0.06);
-    color: #F5F5F7;
-    box-shadow: 0 2px 0 rgba(0,0,0,0.5), 0 2px 4px rgba(0,0,0,0.30);
-  }
-
-  /* Hand-zone tints — very subtle, monochrome */
-  .gk-key.hand-left {
-    background: linear-gradient(to bottom, #fafafa 0%, #f2f2f4 100%);
-  }
-  .gk-key.hand-right {
-    background: linear-gradient(to bottom, #f5f5f7 0%, #ebebed 100%);
-  }
-  :global(.dark) .gk-key.hand-left {
-    background: linear-gradient(to bottom, #1e1e22 0%, #18181b 100%);
-  }
-  :global(.dark) .gk-key.hand-right {
-    background: linear-gradient(to bottom, #222226 0%, #1c1c1f 100%);
-  }
-
-  /* ── PRESSED state — instant blue fill, no transition on bg ────────────── */
-  .gk-key.gk-pressed {
-    background: linear-gradient(to bottom, #4aa3ff 0%, #0072f5 100%) !important;
-    border-color: #0060d0 !important;
-    border-bottom-color: #0050b0 !important;
-    color: #ffffff !important;
-    box-shadow: 0 1px 0 #004090, 0 1px 3px rgba(0,114,245,0.30) !important;
-    /* CRITICAL: no transition — fill must be frame-synchronous */
-    transition: none !important;
-  }
-
-  /* ── NEXT: target key — #0072F5 border + text, faint blue bg ───────────── */
-  .gk-key.gk-next {
-    border-color: #0072F5 !important;
-    color: #0072F5 !important;
-    background: rgba(0, 114, 245, 0.06) !important;
-    box-shadow: 0 0 0 1px rgba(0, 114, 245, 0.2), 0 2px 0 #C0C0C5 !important;
-  }
-  :global(.dark) .gk-key.gk-next {
-    background: rgba(0, 114, 245, 0.10) !important;
-    box-shadow: 0 0 0 1px rgba(0, 114, 245, 0.3), 0 2px 0 rgba(0,0,0,0.5) !important;
-  }
-
-  /* CORRECT flash */
-  .gk-key.gk-correct {
-    border-color: #0072F5 !important;
-    background: rgba(0, 114, 245, 0.18) !important;
-    color: #0072F5 !important;
-    transition: none !important;
-  }
-
-  /* WRONG flash + shake */
+  .gk-key:is(.gk-pressed,.gk-correct) {transition:none}
   .gk-key.gk-wrong {
-    border-color: #ef4444 !important;
-    background: rgba(239, 68, 68, 0.12) !important;
-    color: #ef4444 !important;
-    transition: none !important;
     animation: gk-shake 220ms cubic-bezier(.36,.07,.19,.97) both;
   }
 
@@ -341,24 +270,12 @@
   /* ── Reduced motion ─────────────────────────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
     .gk-key,
-    .zone-dot,
     #gk-instruction,
     #gk-finger-zones {
       transition: none !important;
       animation: none !important;
       box-shadow: none !important;
     }
-    /* Pressed: still shows color, no shadow/movement */
-    .gk-key.gk-pressed {
-      background: linear-gradient(to bottom, #4aa3ff 0%, #0072f5 100%) !important;
-      color: #ffffff !important;
-    }
-  }
-
-  /* Active zone dot */
-  .zone-dot.gk-active-zone {
-    background-color: #0072F5 !important;
-    box-shadow: 0 0 0 3px rgba(0, 114, 245, 0.2);
   }
 
   /* Improved keyboard guide switch: 48x28, spring motion, ON glow */
@@ -394,13 +311,16 @@
 </style>
 
 <script>
+  import { t } from "../i18n";
   import { getKeyForChar, getShiftKeyFor } from '../scripts/keyboard-map';
   import { playKeyStrokeSound } from '../utils/audio';
 
   // ── State ──────────────────────────────────────────────────────────────────
-  let enabled = true;
+  const preview = document.getElementById('gk-root')?.dataset.preview === 'true';
+  let enabled = !matchMedia("(pointer: coarse) and (max-width: 880px)").matches;
   try { const v = localStorage.getItem('gk-enabled'); if (v !== null) enabled = v === 'true'; } catch {}
 
+  if (preview) enabled = true;
   const instruction = document.getElementById('gk-instruction');
   const handLabel   = document.getElementById('gk-hand-label');
   const keyLabel    = document.getElementById('gk-key-label');
@@ -417,17 +337,18 @@
     const availableWidth = scalerContainer.clientWidth;
     if (availableWidth <= 0) return;
     const baseWidth = 640;
-    const baseHeight = 168; // 5 rows * 32px + 4 gaps * 2px
+    const baseHeight = boardEl.offsetHeight; // Respect responsive key and row heights.
     if (availableWidth < baseWidth) {
       const scale = availableWidth / baseWidth;
       boardEl.style.transform = `scale(${scale})`;
       boardEl.style.transformOrigin = 'top center';
-      scalerContainer.style.height = `${Math.ceil(baseHeight * scale)}px`;
+      scalerContainer.style.height = `${Math.ceil(baseHeight * scale) + 5}px`;
     } else {
       boardEl.style.transform = '';
       boardEl.style.transformOrigin = '';
       scalerContainer.style.height = '';
     }
+    if (!preview) measureKeys();
   }
   const keyMap = new Map<string, HTMLElement>();
   document.querySelectorAll<HTMLElement>('#gk-keyboard .gk-key[data-code]').forEach((el) => {
@@ -439,6 +360,48 @@
   document.querySelectorAll<HTMLElement>('[id^="gk-zone-"]').forEach((el) => {
     zoneMap.set(el.id, el);
   });
+
+  // Measure only on resize. All key and hand motion uses the same local coordinates.
+  const centers = new Map<HTMLElement, {x:number; y:number}>();
+  function measureKeys() {
+    if (!boardEl || !scalerContainer || !fingerZones?.clientHeight) return;
+    const width = boardEl.offsetWidth;
+    if (!width) return;
+    const scale = Math.min(1, scalerContainer.clientWidth / width);
+    const sy = scale * 300 / fingerZones.clientHeight;
+    keyMap.forEach(key => centers.set(key, {
+      x: (key.offsetLeft + key.offsetWidth / 2) * 760 / width,
+      y: (key.offsetTop + key.offsetHeight / 2) * sy
+    }));
+    positionHands();
+  }
+
+  function positionHands() {
+    for (const [id, finger] of zoneMap) {
+      const right = id.includes('right');
+      const i = ['pinky','ring','middle','index','thumb'].findIndex(n => id.endsWith(n));
+      const home = (right ? ['Semicolon','KeyL','KeyK','KeyJ','Space'] : ['KeyA','KeyS','KeyD','KeyF','Space'])[i];
+      const shift = i === 0 && activeShiftEl?.dataset.code === (right ? 'ShiftRight' : 'ShiftLeft');
+      finger.classList.toggle('gk-active-zone', finger === activeZoneEl || shift);
+      const key = shift ? activeShiftEl : finger === activeZoneEl ? activeKeyEl : keyMap.get(home);
+      const center = key && centers.get(key);
+      if (!center) continue;
+      const x = i === 4 ? (right ? 358 : 314) : right ? 760 - center.x : center.x;
+      const y = center.y;
+      const destination = x + ',' + y;
+      if (finger.dataset.destination === destination) continue;
+      finger.dataset.destination = destination;
+      const base = (right ? [166,209,252,295,313] : [110,153,196,241,257])[i];
+      const bottom = i === 4 ? 263 : 205;
+      const mid = (x + base)/2 - (i === 4 ? -10 : 4);
+      const cy = (y + bottom)/2;
+      const r = [16,18,19,19,20][i];
+      const [body,nail,crease] = finger.children;
+      body.setAttribute('d', `M${base-r} ${bottom} C${base-r} ${cy+10} ${mid-r-5} ${cy} ${x-r} ${y} a${r} ${r+2} 0 0 1 ${2*r} 0 C${mid+r-3} ${cy} ${base+r} ${cy+10} ${base+r} ${bottom} q${-r} 24 ${-2*r} 0Z`);
+      nail.setAttribute('cx',String(x)); nail.setAttribute('cy',String(y+2));
+      crease.setAttribute('d',`M${mid-7} ${cy} q9 -4 18 0 m-17 4 q7 -3 15 0`);
+    }
+  }
 
   let activeKeyEl:      HTMLElement | null = null;
   let activeShiftEl:    HTMLElement | null = null;
@@ -458,20 +421,6 @@
     pressedKeys.clear();
   }
 
-  // ── Concise finger labels ──────────────────────────────────────────────────
-  const fingerLabel: Record<string, string> = {
-    left_pinky:  'L. pinky',
-    left_ring:   'L. ring',
-    left_middle: 'L. middle',
-    left_index:  'L. index',
-    right_index: 'R. index',
-    right_middle:'R. middle',
-    right_ring:  'R. ring',
-    right_pinky: 'R. pinky',
-    thumb:       'Thumb',
-  };
-
-  // ── Helpers ────────────────────────────────────────────────────────────────
   function isEnglish(): boolean {
     const sel = document.getElementById('wordbank-select') as HTMLSelectElement | null;
     if (!sel) return true;
@@ -514,6 +463,7 @@
         fingerZones.classList.add('opacity-0');
       }
       fitKeyboard();
+      window.dispatchEvent(new Event("typing-guide-ready"));
     } else {
       setKeyboardVisible(false);
       fingerZones.classList.add('opacity-0');
@@ -521,11 +471,11 @@
     }
   }
 
-  function clearAll() {
+  function clearAll(keepFlash = false) {
     if (activeKeyEl)   { activeKeyEl.classList.remove('gk-next', 'gk-correct', 'gk-wrong'); activeKeyEl = null; }
     if (activeShiftEl) { activeShiftEl.classList.remove('gk-next'); activeShiftEl = null; }
     if (activeZoneEl)  { activeZoneEl.classList.remove('gk-active-zone'); activeZoneEl = null; }
-    if (activeFlashKeyEl) {
+    if (activeFlashKeyEl && !keepFlash) {
       activeFlashKeyEl.classList.remove('gk-correct', 'gk-wrong', 'gk-next');
       activeFlashKeyEl = null;
       if (flashTimeoutId) { clearTimeout(flashTimeoutId); flashTimeoutId = null; }
@@ -534,11 +484,11 @@
   }
 
   function highlightNext(char: string) {
-    clearAll();
+    clearAll(true);
     if (!shouldShow()) return;
 
     const res = getKeyForChar(char);
-    if (!res) return; // null → no highlight, no crash
+    if (!res) { positionHands(); return; }
 
     // Target key (O(1) Map lookup)
     activeKeyEl = keyMap.get(res.code) || null;
@@ -555,11 +505,12 @@
     const zoneId = res.finger === 'thumb' ? 'right_thumb' : res.finger;
     activeZoneEl = zoneMap.get(`gk-zone-${zoneId}`) || null;
     activeZoneEl?.classList.add('gk-active-zone');
+    positionHands();
 
     // Instruction line: "R. index → J"
     if (handLabel && keyLabel && instruction) {
-      handLabel.textContent = fingerLabel[res.finger] ?? res.finger;
-      keyLabel.textContent  = char === ' ' ? 'Space' : char.toUpperCase();
+      handLabel.textContent = t('guide.' + res.finger);
+      keyLabel.textContent  = char === ' ' ? t('guide.space') : char.toUpperCase();
       instruction.style.opacity = '1';
     }
   }
@@ -569,6 +520,7 @@
     if (e.repeat) return; // first frame only
     const el = keyMap.get(e.code);
     if (!el) return;
+    if (preview) playKeyStrokeSound(e.key, e.code === 'Space');
     pressedKeys.add(e.code);
     el.classList.add('gk-pressed');
   });
@@ -606,6 +558,10 @@
     keyEl.classList.add('gk-pressed');
     pointerActiveKey = keyEl;
     pointerActiveCode = keyEl.getAttribute('data-code');
+    e.preventDefault();
+    const code = pointerActiveCode ?? '';
+    if (preview) playKeyStrokeSound(code, code === 'Space');
+    else window.dispatchEvent(new CustomEvent('guide-press', {detail:code}));
   });
 
   keyboardEl?.addEventListener('pointerout', (e: PointerEvent) => {
@@ -626,7 +582,7 @@
     // Skip ALL work if keyboard is hidden
     if (!shouldShow()) return;
     const detail = (e as CustomEvent).detail;
-    if (!detail?.char) { clearAll(); return; }
+    if (!detail?.char) { clearAll(); positionHands(); return; }
     highlightNext(detail.char);
   });
 
@@ -638,7 +594,7 @@
     const el = keyMap.get(res.code);
     if (!el) return;
 
-    if (activeFlashKeyEl && activeFlashKeyEl !== el) {
+    if (activeFlashKeyEl) {
       activeFlashKeyEl.classList.remove('gk-correct', 'gk-wrong');
       if (flashTimeoutId) { clearTimeout(flashTimeoutId); flashTimeoutId = null; }
     }
@@ -677,6 +633,9 @@
   });
 
   const toggleLabel = document.getElementById('gk-toggle-label');
+  if (toggleLabel && document.getElementById("typing-test-section")) {
+    document.getElementById("settings-panel")?.append(toggleLabel);
+  }
   toggleLabel?.addEventListener('click', (e) => {
     if (e.target !== toggle && !toggle?.contains(e.target as Node)) {
       toggle?.click();
@@ -689,9 +648,23 @@
     applyToggleUI();
   });
 
+  if (preview && keyboardEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    keyboardEl.onpointermove = e => {
+      if (e.pointerType === 'touch') return;
+      const box = keyboardEl.getBoundingClientRect();
+      const x = (e.clientX-box.left)/box.width;
+      const y = (e.clientY-box.top)/box.height;
+      keyboardEl.style.setProperty('--spot', `${x*100}% ${y*100}%`);
+      keyboardEl.style.transform = `rotateX(${39-y*14}deg) rotateY(${x*10-5}deg) rotateZ(-5deg)`;
+    };
+    keyboardEl.onpointerleave = () => keyboardEl.style.removeProperty('transform');
+    keyMap.forEach((key,code) => key.style.animationDelay = (key.offsetLeft / 2 + key.offsetTop / 3) + 'ms');
+  }
+
   // ── Scale-to-fit responsiveness observer ──────────────────────────────────
   if (keyboardEl && typeof ResizeObserver !== 'undefined') {
     const ro = new ResizeObserver(() => fitKeyboard());
+    if (boardEl) ro.observe(boardEl);
     ro.observe(keyboardEl);
   } else {
     window.addEventListener('resize', fitKeyboard);

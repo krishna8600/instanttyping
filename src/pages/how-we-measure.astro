@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     question: "What is the difference between Raw WPM and Net WPM?",
-    answer: "Raw WPM (Gross WPM) measures your total mechanical keystroke speed divided by five per minute, regardless of typos. Net WPM only counts characters that were typed accurately. Net WPM is the universally accepted standard for employment and civil service examinations because erroneous keystrokes do not produce useful work.",
+    answer: "Gross WPM counts character attempts. Net WPM counts correct characters remaining in the response. Both use five characters per word and elapsed minutes.",
     questionKey: "faq.measure.q2",
     answerKey: "faq.measure.a2"
   },
@@ -103,12 +103,12 @@ const faqs = [
 
         <!-- Net WPM Card -->
         <div class="p-5 rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-[#FAFAFA] dark:bg-white/[0.03] space-y-2">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#71717A]" data-i18n="how_measure.s2_net_title">Official Speed (Net WPM)</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#71717A]" data-i18n="how_measure.s2_net_title">Net WPM</div>
           <code class="text-sm font-mono font-semibold block text-neutral-900 dark:text-white" data-i18n="how_measure.s2_net_formula">
-            (Correct Keystrokes / 5) / Time
+            Net WPM = (Correct characters remaining ÷ 5) ÷ Minutes.
           </code>
           <p class="text-xs text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed" data-i18n="how_measure.s2_net_desc">
-            Counts only correctly typed keystrokes. This is the score shown on certificates.
+            Only correct characters left in your response count. Deleting and retyping a letter earns credit once.
           </p>
         </div>
       </div>
@@ -245,9 +245,9 @@ const faqs = [
         </p>
       </div>
       <nav aria-label="Available typing tests" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
-        <a href="/" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-black text-xs font-semibold text-neutral-900 dark:text-white hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5] text-center">
+        <a href="/typing-test/" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-black text-xs font-semibold text-neutral-900 dark:text-white hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5] text-center">
           <Icon name="keyboard" class="w-3.5 h-3.5 shrink-0" />
-          <span data-i18n="how_measure.cta_home">Homepage Test</span>
+          <span data-i18n="nav.test">Typing Test</span>
         </a>
         <a href="/1-minute-typing-test/" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-black text-xs font-semibold text-neutral-900 dark:text-white hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5] text-center">
           <Icon name="timer" class="w-3.5 h-3.5 shrink-0" />

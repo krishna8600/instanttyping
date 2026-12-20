@@ -66,6 +66,14 @@ mapChar('.', 'Period', false); mapChar('>', 'Period', true);
 mapChar('/', 'Slash', false); mapChar('?', 'Slash', true);
 mapChar(' ', 'Space', false);
 
+/** Reverse the same ANSI layout used by the hand guide. */
+export function characterForKey(code: string, shift = false, caps = false): string | undefined {
+  const upper = code.startsWith('Key') && caps ? !shift : shift;
+  for (const [char, key] of keyMap) {
+    if (code === key.code && (code === 'Space' || key.shift === upper)) return char;
+  }
+}
+
 const codeToFinger = new Map<string, FingerId>([
   ['Backquote', 'left_pinky'], ['Digit1', 'left_pinky'], ['KeyQ', 'left_pinky'], ['KeyA', 'left_pinky'], ['KeyZ', 'left_pinky'],
   ['Digit2', 'left_ring'], ['KeyW', 'left_ring'], ['KeyS', 'left_ring'], ['KeyX', 'left_ring'],

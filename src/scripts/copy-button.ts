@@ -168,7 +168,7 @@ export function createCopyButton(options: CopyButtonOptions): HTMLButtonElement 
     state = next;
     button.dataset.state = next;
     sr.textContent =
-      next === 'copied' ? `${idleLabel}: Copied` : next === 'error' ? `${idleLabel}: Could not copy` : '';
+      next === 'copied' ? doneLabel : next === 'error' ? errorLabel : '';
     onStateChange?.(next);
   }
 

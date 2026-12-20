@@ -10,7 +10,7 @@ let lenis: Lenis | undefined;
 let rafId: number | undefined;
 
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+  lenis = new Lenis({ duration: 1.1, smoothWheel: true, prevent: node => node.id === "settings-panel" });
   (window as any).__lenis = lenis;
 
   function raf(time: number) {
@@ -21,27 +21,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 } else {
   (window as any).__lenis = undefined;
 }
-
-function handleTypingStart() {
-  // Scroll to the WORDS (not the container top) so the words viewport
-  // and the guided keyboard below it land together in the viewport.
-  // Scrolling to #typing-test-container puts the big heading at the top,
-  // which pushes the keyboard below the fold.
-  const wordsEl = document.getElementById('typing-surface-wrapper');
-  const keyboardEl = document.getElementById('gk-root');
-  if (lenis && wordsEl) {
-    const wordsRect = wordsEl.getBoundingClientRect();
-    const kbRect = keyboardEl?.getBoundingClientRect();
-    const keyboardOutOfView = kbRect ? kbRect.bottom > window.innerHeight + 40 : false;
-    const wordsNotWellInView = wordsRect.top < NAVBAR_CLEARANCE || wordsRect.top > window.innerHeight * 0.4;
-    // Scroll if words aren't well placed OR the keyboard is cut off below
-    if (wordsNotWellInView || keyboardOutOfView) {
-      lenis.scrollTo(wordsEl, { offset: -NAVBAR_CLEARANCE });
-    }
-  }
-}
-
-window.addEventListener('typing-start', handleTypingStart);
 
 function handleCTAClick(e: MouseEvent) {
   const testSection = document.getElementById('typing-test-container');
@@ -77,7 +56,6 @@ function cleanup() {
     lenis.destroy();
   }
   (window as any).__lenis = undefined;
-  window.removeEventListener('typing-start', handleTypingStart);
   
   const cta = document.querySelector('a[href="#typing-test-container"]');
   if (cta) {

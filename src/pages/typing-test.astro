@@ -1,4 +1,5 @@
 ---
+import GuidedKeyboard from '../components/GuidedKeyboard.astro';
 import Layout from '../layouts/Layout.astro';
 import TypingEngine from '../components/TypingEngine.astro';
 ---
@@ -9,7 +10,8 @@ import TypingEngine from '../components/TypingEngine.astro';
   canonicalPath="/typing-test"
 >
   <h1 class="sr-only" data-i18n="page_typing_test.h1">Typing Test</h1>
-  <TypingEngine
+  <section id="typing-test-section">
+  <TypingEngine hideIntro
     initialDuration={60}
     initialMode="time"
     initialWordbank="top1000"
@@ -19,5 +21,7 @@ import TypingEngine from '../components/TypingEngine.astro';
     pageSubheading="Start typing immediately — live timer, WPM, accuracy, and instant results."
     pageSubheadingKey="engine.minimal.subheading"
   />
+  <GuidedKeyboard />
+  </section>
 </Layout>
 

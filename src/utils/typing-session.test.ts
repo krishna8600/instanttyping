@@ -1,0 +1,83 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { calculateMetrics } from './metrics.ts';
+import { createSession, targetedDrill, mistakeDrill, latencyStats } from './typing-session.ts';
+import { NUMBERS_PUNCTUATION_WORDS } from '../data/wordbanks.ts';
+
+test('unified sample and live metrics use character units and round once', () => {
+  const sample = calculateMetrics(290, 10, 60, [58, 58, 58]);
+  assert.deepEqual([sample.rawWpm, sample.netWpm, sample.accuracy, sample.consistency, sample.accuracyTax],
+    [60, 58, 96.7, 100, 2]);
+  assert.equal(calculateMetrics(995, 5, 180).netWpm, 66);
+  assert.equal(calculateMetrics(0, 3, 30).accuracy, 0);
+});
+
+test('deleted correct characters never inflate net speed across words or whole-word deletion', () => {
+  const s = createSession();
+  for (const char of 'cat cat') s.record('cat', char, char, 1);
+  s.erase(3);
+  s.erase(1);
+  s.erase(1);
+  s.record('cat', 't', 't', 2);
+  assert.equal(s.retained, 3);
+  const score = calculateMetrics(s.log.length, 0, 12, [], s.retained);
+  assert.deepEqual([score.netWpm, score.rawWpm, score.accuracy], [3, 8, 100]);
+});
+
+test('backspacing keeps first-stroke mistakes and blames the expected key', () => {
+  const s = createSession();
+  s.record('red', 'r', 't', 0);
+  s.erase(1);
+  s.record('red', 'r', 'r', 100);
+  assert.equal(s.keys.t, undefined);
+  assert.deepEqual(s.keys.r, { total: 2, errors: 1 });
+  assert.deepEqual([...s.misses], ['red']);
+  assert.equal(s.retained, 1);
+  assert.equal(s.log[0].char, 't');
+});
+
+test('blocked attempts do not consume committed positions', () => {
+  const s = createSession();
+  s.record('abc', 'a', 'a', 0);
+  s.record('abc', 'b', 'x', 110, false);
+  s.erase(1);
+  assert.equal(s.retained, 0);
+  assert.equal(s.keys.b.errors, 1);
+});
+
+test('valid bigrams retain latency and never bridge corrections, words or pauses', () => {
+  const s = createSession();
+  s.record('the', 't', 't', 0);
+  s.record('the', 'h', 'h', 173);
+  assert.equal(s.log[1].deltaMs, 173);
+  assert.equal(s.log[1].prevChar, 't');
+  s.erase(1);
+  s.record('the', 'h', 'h', 350);
+  s.record('the', 'e', 'e', 7000);
+  s.record('the', ' ', ' ', 7200);
+  s.record('a', 'a', 'a', 7400);
+  assert.ok(s.log.slice(2).every(k => !k.prevChar));
+  const { keys, pairs } = latencyStats(s.log);
+  assert.deepEqual(Object.keys(pairs), ['T→H']);
+  assert.equal(pairs['T→H'].totalMs, 173);
+  assert.equal(keys.h.count, 1);
+});
+
+test('rare pairs and numeric targets never trigger generic fallback', () => {
+  assert.deepEqual(targetedDrill(['quiz', '12.40'], ['the', 'and'], ['qu', '.4']), ['quiz', '12.40']);
+  assert.deepEqual(targetedDrill([], ['and'], ['zx']), []);
+});
+
+test('every punctuation target is directly typeable on an ASCII keyboard', () => {
+  assert.ok(NUMBERS_PUNCTUATION_WORDS.length >= 141);
+  for (const word of NUMBERS_PUNCTUATION_WORDS) assert.match(word, /^[!-~]+$/);
+});
+
+test('mistake drills prioritise the most frequently missed expected keys', () => {
+  const s = createSession();
+  s.record('cat', 'a', 'x', 0);
+  s.record('quiz', 'q', 'w', 110);
+  s.erase(1);
+  s.record('quiz', 'q', 'x', 330);
+  assert.deepEqual(mistakeDrill(s.misses, s.keys), ['quiz', 'cat']);
+});

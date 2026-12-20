@@ -95,12 +95,7 @@ const initialQuote = quotesData[Math.abs(dayOfYear) % quotesData.length];
   const startBtn = document.getElementById('btn-start-daily-quote');
   if (startBtn) {
     startBtn.addEventListener('click', () => {
-      const todayQuote = getDailyQuote(quotesData, new Date());
-      window.dispatchEvent(new CustomEvent('start-daily-quote', { detail: todayQuote }));
-      const test = document.getElementById('typing-test-container') || document.getElementById('typing-display');
-      if (test) {
-        test.scrollIntoView({ behavior: 'smooth' });
-      }
+      location.assign('/typing-test/?mode=daily');
     });
   }
 </script>

@@ -7,6 +7,7 @@ interface Props {
   initialWordbank?: "top200" | "top1000" | "numbers" | "beginner" | "quote" | "classics" | string;
   initialTier?: "auto" | "beginner" | "intermediate" | "advanced";
   autoFocus?: boolean;
+  hideIntro?: boolean;
   pageHeading?: string;
   pageSubheading?: string;
   pageHeadingKey?: string;
@@ -19,6 +20,7 @@ const {
   initialWordbank = "top1000",
   initialTier = "auto",
   autoFocus = false,
+  hideIntro = false,
   pageHeading = "Typing Speed & Accuracy Test",
   pageSubheading = "Test your typing speed with real-time Words Per Minute (WPM), accuracy, and detailed error analysis.",
   pageHeadingKey,
@@ -35,8 +37,7 @@ const {
   data-initial-tier={initialTier}
   data-auto-focus={autoFocus ? "true" : undefined}
 >
-  <!-- Heading Section -->
-  <div class="pb-1 sm:pb-1.5 border-b border-[#E5E5E5] dark:border-white/10">
+  {!hideIntro && <div class="engine-intro pb-1 sm:pb-1.5 border-b border-[#E5E5E5] dark:border-white/10">
     <h2
       class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.1] text-balance mb-0.5"
       style="letter-spacing:-0.02em"
@@ -50,14 +51,22 @@ const {
     >
       {pageSubheading}
     </p>
-  </div>
+  </div>}
 
   <!-- Mode & Configuration Bar -->
   <div
     id="engine-toolbar"
     class="relative z-30 premium-card !mb-0 flex flex-wrap items-center justify-between gap-1.5 !py-1.5 !px-3 text-xs sm:text-sm max-w-full min-w-0"
   >
-    <!-- Test Type Selector -->
+    <!-- Native mode picker on narrow screens, sharing the tab actions. -->
+    <select id="phone-mode" aria-label="Test modes" data-i18n-aria-label="footer.test_modes">
+      {["time", "words", "quote", "classics", "custom", "code"].map(mode => (
+        <option value={mode} selected={mode === initialMode}
+          data-i18n={mode === "time" || mode === "words" ? "test." + mode : "test.mode_" + mode}>
+          {mode.charAt(0).toUpperCase() + mode.slice(1)}
+        </option>
+      ))}
+    </select>
     <div
       id="mode-tab-container"
       class="relative flex items-center gap-1 bg-[#F5F5F7] dark:bg-white/10 p-1 rounded-full w-full max-w-full min-[901px]:w-auto overflow-x-auto hide-scrollbar shrink-0 scroll-hint"
@@ -66,7 +75,7 @@ const {
       <span
         id="mode-tab-slider"
         class="absolute left-0 top-1 bottom-1 rounded-full bg-[#1D1D1F] dark:bg-white shadow-sm pointer-events-none"
-        style="transition: transform 350ms cubic-bezier(0.32, 0.72, 0, 1), width 350ms cubic-bezier(0.32, 0.72, 0, 1); will-change: transform, width;"
+        style="width: 64px; transform-origin: left center;"
       ></span>
       <button
         type="button"
@@ -128,6 +137,9 @@ const {
         data-i18n="test.time"
         >Duration:</span
       >
+      <select id="compact-time" class="studio-compact" aria-label="Duration" data-i18n-aria-label="a11y.test_duration">
+        {[15, 30, 60, 120, 180].map(seconds => <option value={seconds}>{seconds}s</option>)}
+      </select>
       <div class="seg" style="--n:5" role="radiogroup" data-i18n-aria-label="a11y.test_duration" aria-label="Test duration">
         <span class="seg-pill" aria-hidden="true"></span>
         <label class="seg-opt"><input type="radio" name="dur" value="15" checked={initialDuration === 15}><span>15s</span></label>
@@ -146,6 +158,9 @@ const {
       id="words-options"
       class="hidden items-center gap-1.5 font-mono animate-spring-enter max-w-full min-w-0 flex-wrap"
     >
+      <select id="compact-count" class="studio-compact" aria-label="Words" data-i18n-aria-label="test.words">
+        {[10, 25, 50, 100].map(count => <option value={count}>{count}</option>)}
+      </select>
       <span
         class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] hidden sm:inline uppercase tracking-wide font-semibold"
         data-i18n="test.words"
@@ -185,8 +200,8 @@ const {
       <label
         for="wordbank-select"
         class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] hidden sm:inline uppercase tracking-wide font-semibold shrink-0"
-        data-i18n="settings.language"
-        >Corpus:</label
+        data-i18n="studio.preset"
+        >Preset</label
       >
       <select
         id="wordbank-select"
@@ -231,6 +246,26 @@ const {
       </select>
     </div>
 
+    <!-- Settings Panel -->
+    <div class="relative ml-auto shrink-0 z-50">
+      <button
+        id="settings-toggle-btn" aria-expanded="false" aria-controls="settings-panel"
+        type="button"
+        class="w-11 h-11 sm:w-8 sm:h-8 flex items-center justify-center rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/10 text-[#1D1D1F] dark:text-[#F5F5F7] hover:border-[#86868B] transition-transform duration-150"
+        data-i18n-aria-label="a11y.settings" aria-label="Settings"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      </button>
+
+      <div id="settings-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden"></div>
+<div
+        id="settings-panel"
+        class="hidden absolute top-full right-0 mt-2 p-4 flex-col gap-4 min-w-[240px] max-w-[calc(100vw-24px)] rounded-xl shadow-2xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#1C1C1E] z-50"
+      >
+    <div class="settings-heading">
+      <strong data-i18n="a11y.settings">Settings</strong>
+      <button type="button" id="close-settings" data-i18n="guide.done">Done</button>
+    </div>
     <!-- Difficulty Tier Selector (Separate axis from languages) -->
     <div
       id="tier-select-container"
@@ -245,7 +280,7 @@ const {
       <select
         id="tier-select"
         class="max-w-full min-w-0 truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
-        data-i18n-aria-label="a11y.difficulty_tier" aria-label="Difficulty tier"
+        aria-label="Difficulty tier"
         data-i18n-aria-label="settings.tier_aria"
       >
         <option class="dark:bg-[#1D1D1F]" value="auto" data-i18n="options.tier_auto">Auto (Match Skill)</option>
@@ -256,22 +291,13 @@ const {
     </div>
 
     
-    <!-- Settings Panel -->
-    <div class="relative ml-auto shrink-0 z-50">
-      <button
-        id="settings-toggle-btn"
-        type="button"
-        class="w-11 h-11 sm:w-8 sm:h-8 flex items-center justify-center rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/10 text-[#1D1D1F] dark:text-[#F5F5F7] hover:border-[#86868B] transition-all duration-200"
-        data-i18n-aria-label="a11y.settings" aria-label="Settings"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-      </button>
-
-      <div id="settings-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden"></div>
-<div
-        id="settings-panel"
-        class="hidden absolute top-full right-0 mt-2 p-4 flex-col gap-4 min-w-[240px] max-w-[calc(100vw-24px)] rounded-xl shadow-2xl border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-[#1C1C1E] z-50"
-      >
+        <label class="studio-setting"><span data-i18n="studio.strict">Strict exam mode</span>
+          <input type="checkbox" id="strict-mode" class="accent-blue-500" aria-describedby="strict-help" />
+        </label>
+        <small id="strict-help" data-i18n="studio.help">Restarts the test. No deletion, pause or live WPM.</small>
+        <label class="studio-setting"><span data-i18n="studio.coach">Coach mode</span>
+          <input type="checkbox" id="coach-mode" checked class="accent-blue-500" />
+        </label>
 <!-- Sound Theme Selector -->
     <div
       id="sound-select-container"
@@ -315,7 +341,6 @@ const {
           <option class="dark:bg-[#1D1D1F]" value="piano" data-i18n="options.sound_piano">Piano</option>
           <option class="dark:bg-[#1D1D1F]" value="guitar" data-i18n="options.sound_guitar">Guitar</option>
           <option class="dark:bg-[#1D1D1F]" value="nature" data-i18n="options.sound_nature">Nature</option>
-          <option class="dark:bg-[#1D1D1F]" value="creative" data-i18n="options.sound_creative">Creative</option>
         </select>
         <input type="range" id="engine-volume-slider" min="0" max="100" title="Volume" aria-label="Volume" class="vol-slider w-20 sm:w-24 shrink-0 h-8 ml-1 appearance-none bg-transparent cursor-pointer" />
       </div>
@@ -441,7 +466,10 @@ const {
       class="w-full h-32 p-4 text-[1.125rem] leading-[1.6] rounded-xl border border-[#E5E5E5] dark:border-white/10 bg-[#FAFAFA] dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:border-[#1D1D1F] dark:focus:border-white resize-none"
       placeholder="Paste or type your custom text here..." 
       data-i18n-placeholder="test.custom_placeholder"></textarea>
-    <div class="flex justify-end">
+    <div class="flex flex-wrap items-center justify-end gap-3">
+      <span class="me-auto"><output id="draft-size">0</output> <span data-i18n="test.words">Words</span></span>
+      <button type="button" class="p-2" id="mix-draft" data-i18n="draft.mix">Shuffle</button>
+      <button type="button" class="p-2" id="clear-draft" data-i18n="draft.clear">Clear</button>
       <button type="button" id="btn-start-custom" class="btn-primary"
         ><span data-i18n="test.start_custom">Start Custom Test</span></button
       >
@@ -458,7 +486,7 @@ const {
         >
           <Icon name="timer" class="w-3.5 h-3.5" />
         </span>
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.time">Timer</span>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-ds-text-secondary" id="metric-time-label" data-i18n="results.time">Time</span>
       </div>
       <div
         id="metric-timer"
@@ -475,7 +503,7 @@ const {
         >
           <Icon name="bolt" class="w-3.5 h-3.5" />
         </span>
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.wpm_short">Net WPM</span>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.wpm_short">WPM</span>
       </div>
       <div
         id="metric-wpm"
@@ -528,7 +556,7 @@ const {
       role="textbox"
       aria-label="Typing test text area" data-i18n-aria-label="engine.aria_textarea"
       style="font-variant-ligatures: none; font-variant: no-common-ligatures;"
-      class="relative flex flex-col justify-center w-full max-w-[1100px] mx-auto min-h-[140px] sm:min-h-[160px] !py-5 sm:!py-6 !px-5 sm:!px-8 font-mono text-[22px] md:text-[26px] lg:text-[30px] leading-[1.55] tracking-[0.02em] select-none cursor-text transition-colors duration-200 overflow-hidden !mb-0"
+      class="relative flex flex-col justify-center w-full max-w-[1100px] mx-auto min-h-[140px] sm:min-h-[160px] py-5 sm:py-6 !px-5 sm:!px-8 font-mono text-[22px] md:text-[26px] lg:text-[30px] leading-[1.55] tracking-[0.02em] select-none cursor-text transition-colors duration-200 overflow-hidden !mb-0"
     >
       <div id="words-viewport" class="relative overflow-hidden w-full select-none">
         <div
@@ -553,6 +581,7 @@ const {
           class="px-3 py-1 rounded-full bg-[#1D1D1F]/90 dark:bg-[#F5F5F7]/90 text-white dark:text-black text-[11px] font-medium flex items-center gap-1.5 shadow-sm"
         >
           <Icon name="keyboard" class="w-3.5 h-3.5" />
+          <span class="phone-prompt" data-i18n="test.tap_start">Tap to type</span>
           <span data-i18n="test.focus_unblocked">Type any key to start</span>
         </div>
       </div>
@@ -640,7 +669,7 @@ const {
   background: #ffffff !important;
 }
 :global(html.dark) #settings-panel {
-  background: #1C1C1E !important;
+  background: var(--surface) !important;
 }
 #typing-test-container.theme-cyberpunk #settings-panel {
   background: #0c1222 !important;
@@ -656,7 +685,7 @@ const {
     background: #ffffff !important;
   }
   :global(html.dark) #settings-panel {
-    background: #1C1C1E !important;
+    background: var(--surface) !important;
   }
   /* Mode/time pills scroll */
   .seg {
@@ -787,9 +816,9 @@ const {
 #mascot-wrap #mascot-video { border-radius: 50% !important; object-fit: cover !important; }
 </style>
       <!-- Mascot companion -->
-      <div id="mascot-wrap" aria-hidden="true">
+      <div id="mascot-wrap" class="mascot-hidden" aria-hidden="true">
         <img id="mascot" class="m-slow" src="/images/mascot-roast.webp" alt="" draggable="false" width="256" height="256" />
-<video id="mascot-video" class="m-typing-vid" src="/videos/mascot-typing.mp4" muted loop playsinline preload="auto" style="display:none;"></video>
+<video id="mascot-video" class="m-typing-vid" src="/videos/mascot-typing.mp4" muted loop playsinline preload="none" style="display:none;"></video>
       </div>
     </div>
 
@@ -824,7 +853,7 @@ const {
       <span class="hidden sm:inline font-mono text-[11px] text-[#5e5e62] dark:text-[#86868B]">
         <span data-i18n="test.shortcut">Shortcut:</span> <kbd
           class="px-1.5 py-0.5 rounded-md border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 font-sans"
-          >Tab</kbd
+          >Shift</kbd
         > + <kbd
           class="px-1.5 py-0.5 rounded-md border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 font-sans"
           >Enter</kbd
@@ -846,34 +875,37 @@ const {
     class="hidden w-full space-y-8 scroll-mt-[90px] sm:scroll-mt-[110px]"
     aria-label="Test results" data-i18n-aria-label="engine.aria_results"
   >
-    <!-- 1. Rank / Header Card -->
-    <div class="premium-card text-center space-y-3">
-      <div class="text-xs uppercase tracking-wider text-ds-text-secondary font-semibold" data-i18n="results.title">
-        Results
+    <div class="report-head">
+      <div class="report-summary">
+        <div class="report-heading">
+          <h2 data-i18n="results.title">Results</h2>
+          <span id="res-rank-title"></span>
+          <span id="res-band" hidden></span>
+        </div>
+        <div id="res-test-context"></div>
+        <div id="res-quote-attribution" class="hidden text-xs italic"></div>
       </div>
-      <div class="flex justify-center">
-        <span
-          id="res-band"
-          class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#1D1D1F]/8 text-[#1D1D1F] dark:bg-white/10 dark:text-[#F5F5F7] text-xs font-bold tracking-wide uppercase"
-          >Starting</span
-        >
-      </div>
-      <h2
-        id="res-rank-title"
-        class="text-3xl sm:text-4xl font-bold tracking-tight"
-        style="letter-spacing:-0.02em"
+      <div class="report-actions">
+      <button
+        id="btn-open-certificate"
+        type="button"
+        class="btn-secondary w-full sm:w-auto border-[#E5E5E5] dark:border-white/15 text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-black/5 dark:hover:bg-white/5"
       >
-        Starting
-      </h2>
-      <p class="text-[0.9375rem] text-[#6E6E73] dark:text-[#A1A1A6]" data-i18n="results.skill_band_desc">
-        Honest skill band based on Net WPM — no inflated percentiles.
-      </p>
-      <div id="res-test-context" class="text-xs font-mono text-[#6E6E73] dark:text-[#A1A1A6]"></div>
-      <div id="res-psych-nudge" class="hidden text-xs font-mono pt-0.5"></div>
-      <div id="res-quote-attribution" class="hidden text-sm italic font-medium text-[#6E6E73] dark:text-[#A1A1A6] font-mono pt-1"></div>
+        <Icon name="verified-user" class="w-4 h-4" />
+        <span data-i18n="results.view_cert">View Certificate</span>
+      </button>
+      <button
+        id="btn-modal-restart"
+        type="button"
+        class="btn-primary"
+      >
+        <Icon name="replay" class="w-4 h-4" />
+        <span data-i18n="results.retry">Restart Test</span>
+      </button>
+      </div>
     </div>
 
-    
+    <div id="res-psych-nudge" class="hidden text-xs font-mono"></div>
     <!-- 1b. Progress Strip -->
     <div id="res-progress-strip" class="premium-card hidden">
       <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm">
@@ -907,8 +939,8 @@ const {
       </div>
     </div>
     <!-- 2. Main Score Grid — each stat is its own card, 24px padding, no overlap -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="premium-card text-center">
+    <div class="report-scores premium-card">
+      <div class="report-score">
         <div class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.net_speed">Net Speed</div>
         <div
           id="res-net-wpm"
@@ -923,7 +955,7 @@ const {
           Words / Min
         </div>
       </div>
-      <div class="premium-card text-center">
+      <div class="report-score">
         <div class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.accuracy">Accuracy</div>
         <div
           id="res-accuracy"
@@ -938,7 +970,7 @@ const {
           Keystroke Precision
         </div>
       </div>
-      <div class="premium-card text-center">
+      <div class="report-score">
         <div class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.raw_speed">Raw Speed</div>
         <div
           id="res-raw-wpm"
@@ -953,7 +985,7 @@ const {
           Gross WPM
         </div>
       </div>
-      <div class="premium-card text-center">
+      <div class="report-score">
         <div class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.consistency">Consistency</div>
         <div
           id="res-consistency"
@@ -971,7 +1003,7 @@ const {
     </div>
 
     <!-- 3. Character Breakdown Card -->
-    <div class="premium-card">
+    <div class="report-characters premium-card">
       <h3
         class="text-sm font-bold tracking-tight mb-4"
         style="letter-spacing:-0.02em"
@@ -1034,7 +1066,7 @@ const {
     </div>
 
     <!-- 4. Speed Progression Card -->
-    <div class="premium-card space-y-4 relative">
+    <div class="report-plot premium-card space-y-4 relative">
       <div class="flex items-center justify-between flex-wrap gap-2">
         <div>
           <h3
@@ -1153,7 +1185,8 @@ const {
       ></div>
     </div>
 
-    <!-- 5b. XP Receipt Section -->
+    <div id="run-achievements" aria-live="polite"></div>
+    <!-- XP receipt -->
     <div id="results-xp-receipt" class="hidden premium-card !p-4 sm:!p-5 space-y-3">
       <div class="flex items-baseline justify-between">
         <div class="flex items-baseline gap-2">
@@ -1173,7 +1206,7 @@ const {
           <span id="xp-receipt-progress-percent">0%</span>
         </div>
         <div class="w-full h-1.5 rounded-full bg-neutral-200 dark:bg-white/10 overflow-hidden">
-          <div id="xp-receipt-progress-bar" class="h-full bg-[var(--text-primary)] rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div id="xp-receipt-progress-bar" class="h-full bg-[var(--text-primary)] rounded-full" style="width: 0%"></div>
         </div>
       </div>
     </div>
@@ -1189,14 +1222,7 @@ const {
       class="hidden premium-card flex flex-col sm:flex-row items-center justify-center gap-3"
       aria-hidden="true"
     >
-      <button
-        id="btn-modal-restart"
-        type="button"
-        class="btn-primary w-full sm:w-auto"
-      >
-        <Icon name="replay" class="w-4 h-4" />
-        <span data-i18n="results.retry">Restart Test</span>
-      </button>
+
 
       <button
         id="btn-next-test"
@@ -1216,14 +1242,7 @@ const {
         <span id="train-label" data-i18n="results.train_mistakes">Train My Mistakes</span>
       </button>
 
-      <button
-        id="btn-open-certificate"
-        type="button"
-        class="btn-secondary w-full sm:w-auto border-[#E5E5E5] dark:border-white/15 text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-black/5 dark:hover:bg-white/5"
-      >
-        <Icon name="verified-user" class="w-4 h-4" />
-        <span data-i18n="results.view_cert">View Certificate</span>
-      </button>
+
 
       <button
         id="btn-download-card"
@@ -1241,7 +1260,7 @@ const {
         title="Copy result summary to clipboard"
       >
         <Icon name="content-copy" class="w-4 h-4" />
-        <span id="copy-result-label">Copy Results</span>
+        <span id="copy-result-label" data-i18n="dock.copy_results">Copy Results</span>
       </button>
     </div>
   
@@ -1304,6 +1323,7 @@ const {
     const settingsBackdropEl = document.getElementById('settings-backdrop');
     function setSettingsPanelOpen(open: boolean) {
       if (!settingsPanel) return;
+      settingsBtn?.setAttribute('aria-expanded', String(open));
       settingsPanel.classList.toggle('hidden', !open);
       settingsPanel.classList.toggle('flex', open);
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1311,6 +1331,10 @@ const {
       if (settingsBackdropEl) settingsBackdropEl.classList.toggle('hidden', !open);
     }
     if (settingsBtn && settingsPanel) {
+      document.getElementById('close-settings')?.addEventListener('click', () => {
+        setSettingsPanelOpen(false);
+        settingsBtn.focus({preventScroll:true});
+      });
       settingsBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         setSettingsPanelOpen(settingsPanel.classList.contains('hidden'));
@@ -1324,48 +1348,12 @@ const {
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !settingsPanel.classList.contains('hidden')) {
+          e.preventDefault();
           setSettingsPanelOpen(false);
-        }
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!settingsPanel.classList.contains('hidden') && !settingsPanel.contains(e.target as Node) && e.target !== settingsBtn) {
-          settingsPanel.classList.add('hidden');
-          settingsPanel.classList.remove('flex', 'animate-spring-enter');
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          settingsPanel.classList.add('hidden');
-          settingsPanel.classList.remove('flex', 'animate-spring-enter');
+          settingsBtn.focus({ preventScroll: true });
         }
       });
     }
-  
-})();
-
-// Sync backdrop with settings panel
-(function() {
-  const panel = document.getElementById('settings-panel');
-  const backdrop = document.getElementById('settings-backdrop');
-  const toggleBtn = document.getElementById('settings-toggle-btn');
-  if (!panel || !backdrop) return;
-  const p: HTMLElement = panel;
-  const b: HTMLElement = backdrop;
-  function syncBackdrop() {
-    const isHidden = p.classList.contains('hidden');
-    b.classList.toggle('hidden', isHidden);
-  }
-  // Observe panel visibility changes
-  new MutationObserver(syncBackdrop).observe(p, { attributes: true, attributeFilter: ['class'] });
-  // Backdrop click closes panel
-  b.addEventListener('click', () => {
-    p.classList.add('hidden');
-    syncBackdrop();
-  });
-  // Initial sync
-  syncBackdrop();
 })();
 </script>
 </section>
@@ -1448,6 +1436,11 @@ const {
   import { updateProfileAfterTest, getXpProgressForLevel, getDailyQuote } from "../scripts/profile";
   import type { ProfileUpdateResult } from "../scripts/profile";
   import { notify } from "../scripts/notify";
+  import { characterForKey } from "../scripts/keyboard-map";
+
+  function reportShareError(key: "dock.copy_failed" | "dock.download_failed") {
+    notify({title: t(key), description: t("dock.try_again"), icon: "alert", politeness: "alert"});
+  }
   import { createDock } from "../scripts/dock";
   import { createCopyButton } from "../scripts/copy-button";
   import { countUp } from "../scripts/count-up";
@@ -1500,6 +1493,8 @@ const {
     toggleAudio,
     isAudioEnabled
   } from "../utils/audio";
+
+  import { createSession, targetedDrill, mistakeDrill, latencyStats } from "../utils/typing-session";
 
   export interface CompletedTestSummary extends MetricSummary {
     missedWords: string[];
@@ -1579,7 +1574,6 @@ const {
 
     // Idle pause: pause the test after 10s of no typing
     let lastKeystrokeTime = 0;
-    let lastCharInputTime = 0;
     let isIdlePaused = false;
     let idlePausedAt = 0;
     const IDLE_PAUSE_MS = 10000;
@@ -1594,16 +1588,26 @@ const {
     let perSecondInstantWpm: number[] = [];
     let lastSecondRecorded = 0;
     let lastSecondCorrectChars = 0;
-    let missedWords: string[] = [];
-    let keyMistakes: Record<string, { errors: number; total: number }> = {};
-    let keystrokeLog: Array<{
-      char: string;
-      expectedChar: string;
-      isCorrect: boolean;
-      timestamp: number;
-      deltaMs: number;
-      prevChar: string;
-    }> = [];
+    let session = createSession();
+    let { misses: missedWords, keys: keyMistakes, log: keystrokeLog } = session;
+    const strictToggle = document.querySelector<HTMLInputElement>("#strict-mode")!;
+    const coachToggle = document.querySelector<HTMLInputElement>("#coach-mode")!;
+    let strict = false;
+    let quietTimer = 0;
+    function showChrome() {
+      clearTimeout(quietTimer);
+      document.body.classList.remove("studio-zen");
+    }
+    function focusStage() {
+      document.body.classList.add("studio-zen");
+      clearTimeout(quietTimer);
+      quietTimer = window.setTimeout(showChrome, 1500);
+    }
+    strictToggle.onchange = () => {
+      if (stopOnErrorSelect) stopOnErrorSelect.disabled = strictToggle.checked;
+      resetTest(true);
+    };
+    coachToggle.onchange = () => container.classList.toggle("coach-off", !coachToggle.checked);
     let customMistakeWords: string[] | null = null;
     let selectedBackspaceMode: "full" | "current" = "full";
     try {
@@ -1625,9 +1629,7 @@ const {
     let roastModeEnabled = true;
     try {
       const savedRoastMode = localStorage.getItem("it_roast_mode");
-      if (savedRoastMode === "off") {
-        roastModeEnabled = false;
-      }
+      roastModeEnabled = savedRoastMode !== "off";
     } catch {}
 
     const testContainer = document.getElementById("typing-test-container");
@@ -1849,11 +1851,12 @@ const {
       wordsList = [];
       quoteCitation.classList.add("hidden");
 
+      const useWordbank = currentMode === "time" || currentMode === "words";
       if (customMistakeWords && customMistakeWords.length > 0) {
         while (wordsList.length < 50) {
           wordsList.push(...customMistakeWords);
         }
-        wordsList = wordsList.slice(0, 50);
+        wordsList = wordsList.slice(0, currentMode === "words" ? targetWordCount : 50);
       } else if (currentMode === "custom") {
         const text = customTextInput.value.trim();
         if (text) {
@@ -1871,13 +1874,13 @@ const {
             "test.",
           ];
         }
-      } else if (currentMode === "classics" || currentWordbankName === "classics") {
+      } else if (currentMode === "classics" || (useWordbank && currentWordbankName === "classics")) {
         const passageObj =
           CLASSIC_PASSAGES[Math.floor(Math.random() * CLASSIC_PASSAGES.length)];
         wordsList = passageObj.text.split(" ");
         quoteCitation.textContent = "— " + passageObj.source + " · Public domain";
         quoteCitation.classList.remove("hidden");
-      } else if (currentMode === "quote" || currentWordbankName === "quote") {
+      } else if (currentMode === "quote" || (useWordbank && currentWordbankName === "quote")) {
         let quoteObj: any;
         if (isDailyQuoteActive) {
           quoteObj = getDailyQuote(QUOTES_BANK, new Date());
@@ -1889,7 +1892,7 @@ const {
         wordsList = quoteObj.text.trim().split(/\s+/);
         quoteCitation.textContent = `— ${quoteObj.author}, ${quoteObj.source}`;
         quoteCitation.classList.remove("hidden");
-      } else if (currentMode === "code" || currentWordbankName === "code") {
+      } else if (currentMode === "code" || (useWordbank && currentWordbankName === "code")) {
         const snippetObj =
           CODE_SNIPPETS[Math.floor(Math.random() * CODE_SNIPPETS.length)];
         wordsList = snippetObj.text.split(" ");
@@ -1965,10 +1968,7 @@ const {
       lineHeight = wordH;
       caretYOffset = Math.max(0, Math.round((wordH - caretH) / 2));
 
-      if (wordsViewport) {
-        // 3 visible lines cleanly (Monkeytype-style passage window) with room for error underlines
-        wordsViewport.style.height = `${Math.ceil(rowPitch * 2 + wordH + 4)}px`;
-      }
+
 
       syncActiveWordCharMetrics(true);
     }
@@ -2026,34 +2026,11 @@ const {
       });
     }
 
-    let scrollTransitionTimeout: number | undefined;
     function applyTransforms() {
       transformRafId = null;
       if (appliedScrollY === targetScrollY) return;
       appliedScrollY = targetScrollY;
-      if (cachedPrefersReduced) {
-        wordsWrapper.style.transition = 'none';
-      } else {
-        wordsWrapper.style.transition = 'transform 120ms cubic-bezier(0.32, 0.72, 0, 1)';
-        if (scrollTransitionTimeout) clearTimeout(scrollTransitionTimeout);
-        scrollTransitionTimeout = window.setTimeout(() => {
-          wordsWrapper.style.transition = 'none';
-          scrollTransitionTimeout = undefined;
-        }, 140);
-        wordsWrapper.addEventListener(
-          'transitionend',
-          (e) => {
-            if (e.target === wordsWrapper && e.propertyName === 'transform') {
-              wordsWrapper.style.transition = 'none';
-              if (scrollTransitionTimeout) {
-                clearTimeout(scrollTransitionTimeout);
-                scrollTransitionTimeout = undefined;
-              }
-            }
-          },
-          { once: true }
-        );
-      }
+      wordsWrapper.style.transition = cachedPrefersReduced ? "none" : "transform 95ms ease-out";
       wordsWrapper.style.transform = `translate3d(0, -${targetScrollY}px, 0)`;
     }
 
@@ -2077,7 +2054,7 @@ const {
       targetScrollY = relativeRow > 1 ? Math.max(0, wOffset.y - firstRowY - rowPitch) : 0;
 
       targetCaretX = Math.max(0, wOffset.x + localCharX - 3);
-      targetCaretY = Math.max(0, (wOffset.y - targetScrollY) + caretYOffset);
+      targetCaretY = Math.max(0, wOffset.y + caretYOffset);
 
       if ((window as any).__smoothCaretTo) {
         (window as any).__smoothCaretTo(targetCaretX, targetCaretY);
@@ -2091,7 +2068,7 @@ const {
     }
 
     function appendMoreWords(count: number) {
-      const newWords = isExamPreset(currentWordbankName)
+      const newWords = !customMistakeWords && isExamPreset(currentWordbankName)
         ? buildPresetWordStream(currentWordbankName, count)
         : getRandomWords(count, getSelectedCorpus());
       const startIdx = wordsList.length;
@@ -2131,11 +2108,9 @@ const {
     }
 
     function renderWords() {
-      wordsWrapper.innerHTML = "";
+      // The caret and text inherit one scroll transform, including mid-transition retargets.
+      wordsWrapper.replaceChildren(caretEl);
       wordsWrapper.style.transform = "translate3d(0, 0, 0)";
-      if (wordsViewport && caretEl.parentElement !== wordsViewport) {
-        wordsViewport.appendChild(caretEl);
-      }
 
       cachedWordNodes = [];
       cachedCharNodes = [];
@@ -2195,6 +2170,9 @@ const {
       emitTyping('typing-next-char', { char: nextChar });
     }
 
+    // Other modules may mount after the first passage has been drawn.
+    window.addEventListener("typing-guide-ready", dispatchNextChar);
+
     function resetTest(userInitiated: boolean = false) {
       const wasActiveOrCompleted = testActive || testCompleted;
       if (testActive) {
@@ -2224,12 +2202,12 @@ const {
         testContainer.classList.remove("engine-running");
       }
       document.body.classList.remove("engine-running");
+      showChrome();
       startTime = 0;
       elapsedSeconds = 0;
       isIdlePaused = false;
       idlePausedAt = 0;
       lastKeystrokeTime = 0;
-      lastCharInputTime = 0;
       idlePausePrompt.classList.add("hidden");
       capsLockWarning.classList.add("hidden");
       typingDisplay.classList.remove("!border-[#FF9F0A]/60", "!shadow-[0_0_0_3px_rgba(255,159,10,0.15)]");
@@ -2240,9 +2218,10 @@ const {
       perSecondInstantWpm = [];
       lastSecondRecorded = 0;
       lastSecondCorrectChars = 0;
-      missedWords = [];
-      keyMistakes = {};
-      keystrokeLog = [];
+      session = createSession();
+      ({ misses: missedWords, keys: keyMistakes, log: keystrokeLog } = session);
+      strict = strictToggle.checked;
+      testContainer?.classList.toggle("strict-run", strict);
 
       // Restore flow layout: show passage, hide results, ensure tooltip visible
       typingSurfaceWrapper.classList.remove("hidden");
@@ -2256,6 +2235,9 @@ const {
       focusPrompt.style.display = "";
 
       hiddenInput.value = "";
+      const timeLabel = document.getElementById("metric-time-label")!;
+      timeLabel.dataset.i18n = currentMode === "words" || currentMode === "custom" ? "test.words" : "results.time";
+      timeLabel.textContent = t(timeLabel.dataset.i18n);
       timerMetric.textContent =
         currentMode === "time"
           ? `${targetDuration}s`
@@ -2289,17 +2271,9 @@ const {
       wordInputs = [];
       updateTierControlAvailability();
       generateWords();
+      if (currentMode === "custom") timerMetric.textContent = String(wordsList.length);
 
-      // Scroll passage into view only if explicitly user-initiated or test was in progress
-      if (userInitiated || wasActiveOrCompleted) {
-        const surfaceRect = typingSurfaceWrapper.getBoundingClientRect();
-        if (surfaceRect.top < 0 || surfaceRect.bottom > window.innerHeight) {
-          typingSurfaceWrapper.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest",
-          });
-        }
-      }
+      if (wasActiveOrCompleted || userInitiated) revealPanel(typingSurfaceWrapper);
 
       if (wasActiveOrCompleted) {
         focusTyping();
@@ -2315,7 +2289,6 @@ const {
       emitTyping('typing-start');
       testActive = true;
       testCompleted = false;
-      maybeAutoScroll();
       // Typing started: caret goes solid (remove idle blink)
       if (typeof caretEl !== "undefined" && caretEl) {
         caretEl.classList.remove("caret-idle-blink");
@@ -2326,7 +2299,6 @@ const {
       document.body.classList.add("engine-running");
       startTime = performance.now();
       lastKeystrokeTime = performance.now();
-      lastCharInputTime = performance.now();
       isIdlePaused = false;
       idlePausePrompt.classList.add("hidden");
       lastSecondRecorded = 0;
@@ -2343,6 +2315,7 @@ const {
         testContainer.classList.remove("engine-running");
       }
       document.body.classList.remove("engine-running");
+      showChrome();
       idlePausedAt = performance.now();
       // Freeze visible timer at exact pause instant
       if (currentMode === "time" && startTime > 0) {
@@ -2373,7 +2346,8 @@ const {
     }
 
     function handleVisibilityPause() {
-      if (document.hidden && testActive && !testCompleted) {
+      if (strict && !document.hidden && testActive && currentMode === "time" && performance.now() - startTime >= targetDuration * 1000) finishTest();
+      if (!strict && document.hidden && testActive && !testCompleted) {
         pauseForIdle();
       }
     }
@@ -2384,7 +2358,7 @@ const {
 
       const now = performance.now();
       // Idle detection before advancing timer so hidden/idle time does not burn countdown
-      if (now - lastKeystrokeTime > IDLE_PAUSE_MS) {
+      if (!strict && now - lastKeystrokeTime > IDLE_PAUSE_MS) {
         pauseForIdle();
         return;
       }
@@ -2398,14 +2372,15 @@ const {
           correctKeystrokes,
           incorrectKeystrokes,
           lastSecondRecorded,
+          [], session.retained,
         );
         secondBySecondWpm.push(interimMetrics.netWpm);
 
-        const deltaChars = isCurrentSec ? Math.max(0, correctKeystrokes - lastSecondCorrectChars) : 0;
+        const deltaChars = isCurrentSec ? Math.max(0, session.retained - lastSecondCorrectChars) : 0;
         const instantWpm = calculateInstantaneousWpm(deltaChars, 1);
         perSecondInstantWpm.push(instantWpm);
         if (isCurrentSec) {
-          lastSecondCorrectChars = correctKeystrokes;
+          lastSecondCorrectChars = session.retained;
         }
       }
 
@@ -2438,6 +2413,7 @@ const {
           correctKeystrokes,
           incorrectKeystrokes,
           elapsedSeconds,
+          [], session.retained,
         );
         wpmMetric.textContent = String(live.netWpm);
         accMetric.textContent = `${live.accuracy}%`;
@@ -2461,6 +2437,7 @@ const {
         testContainer.classList.remove("engine-running");
       }
       document.body.classList.remove("engine-running");
+      showChrome();
       const effectiveNow = isIdlePaused && idlePausedAt > 0 ? idlePausedAt : performance.now();
       isIdlePaused = false;
       idlePausePrompt.classList.add("hidden");
@@ -2481,7 +2458,7 @@ const {
       focusPrompt.style.display = "none";
 
       // Item 9: Synchronously flush test timing & metrics including final keystrokes
-      const now = effectiveNow;
+      const now = currentMode === "time" ? Math.min(effectiveNow, startTime + targetDuration * 1000) : effectiveNow;
       if (startTime > 0) {
         elapsedSeconds = (now - startTime) / 1000;
         const currentSecInt = Math.floor(elapsedSeconds);
@@ -2495,24 +2472,25 @@ const {
             correctKeystrokes,
             incorrectKeystrokes,
             lastSecondRecorded,
+            [], session.retained,
           );
           secondBySecondWpm.push(interimMetrics.netWpm);
 
-          const deltaChars = isCurrentSec ? Math.max(0, correctKeystrokes - lastSecondCorrectChars) : 0;
+          const deltaChars = isCurrentSec ? Math.max(0, session.retained - lastSecondCorrectChars) : 0;
           const instantWpm = calculateInstantaneousWpm(deltaChars, 1);
           perSecondInstantWpm.push(instantWpm);
           if (isCurrentSec) {
-            lastSecondCorrectChars = correctKeystrokes;
+            lastSecondCorrectChars = session.retained;
           }
         }
       }
 
-      const totalTime = Math.max(elapsedSeconds, 1);
+      const totalTime = Math.max(1, elapsedSeconds);
       const summary = calculateMetrics(
         correctKeystrokes,
         incorrectKeystrokes,
         totalTime,
-        secondBySecondWpm,
+        perSecondInstantWpm, session.retained,
       );
 
       const testSummary: CompletedTestSummary = {
@@ -2565,7 +2543,7 @@ const {
         errors: incorrectKeystrokes,
         correctChars: correctKeystrokes,
         incorrectChars: incorrectKeystrokes,
-        missedWords: testSummary.missedWords,
+        missedWords: currentMode === "custom" ? [] : testSummary.missedWords,
         wpmHistory: testSummary.perSecondInstantWpm,
       });
 
@@ -2706,7 +2684,7 @@ const {
         coachDrillHint.textContent = t("results.coach_drill_hint", lang);
       }
 
-      const accuracyTax = Math.max(0, activeSummary.rawWpm - activeSummary.netWpm);
+      const accuracyTax = activeSummary.accuracyTax;
       if (coachTaxBadge) {
         coachTaxBadge.textContent = accuracyTax > 0 
           ? t("results.coach_tax_wpm", lang, { tax: accuracyTax })
@@ -2724,8 +2702,7 @@ const {
 
       let wrongKeyCount = 0;
       let hesitationCount = 0;
-      const keyStats: Record<string, { totalMs: number; count: number; errors: number }> = {};
-      const transitionStats: Record<string, { totalMs: number; count: number }> = {};
+      const { keys: keyStats, pairs: transitionStats } = latencyStats(activeKeystrokes);
 
       for (let i = 0; i < activeKeystrokes.length; i++) {
         const k = activeKeystrokes[i];
@@ -2735,20 +2712,6 @@ const {
           hesitationCount++;
         }
 
-        if (k.char !== " " && k.deltaMs > 20 && k.deltaMs < 5000) {
-          const ch = k.char.toLowerCase();
-          if (!keyStats[ch]) keyStats[ch] = { totalMs: 0, count: 0, errors: 0 };
-          keyStats[ch].totalMs += k.deltaMs;
-          keyStats[ch].count++;
-          if (!k.isCorrect) keyStats[ch].errors++;
-        }
-
-        if (k.prevChar && k.prevChar !== " " && k.char !== " " && k.deltaMs > 20 && k.deltaMs < 5000) {
-          const pair = `${k.prevChar.toUpperCase()}→${k.char.toUpperCase()}`;
-          if (!transitionStats[pair]) transitionStats[pair] = { totalMs: 0, count: 0 };
-          transitionStats[pair].totalMs += k.deltaMs;
-          transitionStats[pair].count++;
-        }
       }
 
       if (wrongKeyCount === 0 && activeSummary.incorrectChars > 0) {
@@ -2756,7 +2719,7 @@ const {
       }
 
       const slowestKeysArr = Object.entries(keyStats)
-        .map(([key, data]) => ({ key, avgMs: Math.round(data.totalMs / data.count), count: data.count, errors: data.errors }))
+        .map(([key, data]) => ({ key, avgMs: Math.round(data.totalMs / data.count), count: data.count }))
         .filter(d => d.count >= 1)
         .sort((a, b) => b.avgMs - a.avgMs);
 
@@ -2836,9 +2799,9 @@ const {
         } else if (drillKeys.length > 0) {
           coachDrillLabel.textContent = t("results.coach_drill_problem_keys", lang, { keys: drillKeys.slice(0, 3).join(", ").toUpperCase() });
           coachDrillBtn.onclick = () => {
-            const corpus = getSelectedCorpus();
-            const targeted = corpus.filter(w => drillKeys.some(k => w.toLowerCase().includes(k)));
-            customMistakeWords = targeted.length >= 8 ? targeted.slice(0, 30) : corpus.slice(0, 30);
+            const pair = worstTransition?.pair.replace("→", "") ?? "";
+            customMistakeWords = targetedDrill(wordsList, getSelectedCorpus(), [pair, ...drillKeys.slice(0, 3)]);
+            if (!customMistakeWords.length) return;
             resultsPanel.classList.add("hidden");
             resetTest();
           };
@@ -2860,7 +2823,7 @@ const {
             accuracy: activeSummary.accuracy,
             totalKeystrokes: activeSummary.totalKeystrokes,
             elapsedSeconds: activeSummary.elapsedSeconds,
-            missedWordsCount: (activeSummary.missedWords || []).length,
+            missedWordsCount: wordInputs.filter((value, index) => index < currentWordIndex && value !== wordsList[index]).length,
             incorrectChars: activeSummary.incorrectChars,
           });
           examCard.classList.remove("hidden");
@@ -3095,17 +3058,19 @@ const {
           if (nudge) nudge.classList.add("hidden");
         }
       }
+      resultsPanel.classList.remove("hidden");
       renderTimelineChart(
         summary.perSecondInstantWpm || perSecondInstantWpm,
         summary.secondBySecondWpm || secondBySecondWpm
       );
       updateResultsDynamicContent();
 
-      // Achievement toasts (fire exactly once on unlock) + level up + streak freeze
+      // Keep the chart readable even when multiple badges unlock together.
+      document.getElementById("run-achievements")!.replaceChildren();
       if (lastProfileResult) {
         if (lastProfileResult.newAchievements && lastProfileResult.newAchievements.length > 0) {
           lastProfileResult.newAchievements.forEach(ach => {
-            showAchievementToast(ach);
+            showRunAchievement(ach);
           });
         }
         if (lastProfileResult.levelAfter > lastProfileResult.levelBefore) {
@@ -3168,14 +3133,7 @@ const {
         }
       })();
 
-      resultsPanel.classList.remove("hidden");
-      // Smoothly bring results into view only when outside the optimal reading band
-      safeSetTimeout(() => {
-        const rr = resultsPanel.getBoundingClientRect();
-        if (rr.top < 72 || rr.top > window.innerHeight * 0.6) {
-          resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }, 100);
+      revealPanel(resultsPanel);
     }
     (window as any).__showTestResults = showResults;
 
@@ -3188,7 +3146,7 @@ const {
         return;
       }
 
-      const allValues = [...instantData, ...(cumulativeData || [])];
+      const allValues = [...instantData, ...cumulativeData, lastCompletedSummary?.netWpm ?? 0];
       const maxWpm = Math.max(...allValues, 40);
       let yStep = 20;
       if (maxWpm > 400) {
@@ -3205,15 +3163,16 @@ const {
       const roundedMax = Math.max(yStep * 2, Math.ceil(maxWpm / yStep) * yStep);
 
       // Overall average Net WPM (from final cumulative point if available, else mean of instantData)
-      const avgWpm = cumulativeData && cumulativeData.length > 0
+      const avgWpm = lastCompletedSummary?.netWpm ?? (cumulativeData && cumulativeData.length > 0
         ? Math.round(cumulativeData[cumulativeData.length - 1])
-        : Math.round(instantData.reduce((a, b) => a + b, 0) / instantData.length);
+        : Math.round(instantData.reduce((a, b) => a + b, 0) / instantData.length));
       (svg as any).__avgWpm = avgWpm;
       
-      const width = 500;
-      const height = 100;
+      const width = Math.max(240, Math.round(svg.clientWidth / 1.25));
+      const height = Math.round(svg.clientHeight / 1.25) || 130;
+      svg.setAttribute("viewBox", "0 0 " + width + " " + height);
       const pl = 35; // padding left
-      const pr = 10; // padding right
+      const pr = 15; // padding right
       const pt = 10; // padding top
       const pb = 20; // padding bottom
 
@@ -3251,7 +3210,7 @@ const {
       const instantAreaPath = instantPathData + (chartPoints.length > 0 ? ` L ${chartPoints[chartPoints.length - 1].x},${height - pb} L ${pl},${height - pb} Z` : "");
 
       const isDark = document.documentElement.classList.contains("dark");
-      const strokeColor = isDark ? "#F5F5F7" : "#1D1D1F";
+      const strokeColor = isDark ? "#69b3ff" : "#0068df";
       const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
       const dotBg = isDark ? "#1D1D1F" : "#FAFAFA";
       const labelColor = isDark ? "#A1A1A6" : "#6E6E73";
@@ -3283,6 +3242,7 @@ const {
       else if (totalSecs > 30) xStep = 10;
       else if (totalSecs > 15) xStep = 5;
       else if (totalSecs > 12) xStep = 2;
+      xStep = Math.max(xStep, Math.ceil(totalSecs / Math.max(3, Math.floor(plotW / 28))));
 
       for (let s = 1; s <= totalSecs; s += xStep) {
         if (s - 1 < chartPoints.length) {
@@ -3334,6 +3294,10 @@ const {
       let peakRectX = peakX - peakEstW / 2;
       if (peakAnchor === "start") peakRectX = peakX;
       else if (peakAnchor === "end") peakRectX = peakX - peakEstW;
+      if (peakAnchor === "start") peakX += 7;
+      if (peakAnchor === "end") peakX -= 7;
+      if (peakRectX + peakEstW > width - pr - avgEstW && Math.abs(peakY - labelAvgY) < 20)
+        peakY = labelAvgY < height / 2 ? labelAvgY + 22 : labelAvgY - 22;
       const peakRectY = peakY - 13;
       labelHtml += `<g id="chart-peak-pill"><rect id="chart-peak-pill-bg" x="${peakRectX}" y="${peakRectY}" width="${peakEstW}" height="${peakEstH}" rx="9" fill="${peakPillBg}" fill-opacity="0.94" stroke="${strokeColor}" stroke-opacity="0.25" /><text id="chart-peak-label" x="${peakX}" y="${peakY}" fill="${peakPillText}" font-size="9" font-weight="bold" font-family="'Geist Variable', system-ui, sans-serif" style="font-variant-numeric: tabular-nums;" text-anchor="${peakAnchor}">${peakLabelText}</text></g>`;
       
@@ -3371,17 +3335,12 @@ const {
 
     function focusTyping() {
       if (testCompleted) return;
-      try { ensureAudioContext(); } catch {}
       const targetInput = hiddenInput || (document.getElementById("hidden-typing-input") as HTMLInputElement);
       const targetCaret = caretEl || (document.getElementById("typing-caret") as HTMLElement);
       const targetPrompt = focusPrompt || (document.getElementById("focus-prompt") as HTMLElement);
       const targetDisplay = typingDisplay || (document.getElementById("typing-display") as HTMLElement);
       try {
-        if (cachedIsMobile) {
-          targetInput?.focus();
-        } else {
-          targetInput?.focus({ preventScroll: true });
-        }
+        targetInput?.focus({ preventScroll: true });
       } catch (e) {
         try { targetInput?.focus(); } catch {}
       }
@@ -3406,43 +3365,52 @@ const {
     }
 
     typingDisplay.addEventListener("click", focusTyping);
-    typingDisplay.addEventListener("touchstart", focusTyping, { passive: true });
+
     // Prevent the display div (tabindex="0") from stealing focus on mouse
     // click. Focus must go straight to the hidden input so keystrokes
     // register and the caret stays visible. (Does not block click/touch.)
     typingDisplay.addEventListener("mousedown", (e) => e.preventDefault());
-    focusPrompt.addEventListener("click", focusTyping);
-    focusPrompt.addEventListener("touchstart", focusTyping, { passive: true });
-    hiddenInput.addEventListener("focus", focusTyping);
+    hiddenInput.addEventListener("focus", () => {
+      focusTyping();
+      if (cachedIsMobile) revealPanel(typingSurfaceWrapper);
+    });
     hiddenInput.addEventListener("blur", blurTyping);
 
-    let lastAutoScrollAt = 0;
-    // AUTO-SCROLL: snap the typing surface back into view when the user
-    // scrolled away and starts typing again. Called from handleCharacterInput
-    // so it runs on EVERY keystroke path (keydown fast path + input path).
-    // Throttled (300ms). Only fires when the surface is COMPLETELY out of
-    // view — partial visibility is normal typing scroll and must be left
-    // alone, or every keystroke would yank the page (jitter).
-    function maybeAutoScroll() {
-      const now = performance.now();
-      if (now - lastAutoScrollAt > 300) {
-        const td = document.getElementById("typing-display");
-        if (td) {
-          const r = td.getBoundingClientRect();
-          if (r.bottom < 0 || r.top > window.innerHeight) {
-            lastAutoScrollAt = now;
-            td.scrollIntoView({ block: "center" }); // instant snap; smooth would fight re-triggers
+    // Only panel changes and an opening mobile keyboard can move the document.
+    let revealFrame = 0;
+    function revealPanel(panel: HTMLElement) {
+      cancelAnimationFrame(revealFrame);
+      revealFrame = requestAnimationFrame(() => {
+        const bounds = panel.getBoundingClientRect();
+        const top = bounds.top;
+        const height = window.visualViewport?.height ?? innerHeight;
+        if (cachedIsMobile && panel === typingSurfaceWrapper) {
+          const inset = (window.visualViewport?.offsetTop ?? 0) + (document.querySelector(".header-wrapper")?.getBoundingClientRect().bottom ?? 60) + 12;
+          if (top < inset || bounds.bottom > inset + height - 88) {
+            window.scrollTo({ top: window.scrollY + top - inset, behavior: "instant" });
           }
+          return;
         }
-      }
+        if (top < 70 || top > height * .6) {
+          const home = panel === typingSurfaceWrapper && document.getElementById("typing-test-section");
+          window.scrollTo({ top: home ? 0 : window.scrollY + top - 90, behavior: cachedPrefersReduced ? "instant" : "smooth" });
+        }
+      });
     }
+    window.visualViewport?.addEventListener("resize", () => {
+      if (document.activeElement === hiddenInput && cachedIsMobile)
+        revealPanel(typingSurfaceWrapper);
+    });
 
     function handleCharacterInput(char: string) {
       if (testCompleted) return;
+      if (strict && testActive && currentMode === "time" && performance.now() - startTime >= targetDuration * 1000) {
+        finishTest();
+        return;
+      }
       if (!testActive) startTest();
+      focusStage();
       const nowInput = performance.now();
-      const deltaMs = lastCharInputTime > 0 ? (nowInput - lastCharInputTime) : 0;
-      lastCharInputTime = nowInput;
       lastKeystrokeTime = nowInput;
       if (isIdlePaused) resumeFromIdlePause();
 
@@ -3457,36 +3425,27 @@ const {
         const isWordCorrect = currentInput === targetWord;
         wordInputs[currentWordIndex] = currentInput;
 
-        if (deltaMs > 20 && deltaMs < 8000) {
-          const prevEntry = keystrokeLog[keystrokeLog.length - 1];
-          keystrokeLog.push({
-            char: " ",
-            expectedChar: " ",
-            isCorrect: isWordCorrect,
-            timestamp: nowInput,
-            deltaMs,
-            prevChar: prevEntry ? prevEntry.char : ""
-          });
-        }
+        const expected = targetWord[currentInput.length] ?? " ";
+        const blocked = !isWordCorrect && !strict && selectedStopOnError === "on";
+        if (session.record(targetWord, expected, " ", nowInput, !blocked)) correctKeystrokes++;
+        else incorrectKeystrokes++;
 
         if (!isWordCorrect) {
-          if (selectedStopOnError === "on") {
-            incorrectKeystrokes++;
+          if (!strict && selectedStopOnError === "on") {
+            playKeyStrokeSound(" ", true, true);
             scheduleKeystrokeEffect(() => {
-              playKeyStrokeSound(" ", true, true);
               emitTyping('typing-key-result', { char: " ", correct: false });
             });
             return;
           }
-          missedWords.push(targetWord);
+          missedWords.add(targetWord);
+          playKeyStrokeSound(" ", true, true);
           scheduleKeystrokeEffect(() => {
-            playKeyStrokeSound(" ", true, true);
             emitTyping('typing-key-result', { char: " ", correct: false });
           });
         } else {
-          correctKeystrokes += 1;
+          playKeyStrokeSound(" ", true, false);
           scheduleKeystrokeEffect(() => {
-            playKeyStrokeSound(" ", true, false);
             emitTyping('typing-key-result', { char: " ", correct: true });
           });
         }
@@ -3549,25 +3508,11 @@ const {
         return;
       }
 
-      if (!keyMistakes[char]) keyMistakes[char] = { errors: 0, total: 0 };
-      keyMistakes[char].total++;
-
       const charIdx = currentInput.length;
       const targetWordLen = targetWord.length;
       const targetChar = charIdx < targetWordLen ? targetWord[charIdx] : "";
-      const isCorrectChar = char === targetChar || (char.charCodeAt(0) > 127 && char.normalize("NFC") === targetChar.normalize("NFC"));
-
-      if (deltaMs > 20 && deltaMs < 8000) {
-        const prevEntry = keystrokeLog[keystrokeLog.length - 1];
-        keystrokeLog.push({
-          char,
-          expectedChar: targetChar,
-          isCorrect: isCorrectChar,
-          timestamp: nowInput,
-          deltaMs,
-          prevChar: prevEntry ? prevEntry.char : ""
-        });
-      }
+      const accepted = strict || selectedStopOnError !== "on" || char.normalize("NFC") === targetChar.normalize("NFC");
+      const isCorrectChar = session.record(targetWord, targetChar, char, nowInput, accepted);
 
       // VISUAL FIRST: update letter color immediately, before audio/events.
       // This is the most time-critical update — the user must see feedback instantly.
@@ -3578,26 +3523,23 @@ const {
 
       if (isCorrectChar) {
         correctKeystrokes++;
+        playKeyStrokeSound(char, false, false);
         scheduleKeystrokeEffect(() => {
-          playKeyStrokeSound(char, false, false);
           emitTyping('typing-key-result', { char, correct: true });
         });
       } else {
-        if (selectedStopOnError === "on") {
+        if (!strict && selectedStopOnError === "on") {
           incorrectKeystrokes++;
-          if (!keyMistakes[char]) keyMistakes[char] = { errors: 0, total: 0 };
-          keyMistakes[char].errors++;
+          playKeyStrokeSound(char, false, true);
           scheduleKeystrokeEffect(() => {
-            playKeyStrokeSound(char, false, true);
             emitTyping('typing-key-result', { char, correct: false });
           });
           return;
         }
 
         incorrectKeystrokes++;
-        keyMistakes[char].errors++;
+        playKeyStrokeSound(char, false, true);
         scheduleKeystrokeEffect(() => {
-          playKeyStrokeSound(char, false, true);
           emitTyping('typing-key-result', { char, correct: false });
         });
       }
@@ -3606,7 +3548,6 @@ const {
 
       // Update char class on cached node (already done above for the main case;
       // this handles extra characters beyond word length)
-      const chars = cachedCharNodes[currentWordIndex];
       if (charIdx >= targetWordLen) {
         // Extra characters beyond target word length
         const activeWordEl = cachedWordNodes[currentWordIndex];
@@ -3626,18 +3567,20 @@ const {
       updateCaretPosition();
       scheduleKeystrokeEffect(() => dispatchNextChar());
 
-      if ((currentMode === "quote" || currentMode === "classics" || currentMode === "words") && currentWordIndex === wordsList.length - 1 && currentInput === targetWord) {
+      if (currentMode !== "time" && currentWordIndex === wordsList.length - 1 && currentInput === targetWord) {
         wordInputs[currentWordIndex] = currentInput;
         finishTest();
       }
     }
 
     function handleBackspace() {
-      if (testCompleted) return;
+      if (strict || testCompleted) return;
       if (testActive) lastKeystrokeTime = performance.now();
       if (isIdlePaused) resumeFromIdlePause();
+      if (testActive) focusStage();
 
       if (currentInput.length > 0) {
+        session.erase(1);
         const lastIdx = currentInput.length - 1;
         const targetWord = wordsList[currentWordIndex] || "";
 
@@ -3660,8 +3603,8 @@ const {
         currentInput = currentInput.slice(0, -1);
         hiddenInput.value = currentInput;
         updateCaretPosition();
+        playKeyStrokeSound("Backspace", false, false);
         scheduleKeystrokeEffect(() => {
-          playKeyStrokeSound("Backspace", false, false);
           emitTyping('typing-backspace');
           dispatchNextChar();
         });
@@ -3686,19 +3629,13 @@ const {
           prevWordEl.classList.add("active-word");
         }
 
-        // Pop last missed word if it was this word
-        const targetWord = wordsList[currentWordIndex] || "";
-        const lastMissed = missedWords[missedWords.length - 1];
-        if (lastMissed === targetWord) {
-          missedWords.pop();
-        }
-
+        session.erase(1); // committed separator
         currentInput = wordInputs[currentWordIndex] || "";
         hiddenInput.value = currentInput;
         updateWordOffsets(currentWordIndex);
         updateCaretPosition();
+        playKeyStrokeSound("Backspace", false, false);
         scheduleKeystrokeEffect(() => {
-          playKeyStrokeSound("Backspace", false, false);
           emitTyping('typing-backspace');
           dispatchNextChar();
         });
@@ -3706,9 +3643,10 @@ const {
     }
 
     function handleCtrlBackspace() {
-      if (testCompleted) return;
+      if (strict || testCompleted) return;
 
       if (currentInput.length > 0) {
+        session.erase(currentInput.length);
         // Clear current word mid-word
         const extras = extraCharNodes[currentWordIndex];
         let hadExtras = false;
@@ -3728,8 +3666,8 @@ const {
           updateWordOffsets(currentWordIndex);
         }
         updateCaretPosition();
+        playKeyStrokeSound("Backspace", false, false);
         scheduleKeystrokeEffect(() => {
-          playKeyStrokeSound("Backspace", false, false);
           emitTyping('typing-backspace');
           dispatchNextChar();
         });
@@ -3754,11 +3692,7 @@ const {
           prevWordEl.classList.add("active-word");
         }
 
-        const targetWord = wordsList[currentWordIndex] || "";
-        const lastMissed = missedWords[missedWords.length - 1];
-        if (lastMissed === targetWord) {
-          missedWords.pop();
-        }
+        session.erase(1 + wordInputs[currentWordIndex].length);
 
         const extras = extraCharNodes[currentWordIndex];
         if (extras && extras.length > 0) {
@@ -3776,23 +3710,54 @@ const {
         hiddenInput.value = "";
         updateWordOffsets(currentWordIndex);
         updateCaretPosition();
+        playKeyStrokeSound("Backspace", false, false);
         scheduleKeystrokeEffect(() => {
-          playKeyStrokeSound("Backspace", false, false);
           emitTyping('typing-backspace');
           dispatchNextChar();
         });
       }
     }
 
+    const guideBoard = document.getElementById("gk-board");
+    let shiftNext = false;
+    let caps = false;
+    function syncModifiers() {
+      guideBoard?.classList.toggle("shift-on",shiftNext);
+      guideBoard?.classList.toggle("caps-on",caps);
+    }
+    window.addEventListener("typing-reset", () => {
+      shiftNext = caps = false;
+      syncModifiers();
+    });
+    window.addEventListener("guide-press", event => {
+      if (testCompleted || !customTextContainer.classList.contains("hidden")) return;
+      const code = (event as CustomEvent<string>).detail;
+      if (code.startsWith("Shift") || code === "CapsLock") {
+        if (code === "CapsLock") caps = !caps;
+        else shiftNext = !shiftNext;
+        syncModifiers();
+        playKeyStrokeSound(code);
+        return;
+      }
+      const char = characterForKey(code, shiftNext, caps);
+      if (code === "Backspace") handleBackspace();
+      else if (char) handleCharacterInput(char);
+      else playKeyStrokeSound(code);
+      shiftNext = false;
+      syncModifiers();
+      hiddenInput.value = currentInput;
+    });
     function handleKeydown(e: KeyboardEvent) {
+      if (e.isComposing || e.key === "Process" || e.keyCode === 229) return;
       // Never hijack keystrokes typed into real form fields (custom-text
       // textarea, settings selects, volume slider, …). The hidden typing
       // input is the typing surface, so it stays exempt.
+      if (e.defaultPrevented || !document.getElementById("settings-panel")?.classList.contains("hidden")) return;
       const kdTarget = e.target as HTMLElement | null;
       if (
         kdTarget &&
         kdTarget !== hiddenInput &&
-        (kdTarget instanceof HTMLInputElement ||
+        ((kdTarget.closest("button, a, summary") && (e.key.length !== 1 || e.key === " ")) || kdTarget instanceof HTMLInputElement ||
           kdTarget instanceof HTMLTextAreaElement ||
           kdTarget instanceof HTMLSelectElement ||
           kdTarget.isContentEditable)
@@ -3818,7 +3783,7 @@ const {
 
       // Tab to instantly restart: only hijack when a test is active or on the results screen
       const isResultsVisible = !resultsPanel.classList.contains("hidden");
-      if (e.key === "Tab" && (testActive || isResultsVisible)) {
+      if (e.key === "Tab" && !e.shiftKey && document.activeElement === hiddenInput && (testActive || isResultsVisible)) {
         e.preventDefault();
         resetTest();
         focusTyping();
@@ -3886,6 +3851,7 @@ const {
         ) {
           e.preventDefault();
           handleCharacterInput(e.key);
+          hiddenInput.value = currentInput;
           return;
         }
         if (testActive && (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowRight")) {
@@ -3932,6 +3898,11 @@ const {
 
     function handleInput(e: Event) {
       const inputEv = e as InputEvent;
+      if (inputEv.isComposing || testCompleted) return;
+      if (strict && (inputEv.inputType?.startsWith("delete") || inputEv.inputType === "insertFromPaste")) {
+        hiddenInput.value = currentInput;
+        return;
+      }
       const newValue = hiddenInput.value;
 
       // Keep the caret visible whenever keystrokes arrive. The keydown ->
@@ -3943,50 +3914,53 @@ const {
         caretEl.style.opacity = "1";
       }
 
-      if (
-        inputEv.inputType === "deleteContentBackward" ||
-        inputEv.inputType === "deleteWordBackward" ||
-        newValue.length < currentInput.length
-      ) {
-        if (inputEv.inputType === "deleteWordBackward") {
-          handleCtrlBackspace();
-        } else {
-          handleBackspace();
-        }
-      } else {
-        let commonPrefixLen = 0;
-        const minLen = Math.min(currentInput.length, newValue.length);
-        while (commonPrefixLen < minLen && currentInput[commonPrefixLen] === newValue[commonPrefixLen]) {
-          commonPrefixLen++;
-        }
-        
-        const newChars = newValue.slice(commonPrefixLen);
-        for (let i = 0; i < newChars.length; i++) {
-          handleCharacterInput(newChars[i]);
+      // Mobile keyboards may replace a suffix in one input event.
+      let prefix = 0;
+      while (prefix < currentInput.length && currentInput[prefix] === newValue[prefix]) prefix++;
+      if (strict && prefix < currentInput.length) {
+        hiddenInput.value = currentInput;
+        return;
+      }
+      if (inputEv.inputType === "deleteWordBackward") handleCtrlBackspace();
+      else if (inputEv.inputType === "deleteContentBackward" && !currentInput) handleBackspace();
+      else {
+        const removed = currentInput.length - prefix;
+        for (let i = 0; i < removed; i++) handleBackspace();
+        for (const char of newValue.slice(prefix).normalize("NFC")) {
+          if (testCompleted) break;
+          handleCharacterInput(char);
         }
       }
-
       hiddenInput.value = currentInput;
     }
     hiddenInput.addEventListener("input", handleInput);
+    hiddenInput.addEventListener("compositionend", () => {
+      if (hiddenInput.value !== currentInput) handleInput(new InputEvent("input"));
+    });
 
 
+
+    const phoneMode = container.querySelector<HTMLSelectElement>("#phone-mode")!;
+    phoneMode.addEventListener("change", () => {
+      container.querySelector<HTMLButtonElement>(`[data-mode-btn="${phoneMode.value}"]`)?.click();
+    });
 
     function moveTabSlider(activeBtn: HTMLElement) {
+      phoneMode.value = activeBtn.dataset.modeBtn!;
+      modeBtns.forEach(btn => btn.setAttribute("aria-pressed", String(btn === activeBtn)));
       const slider = document.getElementById("mode-tab-slider");
       if (!slider) return;
       const applyPos = () => {
         const x = activeBtn.offsetLeft;
         const w = activeBtn.offsetWidth;
-        slider.style.width = w + "px";
-        slider.style.transform = `translateX(${x}px)`;
+        slider.style.transform = `translate3d(${x}px, 0, 0) scaleX(${w / 64})`;
       };
       applyPos();
       requestAnimationFrame(applyPos);
     }
     const initTabBtn = document.querySelector(`[data-mode-btn="${currentMode}"]`) as HTMLElement;
     if (initTabBtn) {
-      requestAnimationFrame(() => moveTabSlider(initTabBtn));
+      requestAnimationFrame(() => { if (initTabBtn.dataset.modeBtn === currentMode) moveTabSlider(initTabBtn); });
     }
 
     // scroll-hint fade: show only while more tabs are scrollable to the right
@@ -4072,7 +4046,8 @@ const {
           "font-semibold",
         );
         moveTabSlider(btn as HTMLElement);
-        (btn as HTMLElement).scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+        const strip = btn.parentElement;
+        if (strip) strip.scrollLeft = (btn as HTMLElement).offsetLeft - (strip.clientWidth - btn.clientWidth) / 2;
 
         currentMode = mode;
         customMistakeWords = null;
@@ -4125,7 +4100,33 @@ const {
       });
     });
 
+    function countDraft() {
+      const words = customTextInput.value.match(/\S+/g) ?? [];
+      document.getElementById("draft-size")!.textContent = String(words.length);
+      customTextInput.setCustomValidity("");
+      return words;
+    }
+    customTextInput.addEventListener("input", countDraft);
+    document.getElementById("clear-draft")!.onclick = () => {
+      customTextInput.value = "";
+      countDraft();
+      customTextInput.focus();
+    };
+    document.getElementById("mix-draft")!.onclick = () => {
+      const words = countDraft();
+      for (let i = words.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [words[i], words[j]] = [words[j], words[i]];
+      }
+      customTextInput.value = words.join(" ");
+      customTextInput.focus();
+    };
     btnStartCustom.addEventListener("click", () => {
+      if (!countDraft().length) {
+        customTextInput.setCustomValidity(t("test.custom_placeholder"));
+        customTextInput.reportValidity();
+        return;
+      }
       customTextContainer.classList.add("hidden");
       customTextContainer.classList.remove("flex");
       typingSurfaceWrapper.classList.remove("hidden");
@@ -4135,7 +4136,25 @@ const {
 
     const segControl = timeOptions.querySelector(".seg");
     const presetDurationPill = document.getElementById("preset-duration-pill");
+    // Keep native radio buttons as the single source of duration changes.
+    const compactTime = document.querySelector<HTMLSelectElement>("#compact-time")!;
+    const compactCount = document.querySelector<HTMLSelectElement>("#compact-count")!;
+    compactCount.value = String(targetWordCount);
+    compactTime.onchange = () => segControl?.querySelector<HTMLInputElement>(`input[value="${compactTime.value}"]`)?.click();
+    compactCount.onchange = () => wordsOptions.querySelector<HTMLButtonElement>(`[data-word-count-val="${compactCount.value}"]`)?.click();
+    const compactScreen = matchMedia("(max-width: 880px)");
+    const banks = document.getElementById("wordbank-select-container")!;
+    const bankAnchor = document.createComment("desktop presets");
+    banks.before(bankAnchor);
+    function placePresets() {
+      if (compactScreen.matches) document.getElementById("settings-panel")?.prepend(banks);
+      else bankAnchor.after(banks);
+    }
+    compactScreen.addEventListener("change", placePresets);
+    placePresets();
     function syncDurationUi(dur: number) {
+      compactTime.value = String(dur);
+      compactTime.hidden = !compactTime.value;
       if (segControl) {
         const radios = segControl.querySelectorAll<HTMLInputElement>('input[name="dur"]');
         let matched = false;
@@ -4198,28 +4217,19 @@ const {
       });
     });
 
+    function syncWordCount() {
+      compactCount.value = String(targetWordCount);
+      wordCountBtns.forEach(button => button.setAttribute("aria-pressed",
+        String(button.getAttribute("data-word-count-val") === compactCount.value)));
+    }
+    syncWordCount();
     wordCountBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        wordCountBtns.forEach((b) =>
-          b.classList.remove(
-            "font-semibold",
-            "!bg-[#1D1D1F]",
-            "!text-white",
-            "dark:!bg-white",
-            "dark:!text-black",
-          ),
-        );
-        btn.classList.add(
-          "font-semibold",
-          "!bg-[#1D1D1F]",
-          "!text-white",
-          "dark:!bg-white",
-          "dark:!text-black",
-        );
         targetWordCount = parseInt(
           (btn as HTMLElement).dataset.wordCountVal || "25",
           10,
         );
+        syncWordCount();
         resetTest();
         focusTyping();
       });
@@ -4346,12 +4356,10 @@ const {
     btnNextTest.addEventListener("click", () => resetTest(true));
 
     btnTrainMistakes.addEventListener("click", () => {
-      const uniqueMistakes = [...new Set(missedWords)];
-      if (uniqueMistakes.length > 0) {
-        customMistakeWords = uniqueMistakes;
-        resultsPanel.classList.add("hidden");
-        resetTest();
-      }
+      const drill = mistakeDrill(missedWords, keyMistakes);
+      if (!drill.length) return;
+      customMistakeWords = drill;
+      resetTest();
     });
 
     btnOpenCert.addEventListener("click", () => {
@@ -4677,6 +4685,7 @@ const {
       
       // Update the sound theme and play a preview note on change
       soundSelect.addEventListener("change", () => {
+        ensureAudioContext();
         setSoundTheme(soundSelect.value as any);
         // Play a preview sound (isSpace=false, isError=false)
         playKeyStrokeSound("a", false, false);
@@ -4689,6 +4698,7 @@ const {
 
     function syncSettingsSoundUI() {
       const enabled = isAudioEnabled();
+      btnSettingsSound?.setAttribute("aria-pressed", String(enabled));
       if (settingsSoundIconOn && settingsSoundIconOff) {
         if (enabled) {
           settingsSoundIconOn.classList.remove("hidden");
@@ -4790,15 +4800,14 @@ const {
       wordbankSelect.value = currentLang;
     }
 
-    function showAchievementToast(ach: { id?: string; name: string; tier: string; icon: string; description?: string }) {
+    function showRunAchievement(ach: { id?: string; name: string; tier: string; icon: string; description?: string }) {
       const name = ach.id ? t(`achievement.${ach.id.replace(/-/g, '_')}.name`) : ach.name;
       const desc = ach.id ? t(`achievement.${ach.id.replace(/-/g, '_')}.desc`) : (ach.description || ach.name);
       const tier = t(`tier.${ach.tier.toLowerCase()}`);
-      notify({
-        title: t("toast.achievement_unlocked", { name }),
-        description: `${tier} · ${desc}`,
-        icon: 'trophy',
-      });
+      const badge = document.createElement("span");
+      badge.textContent = t("toast.achievement_unlocked", { name });
+      badge.title = tier + " · " + desc;
+      document.getElementById("run-achievements")!.append(badge);
     }
 
     const resultsDockContainer = document.getElementById("results-dock");
@@ -4807,6 +4816,7 @@ const {
       const copyBtnEl = createCopyButton({
         idleLabel: t("dock.copy_results"),
         doneLabel: t("dock.copied"),
+        errorLabel: t("dock.copy_failed"),
         getValue: async () => {
           const mod = await import("../scripts/share-card");
           const quote = currentQuoteObj || (window as any).__currentQuoteObj;
@@ -4822,7 +4832,9 @@ const {
         onStateChange: (state) => {
           copyBtnEl.dataset.label = state === "copied" ? t("dock.copied") : t("dock.copy_results");
           if (state === "copied") {
-            notify({ title: t("dock.copied"), description: t("dock.copied_desc"), icon: "copy" });
+            notify({ title: t("dock.copied_desc"), icon: "copy", duration: 2500 });
+          } else if (state === "error") {
+            reportShareError("dock.copy_failed");
           }
         },
       });
@@ -4836,11 +4848,8 @@ const {
           icon: "target",
           label: t("dock.train_mistakes"),
           onClick: () => {
-            const uniqueMistakes = [...new Set(missedWords)];
-            if (uniqueMistakes.length > 0) {
-              customMistakeWords = uniqueMistakes;
-              resultsPanel.classList.add("hidden");
-              resetTest();
+            if (missedWords.size) {
+              btnTrainMistakes.click();
             } else {
               notify({ title: t("dock.flawless_title"), description: t("dock.flawless_desc"), icon: "check" });
             }
@@ -4875,7 +4884,7 @@ const {
               };
               await mod.downloadShareImage(data);
             } catch (err) {
-              console.error("Download failed:", err);
+              reportShareError("dock.download_failed");
             }
           },
         },
@@ -4887,15 +4896,30 @@ const {
       ]);
     }
 
-    resetTest();
+    const requestedMode = new URLSearchParams(location.search).get("mode");
+    if (requestedMode === "daily") {
+      window.dispatchEvent(new CustomEvent("start-daily-quote"));
+    } else if (requestedMode === "quote") {
+      container.querySelector<HTMLButtonElement>('[data-mode-btn="quote"]')?.click();
+    } else {
+      resetTest();
+    }
     // Auto-focus on load so user can start typing immediately
-    if (container.dataset.autoFocus === "true") {
+    if (container.dataset.autoFocus === "true" && matchMedia("(pointer: fine)").matches) {
       focusTyping();
       requestAnimationFrame(() => focusTyping());
     }
-    safeSetTimeout(() => focusTyping(), 50);
+    if (!cachedIsMobile) safeSetTimeout(() => focusTyping(), 50);
+
+    const plotObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => {
+      if (!lastCompletedSummary || resultsPanel.classList.contains("hidden")) return;
+      renderTimelineChart(lastCompletedSummary.perSecondInstantWpm, lastCompletedSummary.secondBySecondWpm);
+    });
+    plotObserver?.observe(document.getElementById("timeline-chart-svg")!);
 
     const cleanup = () => {
+      plotObserver?.disconnect();
+      window.removeEventListener("typing-guide-ready", dispatchNextChar);
       window.removeEventListener("keydown", handleKeydown);
       window.removeEventListener("resize", onLayoutChange);
       window.removeEventListener("instanttyping:languagechange", handleLanguageChange);
@@ -4916,7 +4940,7 @@ const {
   }
 
     // Chart Interactivity
-    const chartSvg = document.getElementById("timeline-chart-svg");
+    const chartSvg = document.querySelector<SVGSVGElement>("#timeline-chart-svg");
     const chartTooltip = document.getElementById("chart-tooltip");
     
     if (chartSvg && chartTooltip) {
@@ -4926,7 +4950,7 @@ const {
         if (!data || data.length < 2) return;
         
         const svgRect = chartSvg!.getBoundingClientRect();
-        const rawX = ((pointerEvent.clientX - svgRect.left) / svgRect.width) * 500;
+        const rawX = ((pointerEvent.clientX - svgRect.left) / svgRect.width) * chartSvg!.viewBox.baseVal.width;
         
         let nearest = data[0];
         let minDist = Infinity;
@@ -4955,8 +4979,8 @@ const {
         const cardRect = card.getBoundingClientRect();
         const borderX = card.clientLeft || 0;
         const borderY = card.clientTop || 0;
-        const domX = (nearest.x / 500) * svgRect.width + (svgRect.left - cardRect.left) - borderX;
-        const domY = (nearest.y / 100) * svgRect.height + (svgRect.top - cardRect.top) - borderY;
+        const domX = (nearest.x / chartSvg!.viewBox.baseVal.width) * svgRect.width + (svgRect.left - cardRect.left) - borderX;
+        const domY = (nearest.y / chartSvg!.viewBox.baseVal.height) * svgRect.height + (svgRect.top - cardRect.top) - borderY;
         
         const avg = (chartSvg as any).__avgWpm;
         const delta = Math.round(nearest.val - avg);
@@ -5090,7 +5114,7 @@ const {
             var data = await buildShareData();
             await mod.downloadShareImage(data);
           } catch (err) {
-            console.error('Download card failed:', err);
+            reportShareError("dock.download_failed");
           }
         });
       }
@@ -5103,22 +5127,17 @@ const {
             var mod = await import('../scripts/share-card');
             var data = await buildShareData();
             var success = await mod.copyShareText(data);
-            if (success) {
-              notify({
-                title: 'Copied to clipboard',
-                icon: 'copy',
-                duration: 2500,
-              });
-            }
+            if (!success) return reportShareError("dock.copy_failed");
+            notify({title: t("dock.copied_desc"), icon: "copy", duration: 2500});
             if (copyLabel) {
               var originalText = copyLabel.textContent;
-              copyLabel.textContent = success ? 'Copied!' : 'Copied!';
+              copyLabel.textContent = t('dock.copied');
               setTimeout(function() {
                 if (copyLabel) copyLabel.textContent = originalText;
               }, 2000);
             }
           } catch (err) {
-            console.error('Copy result failed:', err);
+            reportShareError("dock.copy_failed");
           }
         });
       }
@@ -5131,7 +5150,7 @@ const {
             var data = await buildShareData();
             await mod.downloadShareImage(data);
           } catch (err) {
-            console.error('Share failed:', err);
+            reportShareError("dock.download_failed");
           }
         });
       }
@@ -5151,7 +5170,7 @@ const {
       var idleTimer: ReturnType<typeof setTimeout> | null = null;
       var enabled = true;
       var useFallback = false;
-      try { if (localStorage.getItem('it_mascot') === 'off') enabled = false; } catch(e) {}
+      try { enabled = localStorage.getItem('it_mascot') !== 'off'; } catch(e) {}
       var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       // If video fails, swap to fallback image
@@ -5167,7 +5186,11 @@ const {
       });
 
       function apply() {
-        if (!enabled || reduceMotion) { wrap!.classList.add('mascot-hidden'); return; }
+        if (!enabled || reduceMotion) {
+          document.querySelector<HTMLVideoElement>('#mascot-video')?.pause();
+          wrap!.classList.add('mascot-hidden');
+          return;
+        }
         wrap!.classList.remove('mascot-hidden');
       }
 
@@ -5189,11 +5212,15 @@ const {
           var vSrc = moodVideos[m];
           if (vSrc) {
             requestAnimationFrame(function() {
-              if (current !== m || !el) return;
+              if (!enabled || current !== m || !el) return;
               if (vid2.getAttribute('src') !== vSrc) vid2.src = vSrc;
               el.style.display = 'none';
               vid2.style.display = 'block';
-              vid2.play().catch(function(){});
+              vid2.play().catch(function(){
+                if (current !== m) return;
+                vid2.style.display = 'none';
+                if (el) el.style.display = 'block';
+              });
             });
           } else {
             vid2.pause();
@@ -5268,24 +5295,6 @@ const {
       apply();
     })();
 
-// Mobile keyboard: keep typing area visible
-(function() {
-  if (!window.visualViewport) return;
-  const vv: VisualViewport = window.visualViewport;
-  const typingDisplay = document.getElementById('typing-display');
-  if (!typingDisplay) return;
-  let lastHeight = vv.height;
-  vv.addEventListener('resize', () => {
-    const newHeight = vv.height;
-    // Keyboard opened (viewport shrank significantly)
-    if (newHeight < lastHeight - 100) {
-      setTimeout(() => {
-        typingDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 100);
-    }
-    lastHeight = newHeight;
-  });
-})();
 </script>
 <style>
 /* Mode tabs: fade hint that more tabs are scrollable (mobile) */
@@ -5307,9 +5316,9 @@ const {
   width: 20px; height: 20px; margin-top: -8px;
   border-radius: 9999px; background: #fff; border: 1px solid #E5E5E5;
   box-shadow: 0 0 var(--vol-glow) rgba(0,114,245,.55);
-  transition: box-shadow .2s ease; cursor: pointer;
+  transition: transform 120ms ease; cursor: pointer;
 }
-.vol-slider:active::-webkit-slider-thumb { box-shadow: 0 0 calc(var(--vol-glow) + 6px) rgba(0,114,245,.8); }
+.vol-slider:active::-webkit-slider-thumb { transform: scale(.98); }
 .vol-slider::-moz-range-track { height: 4px; border-radius: 9999px; background: rgba(140,140,140,.35); }
 .vol-slider::-moz-range-progress { height: 4px; border-radius: 9999px; background: #0072F5; }
 .vol-slider::-moz-range-thumb {

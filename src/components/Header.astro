@@ -7,8 +7,8 @@ interface Props {
 const { currentPath = "/" } = Astro.props;
 
 const navItems = [
-  { href: "/", label: "Typing Test", key: "nav.test", mobileLabel: "Test", mobileKey: "nav.test_short" },
-  { href: "#", label: "Quotes", key: "nav.quotes", navMode: "quote" },
+  { href: "/typing-test", label: "Typing Test", key: "nav.test", mobileLabel: "Test", mobileKey: "nav.test_short" },
+  { href: "/typing-test/?mode=quote", label: "Quotes", key: "nav.quotes", navMode: "quote" },
   { href: "/typing-test-for-beginners", label: "Beginners", key: "nav.beginners" },
   { href: "/numbers-punctuation-typing-test", label: "Numbers & Symbols", key: "nav.numbers", mobileLabel: "Numbers", mobileKey: "nav.numbers_short" },
 ];
@@ -67,7 +67,6 @@ const navItems = [
         type="button"
         aria-label="Toggle keyboard sound" data-i18n-aria-label="header.aria_sound"
         aria-pressed="false"
-        aria-expanded="false"
         title="Toggle key sounds" data-i18n-title="header.title_sound"
       >
         <!-- High Volume Icon -->
@@ -120,8 +119,10 @@ const navItems = [
             <line x1="17" y1="9" x2="23" y2="15"></line>
           </svg>
         </span>
-        <!-- Caret Icon -->
-        <span id="sound-caret" class="sound-caret flex items-center justify-center" aria-hidden="true">
+      </button>
+      <button id="sound-caret" class="sound-caret flex items-center justify-center"
+        type="button" aria-label="Volume" data-i18n-aria-label="header.volume"
+        aria-haspopup="dialog" aria-controls="volume-popover" aria-expanded="false">
           <svg
             width="8"
             height="8"
@@ -134,7 +135,6 @@ const navItems = [
           >
             <path d="m6 9 6 6 6-6"></path>
           </svg>
-        </span>
       </button>
 
       <!-- Volume Popover -->
@@ -178,6 +178,7 @@ const navItems = [
     aria-haspopup="dialog"
     title="View your level, streak, and achievements"
   >
+    <span class="level-orbit" aria-hidden="true"></span>
     <span id="nav-profile-level">Lv 1</span>
     <span class="opacity-40">·</span>
     <span class="inline-flex items-center gap-1">
@@ -200,7 +201,6 @@ const navItems = [
           <span id="popover-level" class="text-base font-bold text-white font-mono">Level 1</span>
           <span id="popover-total-xp" class="text-xs text-[#A1A1A6] font-mono">0 XP</span>
         </div>
-        <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-white/80">Local Only</span>
       </div>
 
       <!-- XP Progress to Next Level -->
@@ -217,7 +217,7 @@ const navItems = [
       <!-- Streak & Freezes -->
       <div class="grid grid-cols-2 gap-2 text-xs font-mono">
         <div class="p-2 rounded-lg bg-white/5 border border-white/10 space-y-0.5">
-          <span class="text-[10px] uppercase text-[#A1A1A6] block">Streak</span>
+          <span class="text-[10px] uppercase text-[#A1A1A6] block" data-i18n="profile.streak">Streak</span>
           <div class="flex items-center gap-1.5">
             <span class="text-orange-400">🔥</span>
             <span id="popover-streak-current" class="font-bold text-white">0 days</span>
@@ -226,27 +226,26 @@ const navItems = [
         </div>
 
         <div class="p-2 rounded-lg bg-white/5 border border-white/10 space-y-0.5">
-          <span class="text-[10px] uppercase text-[#A1A1A6] block">Freeze</span>
+          <span class="text-[10px] uppercase text-[#A1A1A6] block" data-i18n="profile.freezes">Freeze</span>
           <div class="flex items-center gap-1.5">
             <span class="text-sky-400">❄️</span>
             <span id="popover-freeze-status" class="font-bold text-white">1 ready</span>
           </div>
-          <span class="text-[10px] text-[#A1A1A6] block">Auto-protects</span>
         </div>
       </div>
 
       <!-- Lifetime Records -->
       <div class="p-2 rounded-lg bg-white/5 border border-white/10 grid grid-cols-3 gap-1 text-center font-mono text-xs">
         <div>
-          <span class="text-[10px] text-[#A1A1A6] block">Tests</span>
+          <span class="text-[10px] text-[#A1A1A6] block" data-i18n="profile.stat_tests">Tests</span>
           <span id="popover-stat-tests" class="font-semibold text-white">0</span>
         </div>
         <div>
-          <span class="text-[10px] text-[#A1A1A6] block">Best WPM</span>
+          <span class="text-[10px] text-[#A1A1A6] block" data-i18n="profile.stat_best_wpm">Best WPM</span>
           <span id="popover-stat-wpm" class="font-semibold text-white">0</span>
         </div>
         <div>
-          <span class="text-[10px] text-[#A1A1A6] block">Best Acc</span>
+          <span class="text-[10px] text-[#A1A1A6] block" data-i18n="profile.stat_best_accuracy">Best Acc</span>
           <span id="popover-stat-acc" class="font-semibold text-white">0%</span>
         </div>
       </div>
@@ -254,7 +253,7 @@ const navItems = [
       <!-- Achievements Row -->
       <div class="space-y-1.5 pt-1 border-t border-white/10">
         <div class="flex items-center justify-between text-[11px] font-mono text-[#A1A1A6]">
-          <span data-i18n="header.launch_achievements">Launch Achievements</span>
+          <span data-i18n="profile.achievements">Launch Achievements</span>
           <span id="popover-achievements-count">0 / 8</span>
         </div>
         <div id="popover-achievements-list" class="grid grid-cols-4 gap-1.5 py-1">
@@ -379,7 +378,7 @@ const navItems = [
     font-weight: 500;
     padding: 8px 14px;
     border-radius: 999px;
-    transition: all 0.2s;
+    transition: transform 150ms ease, opacity 150ms ease;
     white-space: nowrap;
   }
   .pill-nav nav a:hover {
@@ -412,24 +411,23 @@ const navItems = [
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
+    transition: transform 150ms ease, opacity 150ms ease;
   }
   .sound-btn {
     padding-left: 10px;
-    padding-right: 7px;
-    gap: 2px;
+    padding-right: 24px;
   }
   .sound-caret {
-    opacity: 0.6;
-    transition: opacity 0.2s, transform 0.2s;
-    margin-left: 1px;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 24px;
+    color: #e2e8f0;
+    cursor: pointer;
+    border-radius: 12px;
   }
-  .sound-btn:hover .sound-caret {
-    opacity: 1;
-  }
-  .sound-btn[aria-expanded="true"] .sound-caret {
-    transform: rotate(180deg);
-    opacity: 1;
+  .sound-caret[aria-expanded="true"] svg { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .volume-popover { animation: none !important; }
   }
   .theme-toggle-floating {
     width: 36px;
@@ -474,7 +472,7 @@ const navItems = [
     display: flex;
     align-items: center;
     gap: 6px;
-    transition: all 0.2s;
+    transition: transform 150ms ease, opacity 150ms ease;
     white-space: nowrap;
   }
   .profile-chip-btn:hover {
@@ -486,8 +484,8 @@ const navItems = [
     top: calc(100% + 10px);
     right: 0;
     width: 300px;
-    background: #101012;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 16px;
     padding: 14px;
     box-shadow:
@@ -546,7 +544,7 @@ const navItems = [
     border-radius: 12px;
     padding: 10px 14px;
     box-shadow:
-      0 12px 30px rgba(0, 0, 0, 0.6),
+      0 8px 20px rgba(0, 0, 0, 0.22),
       inset 0 1px 0 rgba(255, 255, 255, 0.1);
     z-index: 200;
     animation: popoverFadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
@@ -582,7 +580,7 @@ const navItems = [
 
   .volume-val-display {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    color: #0072F5;
+    color: #80bdff;
     font-weight: 700;
   }
 
@@ -613,7 +611,7 @@ const navItems = [
     background: #0072F5;
     box-shadow: 0 0 8px rgba(0, 114, 245, 0.5);
     cursor: pointer;
-    transition: transform 0.1s ease, background-color 0.1s ease;
+    transition: transform 0.1s ease;
   }
 
   .volume-range-input::-webkit-slider-thumb:hover {
@@ -629,7 +627,7 @@ const navItems = [
     background: #0072F5;
     box-shadow: 0 0 8px rgba(0, 114, 245, 0.5);
     cursor: pointer;
-    transition: transform 0.1s ease, background-color 0.1s ease;
+    transition: transform 0.1s ease;
   }
 
   .volume-range-input::-moz-range-thumb:hover {
@@ -725,7 +723,7 @@ const navItems = [
 
   @media (max-width: 640px) {
     .header-wrapper {
-      top: 12px;
+      top: calc(12px + env(safe-area-inset-top));
       width: calc(100% - 16px);
       max-width: calc(100vw - 16px);
       gap: 6px;
@@ -751,7 +749,11 @@ const navItems = [
       font-size: 11.5px;
     }
     .profile-popover {
-      width: min(280px, calc(100vw - 20px));
+      position: fixed;
+      max-height: calc(100dvh - 88px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      width: min(300px, calc(100vw - 20px));
       max-width: calc(100vw - 20px);
       right: 0;
     }
@@ -759,7 +761,7 @@ const navItems = [
 
   @media (max-width: 360px) {
     .header-wrapper {
-      top: 10px;
+      top: calc(10px + env(safe-area-inset-top));
       width: calc(100% - 12px);
       max-width: calc(100vw - 12px);
       gap: 4px;
@@ -842,26 +844,42 @@ const navItems = [
     volumeSlider.style.background = `linear-gradient(to right, #0072F5 0%, #0072F5 ${val}%, rgba(255,255,255,0.15) ${val}%, rgba(255,255,255,0.15) 100%)`;
   }
 
-  function openPopover() {
+  const volumeButton = document.getElementById("sound-caret");
+  let returnFocus: HTMLElement | null = null;
+
+  function openPopover(trigger = soundBtn) {
+    returnFocus = trigger;
     if (!volumePopover) return;
     volumePopover.classList.remove("hidden");
-    if (soundBtn) soundBtn.setAttribute("aria-expanded", "true");
+    volumeButton?.setAttribute("aria-expanded", "true");
+    volumeSlider?.focus({ preventScroll: true });
   }
 
   function closePopover() {
     if (!volumePopover) return;
     volumePopover.classList.add("hidden");
-    if (soundBtn) soundBtn.setAttribute("aria-expanded", "false");
+    volumeButton?.setAttribute("aria-expanded", "false");
   }
 
-  function togglePopover() {
-    if (!volumePopover) return;
-    if (volumePopover.classList.contains("hidden")) {
-      openPopover();
-    } else {
-      closePopover();
-    }
+  volumeButton?.addEventListener("click", () => {
+    if (volumePopover?.classList.contains("hidden")) openPopover(volumeButton);
+    else closePopover();
+  });
+  for (const trigger of [soundBtn, volumeButton]) {
+    trigger?.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      event.preventDefault();
+      openPopover(trigger);
+    });
   }
+  volumeSlider?.addEventListener("keydown", (event) => {
+    if (event.key === "Tab") event.preventDefault(); // Only focusable control
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      closePopover();
+      returnFocus?.focus({ preventScroll: true });
+    }
+  });
 
   // Sync state on load
   syncAudioUI();
@@ -900,16 +918,7 @@ const navItems = [
     soundBtn.addEventListener("touchcancel", cancelHold);
 
     soundBtn.addEventListener("click", (e) => {
-      const target = e.target as HTMLElement;
-      const isCaret = target.closest("#sound-caret") !== null;
-
-      if (isCaret) {
-        e.stopPropagation();
-        togglePopover();
-        return;
-      }
-
-      if (isHoldAction) {
+      if (isHoldAction && e.detail > 0) {
         isHoldAction = false;
         return;
       }
@@ -942,8 +951,9 @@ const navItems = [
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && volumePopover && !volumePopover.classList.contains("hidden")) {
+      e.preventDefault();
       closePopover();
-      if (soundBtn) soundBtn.focus();
+      returnFocus?.focus({ preventScroll: true });
     }
   });
 
@@ -962,16 +972,13 @@ const navItems = [
     const link = (e.target as HTMLElement).closest('[data-nav-mode]');
     if (!link) return;
     const mode = link.getAttribute('data-nav-mode');
-    if (window.location.pathname !== '/' && window.location.pathname !== '') {
-      window.location.href = '/?mode=' + mode;
-      return;
-    }
+    if (!document.getElementById("typing-test-section") || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (mode) {
       window.dispatchEvent(new CustomEvent('nav-mode-switch', { detail: mode }));
       // Scroll to test
       const test = document.getElementById('typing-test-container') || document.getElementById('typing-display');
-      if (test) test.scrollIntoView({ behavior: 'smooth' });
+      if (test) test.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }
   });
 
@@ -1013,14 +1020,15 @@ const navItems = [
         a.classList.remove('active');
         a.removeAttribute('aria-current');
       });
-      var homeLink = document.querySelector('.pill-nav nav a[href="/"]');
-      if (homeLink && window.location.pathname === '/') {
+      var homeLink = document.querySelector('.pill-nav nav a[href="/typing-test"]');
+      if (homeLink && document.getElementById("typing-test-section")) {
         homeLink.classList.add('active');
         homeLink.setAttribute('aria-current', 'page');
       }
     }
   });
 
+  import { t as headerText } from "../i18n";
   // ── Profile Popover Logic ────────────────────────────────────────────────
   (function() {
     const btnChip = document.getElementById('btn-profile-chip');
@@ -1048,18 +1056,19 @@ const navItems = [
         const profile = loadProfile();
         const progress = getXpProgressForLevel(profile.xp);
 
+        btnChip?.style.setProperty('--level-progress', progress.progressPercent + '%');
         if (levelLabel) levelLabel.textContent = `Lv ${progress.level}`;
         if (streakLabel) streakLabel.textContent = String(profile.streak.current);
 
-        if (popoverLevel) popoverLevel.textContent = `Level ${progress.level}`;
+        if (popoverLevel) popoverLevel.textContent = headerText('results.xp_level', {level: progress.level});
         if (popoverTotalXp) popoverTotalXp.textContent = `${profile.xp.toLocaleString()} XP`;
-        if (popoverXpLabel) popoverXpLabel.textContent = `${progress.xpNeededForNext} XP to Level ${progress.level + 1}`;
+        if (popoverXpLabel) popoverXpLabel.textContent = headerText('profile.xp_needed', {xp: progress.xpNeededForNext, level: progress.level + 1});
         if (popoverXpPercent) popoverXpPercent.textContent = `${Math.round(progress.progressPercent)}%`;
         if (popoverXpBar) popoverXpBar.style.width = `${progress.progressPercent}%`;
 
-        if (popoverStreakCurrent) popoverStreakCurrent.textContent = `${profile.streak.current} ${profile.streak.current === 1 ? 'day' : 'days'}`;
-        if (popoverStreakLongest) popoverStreakLongest.textContent = `Longest: ${profile.streak.longest}`;
-        if (popoverFreezeStatus) popoverFreezeStatus.textContent = profile.streak.freezesAvailable > 0 ? '1 ready' : '0/1 used';
+        if (popoverStreakCurrent) popoverStreakCurrent.textContent = new Intl.NumberFormat(document.documentElement.lang || 'en', {style:'unit',unit:'day',unitDisplay:'long'}).format(profile.streak.current);
+        if (popoverStreakLongest) popoverStreakLongest.textContent = `${headerText('profile.longest_streak')} · ${profile.streak.longest}`;
+        if (popoverFreezeStatus) popoverFreezeStatus.textContent = headerText(profile.streak.freezesAvailable > 0 ? 'profile.freeze_ready' : 'profile.freeze_used');
 
         if (popoverStatTests) popoverStatTests.textContent = String(profile.stats.testsCompleted);
         if (popoverStatWpm) popoverStatWpm.textContent = String(profile.stats.bestWpm);
@@ -1071,14 +1080,16 @@ const navItems = [
         if (popoverAchList) {
           popoverAchList.innerHTML = ACHIEVEMENTS.map(ach => {
             const isUnlocked = !!profile.achievements[ach.id];
+            const key = 'achievement.' + ach.id.replace(/-/g,'_');
+            const name = headerText(key + '.name');
             return `
               <div class="flex flex-col items-center p-1.5 rounded-lg border text-center transition-all ${
                 isUnlocked
                   ? 'bg-white/10 border-white/20 text-white'
-                  : 'bg-white/5 border-white/5 text-[#6E6E73] opacity-40'
-              }" title="${ach.name}: ${ach.description} (${ach.tier})">
+                  : 'bg-white/5 border-white/5 text-[#b7c2d1]'
+              }" title="${name} · ${headerText(key + '.desc')}">
                 <span class="text-base leading-none">${ach.icon}</span>
-                <span class="text-[9px] font-mono truncate w-full mt-1">${ach.name}</span>
+                <span class="text-[10px] leading-tight break-words w-full mt-1">${name}</span>
               </div>
             `;
           }).join('');
@@ -1175,6 +1186,7 @@ const navItems = [
     }
 
     // Initial sync
+    window.addEventListener('instanttyping:languagechange',syncProfileUI);
     syncProfileUI();
   })();
 </script>

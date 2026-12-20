@@ -10,7 +10,7 @@ export default defineConfig({
   redirects: {
     '/sitemap.xml': '/sitemap-index.xml',
   },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: url => !/^\/profile\/?$/.test(new URL(url).pathname) })],
   vite: {
     plugins: [tailwindcss()],
   },

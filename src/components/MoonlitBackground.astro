@@ -44,6 +44,9 @@
     transition: opacity 0.42s cubic-bezier(0.4, 0, 0.2, 1);
     opacity: 1;
   }
+  #moonlit-bg { transition: opacity 240ms ease; }
+  :global(body.studio-zen) #moonlit-bg,
+  :global(html.dark body.studio-zen) #starfield { opacity: 0.32; }
   html:not(.dark) #starfield {
     opacity: 0;
   }
@@ -67,7 +70,7 @@
   var uWaves: WebGLUniformLocation | null = null;
   var uDaylight: WebGLUniformLocation | null = null;
   var webglInited = false;
-  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var needsResize = true;
   var running = true;
   var rafId: number | null = null;

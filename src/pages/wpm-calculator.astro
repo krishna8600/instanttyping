@@ -27,7 +27,7 @@ const faqs = [
 
 <Layout
   title="WPM Calculator | Words Per Minute & Accuracy Formula"
-  description="Calculate your Words Per Minute (WPM) and typing accuracy online. Input characters and time taken to calculate gross WPM, net WPM, and see the official formula."
+  description="Calculate your Words Per Minute (WPM) and typing accuracy online. Input characters and time taken to calculate gross WPM, net WPM, and see the scoring formula."
   canonicalPath="/wpm-calculator"
 >
   <div class="space-y-10 max-w-4xl mx-auto py-4">
@@ -41,29 +41,29 @@ const faqs = [
         <span data-i18n="wpm_calc.title">WPM Calculator</span>
       </h1>
       <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-        <span data-i18n="wpm_calc.intro">Calculate your standardized score from any words per minute test, along with accuracy percentage and Characters Per Minute (CPM) using the official international typing measurement standard.</span>
+        <span data-i18n="wpm_calc.intro">Estimate typing speed from a finished sample. For live tests, accuracy includes corrected mistakes and gross speed includes deleted characters.</span>
       </p>
     </div>
 
     <!-- Quick Presets -->
     <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
       <span class="text-[var(--text-secondary)]" data-i18n="wpm_calc.presets_label">Presets:</span>
-      <button type="button" class="preset-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white dark:bg-[#111113] hover:border-[#0072F5] transition-colors cursor-pointer" data-chars="200" data-errors="2" data-min="1" data-sec="0" data-i18n="wpm_calc.preset_avg">
+      <button type="button" class="preset-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white dark:bg-[var(--surface)] hover:border-[#0072F5] transition-transform cursor-pointer" data-chars="200" data-errors="2" data-min="1" data-sec="0" data-i18n="wpm_calc.preset_avg">
         Average (200c / 1m)
       </button>
-      <button type="button" class="preset-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white dark:bg-[#111113] hover:border-[#0072F5] transition-colors cursor-pointer" data-chars="350" data-errors="1" data-min="1" data-sec="0" data-i18n="wpm_calc.preset_fast">
+      <button type="button" class="preset-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white dark:bg-[var(--surface)] hover:border-[#0072F5] transition-transform cursor-pointer" data-chars="350" data-errors="1" data-min="1" data-sec="0" data-i18n="wpm_calc.preset_fast">
         Fast (350c / 1m)
       </button>
-      <button type="button" class="preset-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white dark:bg-[#111113] hover:border-[#0072F5] transition-colors cursor-pointer" data-chars="600" data-errors="4" data-min="2" data-sec="0" data-i18n="wpm_calc.preset_2min">
+      <button type="button" class="preset-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white dark:bg-[var(--surface)] hover:border-[#0072F5] transition-transform cursor-pointer" data-chars="600" data-errors="4" data-min="2" data-sec="0" data-i18n="wpm_calc.preset_2min">
         2-Min Test (600c)
       </button>
-      <button type="button" class="preset-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white dark:bg-[#111113] hover:border-[#0072F5] transition-colors cursor-pointer" data-chars="1000" data-errors="5" data-min="3" data-sec="0" data-i18n="wpm_calc.preset_3min">
+      <button type="button" class="preset-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white dark:bg-[var(--surface)] hover:border-[#0072F5] transition-transform cursor-pointer" data-chars="1000" data-errors="5" data-min="3" data-sec="0" data-i18n="wpm_calc.preset_3min">
         3-Min Exam (1000c)
       </button>
     </div>
 
     <!-- Interactive Calculator Card -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 rounded-2xl border border-[var(--border)] bg-white dark:bg-[#111113] shadow-sm">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 rounded-2xl border border-[var(--border)] bg-white dark:bg-[var(--surface)] shadow-sm">
       <!-- Input Column (7 cols) -->
       <div class="md:col-span-7 space-y-5">
         <h2 class="text-base font-semibold text-[var(--text-primary)]" data-i18n="wpm_calc.input_heading">Input Test Data</h2>
@@ -110,26 +110,26 @@ const faqs = [
               <div class="flex items-center rounded-xl border border-[var(--border)] bg-neutral-50 dark:bg-black/50 overflow-hidden focus-within:ring-2 focus-within:ring-[#0072F5]">
                 <input
                   type="number"
-                  id="input-minutes"
+                  id="input-minutes" aria-labelledby="unit-minutes"
                   value="1"
                   min="0"
                   max="120"
                   class="w-full px-3 py-2.5 text-[var(--text-primary)] font-mono text-sm bg-transparent border-none focus:outline-none"
                 />
-                <span class="pr-3 text-xs text-[var(--text-secondary)] font-mono" data-i18n="wpm_calc.unit_min">min</span>
+                <span class="pr-3 text-xs text-[var(--text-secondary)] font-mono" id="unit-minutes" data-i18n="wpm_calc.unit_min">min</span>
               </div>
             </div>
             <div>
               <div class="flex items-center rounded-xl border border-[var(--border)] bg-neutral-50 dark:bg-black/50 overflow-hidden focus-within:ring-2 focus-within:ring-[#0072F5]">
                 <input
                   type="number"
-                  id="input-seconds"
+                  id="input-seconds" aria-labelledby="unit-seconds"
                   value="0"
                   min="0"
                   max="59"
                   class="w-full px-3 py-2.5 text-[var(--text-primary)] font-mono text-sm bg-transparent border-none focus:outline-none"
                 />
-                <span class="pr-3 text-xs text-[var(--text-secondary)] font-mono" data-i18n="wpm_calc.unit_sec">sec</span>
+                <span class="pr-3 text-xs text-[var(--text-secondary)] font-mono" id="unit-seconds" data-i18n="wpm_calc.unit_sec">sec</span>
               </div>
             </div>
           </div>
@@ -139,10 +139,10 @@ const faqs = [
       <!-- Live Results Output Column (5 cols) -->
       <div class="md:col-span-5 p-5 rounded-xl bg-neutral-50 dark:bg-black/40 border border-[var(--border)] flex flex-col justify-between space-y-4">
         <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]" data-i18n="wpm_calc.res_score_label">Official Score</span>
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]" data-i18n="wpm_calc.res_score_label">Practice score</span>
           <div class="mt-2 flex items-baseline gap-2">
             <span id="res-net-wpm" class="text-4xl sm:text-5xl font-bold font-mono tracking-tight text-[var(--text-primary)]">
-              48
+              50
             </span>
             <span class="text-sm font-mono text-[#0072F5] font-semibold" data-i18n="wpm_calc.res_net_wpm">Net WPM</span>
           </div>
@@ -181,18 +181,18 @@ const faqs = [
     </div>
 
     <!-- Formula Summary Section -->
-    <div class="p-6 rounded-2xl border border-[var(--border)] bg-white dark:bg-[#111113] shadow-sm space-y-4">
+    <div class="p-6 rounded-2xl border border-[var(--border)] bg-white dark:bg-[var(--surface)] shadow-sm space-y-4">
       <h2 class="text-lg font-semibold text-[var(--text-primary)]">
         <span data-i18n="wpm_calc.how_to_heading">How to calculate WPM</span>
       </h2>
       <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-        <span data-i18n="wpm_calc.formula_summary">WPM = (Total Characters ÷ 5) ÷ Time in Minutes. Net WPM = ((Total Characters ÷ 5) − Uncorrected Errors) ÷ Time in Minutes. Full methodology, including consistency and the accuracy tax, is on our </span><a href="/how-we-measure/" class="text-[#0072F5] hover:underline" data-i18n="wpm_calc.how_we_measure_link">How We Measure page</a>.
+        <span data-i18n="wpm_calc.formula_summary">Net WPM = (Correct characters remaining ÷ 5) ÷ Minutes. See the full method on our </span><a href="/how-we-measure/" class="text-[#0072F5] hover:underline" data-i18n="wpm_calc.how_we_measure_link">How We Measure page</a>.
       </p>
 
       <div class="p-4 rounded-xl bg-neutral-50 dark:bg-black/40 border border-[var(--border)] space-y-1.5 text-xs">
         <span class="font-mono font-semibold text-[var(--text-primary)]" data-i18n="wpm_calc.worked_example_label">Worked Example (3-Minute Exam)</span>
         <p class="text-[var(--text-secondary)] leading-relaxed font-mono" data-i18n="wpm_calc.worked_example_body">
-          1,000 keystrokes in 3 minutes with 5 uncorrected errors → Gross WPM = (1,000 ÷ 5) ÷ 3 = 67 WPM. Subtracting 5 ÷ 3 ≈ 1.7 gives 65 Net WPM (99.5% accuracy, 333 CPM, 19,980 KPH).
+          1,000 characters in 3 minutes with 5 incorrect characters gives 995 correct characters. Gross speed is 67 WPM. Net speed is (995 ÷ 5) ÷ 3 ≈ 66 WPM at 99.5% accuracy and 20,000 KPH.
         </p>
       </div>
 
@@ -213,15 +213,15 @@ const faqs = [
 
     <!-- Related Links -->
     <nav aria-label="Typing test links" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <a href="/1-minute-typing-test/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[var(--border)] bg-white dark:bg-[#111113] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
+      <a href="/1-minute-typing-test/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[var(--border)] bg-white dark:bg-[var(--surface)] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[var(--link-hover)] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
         <Icon name="timer" class="w-4 h-4 shrink-0" />
         <span data-i18n="wpm_calc.link_1min">1-Minute Speed Test</span>
       </a>
-      <a href="/how-we-measure/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[var(--border)] bg-white dark:bg-[#111113] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
+      <a href="/how-we-measure/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[var(--border)] bg-white dark:bg-[var(--surface)] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[var(--link-hover)] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
         <Icon name="analytics" class="w-4 h-4 shrink-0" />
         <span data-i18n="wpm_calc.link_measure">How We Measure</span>
       </a>
-      <a href="/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[var(--border)] bg-white dark:bg-[#111113] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
+      <a href="/typing-test/" class="flex items-center gap-2 px-4 py-3 rounded-lg border border-[var(--border)] bg-white dark:bg-[var(--surface)] text-sm font-medium text-[var(--text-primary)] hover:border-[#0072F5] hover:text-[var(--link-hover)] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
         <Icon name="keyboard" class="w-4 h-4 shrink-0" />
         <span data-i18n="wpm_calc.link_home">Main Typing Test</span>
       </a>
@@ -233,6 +233,7 @@ const faqs = [
 </Layout>
 
 <script>
+  import { calculateMetrics } from '../utils/metrics';
   import { t, getLanguage, type SupportedLanguage } from '../i18n';
 
   (function() {
@@ -280,12 +281,11 @@ const faqs = [
         return;
       }
 
-      const grossWpm = Math.round((chars / 5) / totalMinutes);
-      const errorPenalty = errors / totalMinutes;
-      const netWpm = Math.max(0, Math.round(grossWpm - errorPenalty));
-      const accuracy = chars > 0 ? Math.max(0, Math.min(100, parseFloat((((chars - errors) / chars) * 100).toFixed(1)))) : 100;
+      const wrong = Math.min(chars, errors);
+      const { rawWpm: grossWpm, netWpm, accuracy } =
+        calculateMetrics(chars - wrong, wrong, totalMinutes * 60);
       const cpm = Math.round(chars / totalMinutes);
-      const kph = Math.round(cpm * 60);
+      const kph = Math.round(chars * 60 / totalMinutes);
 
       if (resNetWpm) resNetWpm.textContent = String(netWpm);
       if (resGrossWpm) resGrossWpm.textContent = `${grossWpm} WPM`;

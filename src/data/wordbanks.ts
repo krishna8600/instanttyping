@@ -1,4 +1,4 @@
-import quotesData from "./quotes.json";
+import quotesData from "./quotes.json" with { type: "json" };
 
 export interface QuoteItem {
   id?: string;
@@ -154,63 +154,63 @@ export const TOP_1000_WORDS: string[] = [
 export const NUMBERS_PUNCTUATION_WORDS: string[] = [
   // Prices & currency
   "$4.99", "$12.50", "$199.00", "$1,299.95", "$74.99",
-  "£49.99", "€129.00", "¥3,500", "€9.95", "£299.00",
+  "GBP49.99", "EUR129.00", "JPY3,500", "EUR9.95", "GBP299.00",
 
   // Percentages & statistics
   "98.6%", "3.14%", "72.5%", "0.001%", "100%",
   "42.7%", "99.99%", "17.3%", "50.0%", "66.7%",
 
   // Dates & years
-  "July 4, 1776", "March 14, 1879", "October 29, 1929",
-  "December 7, 1941", "August 6, 1945", "November 22, 1963",
-  "July 20, 1969", "April 15, 1912", "January 1, 2000",
-  "September 11, 2001",
+  "July", "4,", "1776", "March", "14,", "1879", "October", "29,", "1929",
+  "December", "7,", "1941", "August", "6,", "1945", "November", "22,", "1963",
+  "July", "20,", "1969", "April", "15,", "1912", "January", "1,", "2000",
+  "September", "11,", "2001",
 
   // Phone & address formats
-  "(212) 555-0192", "(800) 867-5309", "+44 20 7946 0958",
-  "+1 (415) 555-2671", "1-800-FLOWERS",
-  "221B Baker St.", "1600 Pennsylvania Ave.", "742 Evergreen Terrace",
-  "350 Fifth Avenue, NY 10118", "4 Privet Drive, Surrey",
+  "(212)", "555-0192", "(800)", "867-5309", "+44", "20", "7946", "0958",
+  "+1", "(415)", "555-2671", "1-800-FLOWERS",
+  "221B", "Baker", "St.", "1600", "Pennsylvania", "Ave.", "742", "Evergreen", "Terrace",
+  "350", "Fifth", "Avenue,", "NY", "10118", "4", "Privet", "Drive,", "Surrey",
 
   // Version numbers & software
-  "v3.11.0", "v1.0.0-alpha", "v2.4.1", "Node 22.12.0",
-  "Python 3.12.4", "TypeScript 5.5", "React 19.0", "macOS 15.3",
-  "Ubuntu 24.04 LTS", "HTTP/2.0",
+  "v3.11.0", "v1.0.0-alpha", "v2.4.1", "Node", "22.12.0",
+  "Python", "3.12.4", "TypeScript", "5.5", "React", "19.0", "macOS", "15.3",
+  "Ubuntu", "24.04", "LTS", "HTTP/2.0",
 
   // Scientific notation & measurements
-  "6.674×10⁻¹¹", "3×10⁸ m/s", "1.602×10⁻¹⁹ C",
-  "9.81 m/s²", "273.15 K", "6,022×10²³",
-  "1.989×10³⁰ kg", "384,400 km", "8.314 J/mol·K",
+  "6.674e-11", "3e8", "m/s", "1.602e-19", "C",
+  "9.81", "m/s2", "273.15", "K", "6,022e23",
+  "1.989e30", "kg", "384,400", "km", "8.314", "J/mol*K",
 
   // Fractions & ratios
   "3/4", "16:9", "5:3", "1:1,000", "22/7",
-  "3:2", "4/3", "640×480", "1920×1080", "2560×1440",
+  "3:2", "4/3", "640x480", "1920e80", "2560x1440",
 
   // Brackets, parens & quotes in context
-  "(see note 3)", "[source needed]", "{key: value}",
-  "<article>", "</section>", "[1984, p. 47]",
-  "(ibid.)", "[sic]", "(op. cit.)", "[emphasis added]",
+  "(see", "note", "3)", "[source", "needed]", "{key:", "value}",
+  "<article>", "</section>", "[1984,", "p.", "47]",
+  "(ibid.)", "[sic]", "(op.", "cit.)", "[emphasis", "added]",
 
   // Common punctuation patterns
-  "e.g.,", "i.e.,", "et al.", "etc.", "cf.",
-  "viz.", "ca. 1850", "c. 400 BCE", "fl. 1620–1640",
+  "e.g.,", "i.e.,", "et", "al.", "etc.", "cf.",
+  "viz.", "ca.", "1850", "c.", "400", "BCE", "fl.", "1620-1640",
 
   // Math & coding operators
-  "x += 1;", "y -= 0.5;", "n * (n - 1)", "f(x) = x²",
-  "sum = 0;", "i++", "arr[0]", "obj.key", "100 / 3",
-  "2 ** 10", "a && b", "x || y", "!flag",
+  "x", "+=", "1;", "y", "-=", "0.5;", "n", "*", "(n", "-", "1)", "f(x)", "=", "x2",
+  "sum", "=", "0;", "i++", "arr[0]", "obj.key", "100", "/", "3",
+  "2", "**", "10", "a", "&&", "b", "x", "||", "y", "!flag",
 
   // Weights, temperatures & distances
-  "98.6°F", "37°C", "−40°C", "212°F", "0 K",
-  "26.2 mi", "42.195 km", "100 m dash", "5,280 ft", "1,852 m",
+  "98.6F", "37C", "-40C", "212F", "0", "K",
+  "26.2", "mi", "42.195", "km", "100", "m", "dash", "5,280", "ft", "1,852", "m",
 
   // Time & durations
-  "9:41 AM", "11:59 PM", "00:00:00", "2h 37m", "45 min",
-  "3:28.47", "1h 4m 30s", "72 hrs", "48 hours", "7 days",
+  "9:41", "AM", "11:59", "PM", "00:00:00", "2h", "37m", "45", "min",
+  "3:28.47", "1h", "4m", "30s", "72", "hrs", "48", "hours", "7", "days",
 
   // ISBN, URLs & identifiers
-  "ISBN 978-0-06-112008-4", "DOI 10.1038/nature", "RFC 2616",
-  "ISSN 0028-0836", "PMID 12345678",
+  "ISBN", "978-0-06-112008-4", "DOI", "10.1038/nature", "RFC", "2616",
+  "ISSN", "0028-0836", "PMID", "12345678",
 
   // Common abbreviations with punctuation
   "Dr.", "Prof.", "Mr.", "Mrs.", "Jr.", "Sr.", "Inc.", "Ltd.", "Corp.",
@@ -686,6 +686,10 @@ export function getRandomWords(count: number, wordbank: string[] = TOP_200_WORDS
 }
 
 export const CODE_SNIPPETS: QuoteItem[] = [
+  { source: "SQL", text: "SELECT city, COUNT(*) AS visits FROM trips WHERE year >= 2020 GROUP BY city ORDER BY visits DESC LIMIT 10;" },
+  { source: "CSS", text: ".gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }" },
+  { source: "TypeScript", text: "const average = (values: number[]): number => values.length ? values.reduce((sum, n) => sum + n, 0) / values.length : 0;" },
+  { source: "Python", text: "names = sorted({name.strip().lower() for name in rows if name.strip()})" },
   {
     text: "const fetchUser = async (id: string) => { const res = await fetch(`/api/users/${id}`); return res.json(); };",
     source: "TypeScript Fetch"

@@ -1,0 +1,72 @@
+<button id="home-mascot" type="button" hidden aria-label="Move the mascot" data-i18n-aria-label="hero.mascot">
+  <img src="/images/mascot-roast.webp" width="80" height="80" alt="" draggable="false" />
+</button>
+<script>
+  const pet = document.querySelector<HTMLButtonElement>('#home-mascot')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function syncPet() {
+    try { pet.hidden = localStorage.getItem('it_mascot') === 'off'; }
+    catch { pet.hidden = false; }
+  }
+  syncPet();
+  window.addEventListener('pageshow', syncPet);
+  let timer = 0;
+  let x = 0, y = 0, startX = 0, startY = 0;
+  function rest() {
+    clearTimeout(timer);
+    x = y = 0;
+    pet.style.translate = '';
+  }
+  function wait() {
+    clearTimeout(timer);
+    timer = window.setTimeout(rest, 5000);
+  }
+  function move(dx:number, dy:number) {
+    const r = pet.getBoundingClientRect();
+    x += Math.max(6-r.left, Math.min(dx, innerWidth-r.right-6));
+    y += Math.max(6-r.top, Math.min(dy, innerHeight-r.bottom-6));
+    pet.style.translate = `${x}px ${y}px`;
+  }
+  pet.onpointerdown = e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    clearTimeout(timer);
+    const offset = getComputedStyle(pet).translate.split(' ');
+    x = parseFloat(offset[0]) || 0;
+    y = parseFloat(offset[1]) || 0;
+    pet.dataset.held = 'true';
+    pet.style.translate = `${x}px ${y}px`;
+    startX = e.clientX;
+    startY = e.clientY;
+    pet.setPointerCapture(e.pointerId);
+  };
+  pet.onpointermove = e => {
+    if (!pet.hasPointerCapture(e.pointerId)) return;
+    move(e.clientX-startX,e.clientY-startY);
+    startX = e.clientX;
+    startY = e.clientY;
+  };
+  pet.onlostpointercapture = () => {
+    delete pet.dataset.held;
+    wait();
+  };
+  pet.onkeydown = e => {
+    if (e.key === 'Escape') return rest();
+    if (!e.key.startsWith('Arrow')) return;
+    e.preventDefault();
+    move(e.key === 'ArrowRight' ? 30 : e.key === 'ArrowLeft' ? -30 : 0,
+         e.key === 'ArrowDown' ? 30 : e.key === 'ArrowUp' ? -30 : 0);
+    wait();
+  };
+  pet.onclick = () => {
+    if (!reduced.matches) pet.animate([{rotate:'0deg'},{rotate:'-14deg'},{rotate:'9deg'},{rotate:'0deg'}],380);
+    wait();
+  };
+  window.addEventListener('resize',rest);
+</script>
+<style>
+  #home-mascot {position:absolute;right:3%;bottom:5%;width:clamp(50px,6vw,80px);aspect-ratio:1;cursor:grab;touch-action:none;user-select:none;border-radius:50%;border:2px solid #85e4d6;background:#142435;box-shadow:0 8px 24px #08172536;z-index:4}
+  img {border-radius:inherit;pointer-events:none}
+  #home-mascot[data-held] {cursor:grabbing;scale:1.06}
+  @media(prefers-reduced-motion:no-preference){#home-mascot:not([data-held]){transition:translate .44s cubic-bezier(.2,.8,.28,1)}}
+  @media(max-width:580px){#home-mascot{bottom:8px;right:4px}}
+</style>

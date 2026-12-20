@@ -1,0 +1,306 @@
+/* A compact introduction and a live, perspective keyboard share the test viewport. */
+#typing-test-section .studio-intro {
+  text-align: center;
+  margin-bottom: clamp(14px, 2.8svh, 36px);
+  transition: opacity 200ms ease;
+}
+.studio-intro h1 {
+  color: var(--text-primary);
+  font-size: clamp(30px, 4.6svh, 58px);
+  line-height: 1.08;
+  font-weight: 650;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.studio-intro p {
+  color: var(--text-secondary);
+  font-size: clamp(14px, 2svh, 18px);
+  line-height: 1.4;
+  font-weight: 450;
+  margin-top: 8px;
+  text-wrap: balance;
+}
+#typing-test-section:has(#results-panel:not(.hidden)) .studio-intro,
+#typing-test-section:has(#results-panel:not(.hidden)) #engine-toolbar { display: none; }
+
+#typing-test-section #gk-root {
+  max-width: clamp(600px, 86svh, 840px);
+  margin: 0 auto;
+  perspective: 1100px;
+}
+#typing-test-section #gk-root > div:first-child { justify-content: center; }
+#typing-test-section #gk-instruction { min-height: 24px; }
+#typing-test-section #gk-keyboard {
+  margin-top: 4px;
+  padding: 12px !important;
+  background: linear-gradient(170deg, #eef0f3, #bfc3ca);
+  border: 1px solid #fff9;
+  border-radius: 18px;
+  box-shadow: inset 0 1px #fff8, 0 5px 0 #979da6, 0 18px 30px -9px #0005;
+  transform: rotateX(26deg) rotateZ(-3deg);
+  transform-origin: center 36%;
+  transition: transform .45s cubic-bezier(.22,.8,.3,1), opacity .25s;
+}
+html.dark #typing-test-section #gk-keyboard {
+  background: linear-gradient(155deg, #292b31, #0a0b0e 66%, #17191d);
+  border-color: #ffffff24;
+  box-shadow: inset 0 1px #ffffff17, 0 5px 0 #06070a, 0 6px 0 #ffffff26, 0 21px 38px -8px #000b;
+}
+#typing-test-section #gk-scaler-container { padding-bottom: 4px; }
+#typing-test-section #gk-board { gap: 5px; }
+#typing-test-section #gk-board > div { gap: 4px; }
+#typing-test-section #gk-board .gk-key { height: clamp(28px, 3.9svh, 42px); }
+#typing-test-section:has(.strict-run) #gk-root { display: none; }
+body.engine-running #typing-test-section #gk-keyboard { transform: none; }
+#typing-test-section:has(#gk-root) { padding-bottom: 48px; }
+@media (max-height: 840px) and (min-width: 800px) {
+  #main-content #typing-test-section { padding-top: 6px; }
+  #typing-test-section .studio-intro { margin-bottom: 14px; }
+  #typing-test-section .studio-intro h1 { font-size: clamp(28px, 4.3svh, 42px); }
+  #typing-test-section #typing-test-container #metrics-strip:not(.hidden) { padding-block: 9px; }
+  #typing-test-section #typing-test-container #typing-display { padding-block: 14px !important; }
+}
+@media (max-width: 740px) {
+  #typing-test-section .studio-intro { margin-bottom: 16px; }
+  #typing-test-section #gk-keyboard { transform: rotateX(12deg); padding: 7px !important; }
+  #typing-test-section #gk-root { max-width: 100%; }
+}
+@media (pointer: coarse) and (max-height: 590px) {
+  body.engine-running #typing-test-section #gk-root { display: none; }
+}
+
+/* Results. Keep the score and actions above the supporting detail. */
+#typing-test-container #results-panel:not(.hidden) {
+  --edge: color-mix(in srgb, currentColor 12%, transparent);
+  --accent: #005ecf;
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  padding-block: 12px 30px;
+}
+html.dark #typing-test-container #results-panel:not(.hidden) { --accent: #70baff; }
+#results-panel > * { grid-column: 1/-1; min-width: 0; margin: 0 !important; }
+#results-panel > .premium-card {
+  padding: clamp(16px, 2vw, 24px) !important;
+  border-radius: 20px;
+  border: 1px solid var(--edge);
+  box-shadow: inset 0 1px #ffffff1c, 0 8px 25px #0000000a;
+  background: #fffffff5;
+}
+html.dark #results-panel > .premium-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+.report-head,.report-actions,.report-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.report-head { order: -10; justify-content: space-between; padding: 0 4px 6px; }
+.report-heading h2 { font-size: clamp(30px,3vw,42px); letter-spacing: -.05em; font-weight: 600; line-height: 1.1; }
+#res-rank-title { background: #0072f51c; border: 1px solid #0072f542; border-radius: 999px; font-size: 12px; color: var(--accent); font-weight: 600; padding: 4px 11px; }
+#res-test-context { margin-top: 6px; font: 12px/1.5 var(--font-mono); opacity: .72; }
+.report-actions button { width: auto; border-radius: 99px; min-height: 42px; padding-inline: 18px; gap: 7px; }
+.report-actions #btn-modal-restart { color: white; background: #006be6; }
+.report-actions #btn-modal-restart:hover { background: #005ac7; }
+.report-actions #btn-open-certificate { background: #8882; border: 1px solid var(--edge); }
+#results-panel .report-scores { order: -9; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.report-score { text-align: center; padding: 4px 8px; }
+.report-score + .report-score { border-inline-start: 1px solid var(--edge); }
+.report-score > div[id] { font-size: clamp(32px, 3.65vw, 54px); font-weight: 550; line-height: 1.12; letter-spacing: -.06em; }
+.report-score #res-net-wpm { color: var(--accent); }
+.report-score > div:last-child { font-size: 11px; letter-spacing: 0; text-transform: none; }
+#results-panel .report-plot { order: -7; grid-column: 1; }
+#results-panel .report-plot > div:has(svg#timeline-chart-svg) { height: 164px; border: 0; background: none; padding: 0; }
+.report-plot div:has(> [data-i18n="results.chart_legend_instant"]) > span:first-child { background: var(--accent); }
+#results-panel .report-characters { grid-column: 2; order: -6; }
+#results-panel .report-characters > div { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.report-characters > div > div { border: 0; justify-content: center; min-height: 80px; }
+.report-characters > div > div span { font-size: 11px; }
+#results-panel #exam-verdict-card { order: -8; }
+#results-panel #coaching-diagnosis-section { order: -5; }
+#results-panel #run-replay-card { order: -4; }
+#results-panel #results-dock { order: -3; padding: 4px 0 10px; }
+#results-panel #res-progress-strip { padding-block: 14px !important; }
+#results-panel #personal-best-banner { display:none; }
+#results-panel #res-psych-nudge { justify-self: center; }
+#results-panel .report-score > div:last-child { color: color-mix(in srgb,currentColor 76%,transparent); }
+#results-panel .report-characters #res-error-chars { color: #ba2946; }
+html.dark #results-panel .report-characters #res-error-chars { color: #ff8093; }
+#results-panel #run-achievements:not(:empty) { display: flex; flex-wrap: wrap; gap: 8px; }
+#results-panel #run-achievements:empty { display: none; }
+#run-achievements span { font-size: 12px; border-radius: 16px; background: #8882; padding: 6px 12px; }
+@media(min-width: 800px) and (max-height: 800px) {
+  #typing-test-section #typing-display { font-size: clamp(25px, 3.6svh, 29px); }
+  #typing-test-section #gk-board .gk-key { height: clamp(22px, 3.3svh, 27px); }
+  #typing-test-section #gk-board { gap: 4px; }
+  #typing-test-section #gk-keyboard { margin-top: 0; padding: 8px !important; }
+  #typing-test-section #gk-root { max-width: 640px; }
+  #typing-test-section #typing-test-container #typing-display { padding-block: 12px !important; }
+  #typing-test-section #gk-instruction { min-height: 21px; }
+}
+@media (min-width: 1800px) and (min-height: 1100px) {
+  #main-content:has(#typing-test-section) { max-width: clamp(1150px, 62vw, 1520px); }
+  #main-content #typing-test-section { padding-top: clamp(80px, 10svh, 230px); }
+  #main-content #typing-test-section:has(#results-panel:not(.hidden)) { padding-top: 48px; }
+  #typing-test-section #typing-display { max-width: none; font-size: clamp(32px, 1.8vw, 44px); }
+  #typing-test-section #gk-root { max-width: clamp(820px, 44vw, 1040px); }
+  #typing-test-section #gk-board .gk-key { height: clamp(42px, 2.4vw, 56px); }
+  #typing-test-section #gk-board .gk-primary { font-size: 15px; }
+  #typing-test-section #gk-root { margin-top: 22px; }
+  #results-panel .report-plot > div:has(svg#timeline-chart-svg) { height: 210px; }
+}
+@media (max-width: 850px) {
+  #typing-test-container #results-panel:not(.hidden) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #results-panel .report-characters { grid-column: 1; }
+  #results-panel .report-characters > div { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  #results-panel .report-characters > div, #results-panel .report-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  .report-score:nth-child(3) { border: 0; }
+  .report-actions { gap: 6px; }
+  .report-actions button { padding-inline: 12px; font-size: 12px; }
+  #results-panel .report-plot > div:first-child { flex-wrap: wrap; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #typing-test-section #gk-keyboard, #typing-test-section .studio-intro { transition: none; transform: none; }
+}
+
+#welcome {min-height:calc(94svh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:42px 0}
+#welcome h1 {font-size:clamp(36px,5vw,76px)}
+.launch-test {display:inline-flex;align-items:center;gap:18px;background:#075fcf;color:white!important;font-weight:600;font-size:18px;padding:16px 30px;border-radius:99px;box-shadow:inset 0 1px #fff5,0 10px 32px #006fff38;transition:transform .2s}
+.launch-test:hover {transform:translateY(-2px)}
+/* One centered chevron for the mode, duration, count and preset menus. */
+#engine-toolbar :is(#phone-mode,#compact-time,#compact-count,#wordbank-select) {
+  appearance: none;
+  padding-right: 32px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23717b89' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-size: 16px 16px !important;
+  background-repeat: no-repeat !important;
+  background-position: right 9px center !important;
+}
+#engine-toolbar #phone-mode, html.dark #engine-toolbar :is(#compact-count,#compact-time,#wordbank-select) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23919ba9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+@media (min-width:881px) {
+  #typing-test-container #engine-toolbar #time-options:not(:has(.preset-custom-dur)) {flex:0 0 clamp(245px,26vw,320px)}
+  #time-options .seg {width:100%}
+  #time-options .seg.preset-custom-dur {min-width:245px}
+  #time-options .seg-opt {min-width:0}
+  #time-options .seg-opt span {padding-inline:0}
+  #engine-toolbar #mode-tab-container button {padding-inline:clamp(7px,calc(2vw - 10px),13px)}
+  #typing-test-container #engine-toolbar #wordbank-select-container {flex:0 0 clamp(120px,12vw,155px)}
+}
+#engine-toolbar .word-count-btn[aria-pressed="true"] {background:var(--text-primary);color:var(--bg)}
+#engine-toolbar .word-count-btn {transition:background-color .2s,color .2s,box-shadow .2s}
+@media(prefers-reduced-motion:reduce){
+#engine-toolbar .word-count-btn {transition:none}}
+
+#typing-test-section #engine-toolbar {border-radius:26px}
+#typing-test-section .mode-tab-btn {transition:color .18s,background-color .22s,transform .16s}
+@media(prefers-reduced-motion:reduce){.launch-test,#typing-test-section .mode-tab-btn {transition:none}}
+
+body .it-notify {border-radius:18px;padding:12px 16px}
+body .it-notify .it-notify-icon:is([data-icon="check"],[data-icon="copy"]) {background:#15ab7526;color:#09825a}
+html.dark body .it-notify .it-notify-icon:is([data-icon="check"],[data-icon="copy"]) {color:#53e7af}
+#engine-toolbar:has([data-mode-btn]:is([data-mode-btn="code"],[data-mode-btn="quote"],[data-mode-btn="classics"],[data-mode-btn="custom"])[aria-pressed="true"]) #wordbank-select-container {display:none}
+
+/* Shared mechanical keyboard */
+#welcome #gk-root {width:min(94%,80svh,780px);margin:clamp(32px,6svh,64px) auto;perspective:1100px}
+#welcome #gk-root > div:first-child, #welcome #gk-finger-zones {display:none}
+#welcome #gk-keyboard {transform:rotateX(32deg) rotateZ(-5deg);transition:transform .35s ease-out;padding:clamp(6px,1.6vw,16px)!important}
+#welcome #gk-board {gap:6px}
+#welcome .gk-key {height:clamp(36px,5svh,48px)}
+#welcome #gk-scaler-container {padding-bottom:6px}
+#gk-root #gk-keyboard {
+  position:relative;
+  background:radial-gradient(ellipse at var(--spot,32% 58%),#7af5de,#255573 45%,#182838 76%)!important;
+  border:2px solid #445266!important;border-radius:19px;
+  box-shadow:inset 0 0 0 7px #1b293a,0 5px #263748,0 10px #101725,0 11px #65efde,0 24px 34px -10px #04101f80!important;
+}
+#gk-root #gk-board .gk-key {
+  background:linear-gradient(155deg,#fbfcff,#bdcddc)!important;
+  color:#192739!important;border:0!important;font-weight:650;cursor:pointer;
+  box-shadow:inset 0 1px #fff8,inset 0 -2px #00162622,0 4px #647788,0 5px 3px #071221!important;
+}
+#gk-root #gk-board .gk-key:is(:first-child,:last-child), #gk-root #gk-board > div:last-child .gk-key {
+  background:linear-gradient(150deg,#47596f,#233143)!important;color:white!important;
+  box-shadow:inset 0 1px #fff4,0 4px #101b29!important;
+}
+#gk-root #gk-board > div .gk-key:is([data-code="Enter"],[data-code="Space"],[data-code="Backquote"]) {
+  background:linear-gradient(155deg,#8cf9e3,#39bbbe)!important;color:#092a35!important;
+}
+#gk-root #gk-board .gk-key:is(.gk-next,.gk-pressed,.gk-correct,:hover) {
+  background:#58ffdf!important;color:#062f35!important;box-shadow:0 0 0 2px #00665c,0 0 15px #25ffe9!important;
+}
+#gk-root #gk-board .gk-key.gk-pressed {transform:translateY(3px)}
+#gk-root #gk-board .gk-key.gk-wrong {background:#ff9884!important;color:#53130a!important}
+#typing-test-section #gk-keyboard {padding-bottom:clamp(52px,8svh,76px)!important}
+#gk-finger-zones {position:absolute;inset:10px 12px 0;pointer-events:none;mask-image:linear-gradient(black 74%,transparent 100%)}
+#gk-finger-zones svg {width:100%;height:100%;opacity:.69;filter:drop-shadow(4px 4px 5px #20180d66)}
+.digit path:first-child {fill:url(#skin)}
+.digit.gk-active-zone path:first-child {fill:url(#reach)}
+@media(prefers-reduced-motion:no-preference){
+  .digit path {transition:d 110ms ease-out}
+  .digit ellipse {transition:cx 110ms,cy 110ms}
+  #welcome .gk-key {animation:key-rise .55s backwards}
+  @keyframes key-rise {from {opacity:0;translate:0 -20px} 55% {filter:brightness(1.5)}}
+}
+.launch-test {background:#095d60;box-shadow:inset 0 1px #fff5,0 8px 24px #03393742}
+html.dark {--ink-caret:#70fce1}
+
+/* Account progress and practice surfaces */
+#btn-profile-chip {background:#152538;min-height:42px;box-shadow:0 5px 18px #06152b33}
+.level-orbit {display:block;width:18px;height:18px;border-radius:50%;background:conic-gradient(#72f6d9 var(--level-progress,0%),#849bb066 0);border:1px solid #a2ecd955;position:relative}
+.level-orbit::after {content:"";position:absolute;inset:3px;border-radius:50%;background:#152538}
+#profile-popover {background:#122234;max-height:calc(100svh - 98px);overflow:auto;max-width:calc(100vw - 20px);color:#f3faff}
+#popover-xp-bar,.profile-page .xpbar-fill {background:linear-gradient(90deg,#148d8c,#58e2c3)}
+.profile-page {margin-block:clamp(20px,5vh,70px);padding:clamp(6px,2vw,18px);font-variant-numeric:tabular-nums}
+html.dark .profile-page {color:#ecf6fa}
+.profile-page #profile-empty {max-width:430px;margin:auto;text-wrap:balance}
+.profile-avatar {border-radius:50%;margin:0 auto 22px;border:3px solid #62d8c6}
+.profile-page :is(.practice-link,#profile-empty a) {display:inline-flex;align-items:center;justify-content:center;border-radius:50px;min-height:46px;padding:10px 24px;background:#086664;color:white;font-weight:600}
+.profile-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.profile-page .practice-link {font-size:14px;padding-inline:18px;min-height:44px}
+.profile-page .profile-heading {padding:16px 20px;border-radius:22px}
+.profile-page #profile-empty {padding:44px 24px;border-radius:26px}
+.profile-page #profile-mascot-wrap {width:56px!important;height:56px!important}
+@media(max-width:640px){
+ .profile-page .profile-heading {justify-content:center}
+ .profile-page .profile-actions {justify-content:center;width:100%}
+ .profile-page h1 {font-size:24px}
+}
+#profile-content > div:first-child {gap:12px;flex-wrap:wrap;margin-bottom:20px}
+#profile-level-badge {background:#0e2329b8;color:#96ffe5;font-size:14px;display:inline-flex;gap:10px;align-items:center}
+#profile-level-badge::before {content:"";width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#132838 49%,transparent 52%),conic-gradient(#67f3d7 var(--level-progress),#405365 0)}
+.profile-page :is(.profile-heading,#profile-empty,section:not(.grid),.grid > .rounded-2xl) {
+  border:1px solid #ffffffa3;
+  background:linear-gradient(115deg,#ffffffc7,#ffffff88);
+  box-shadow:inset 0 1px #ffffff7a,0 6px 24px #132d3912;
+  backdrop-filter:blur(16px) saturate(125%);
+}
+html.dark .profile-page :is(.profile-heading,#profile-empty,section:not(.grid),.grid > .rounded-2xl) {
+  background:linear-gradient(115deg,#ffffff12,#06111457);
+  border-color:#ffffff26;
+  box-shadow:inset 0 1px #ffffff0b,0 6px 20px #0001;
+}
+html.dark .profile-page .practice-link {background:#98eddd;color:#062f35}
+.profile-page .text-neutral-500 {color:#506177}
+html.dark .profile-page .text-neutral-500 {color:#afc1d0}
+#typing-test-section #gk-key-label {color:#066964;background:#60e8d32b;border-color:#13a99888}
+html.dark #typing-test-section #gk-key-label {color:#81fbe0}
+#typing-test-section #gk-root {padding-inline:12px}
+@media(max-width:640px){
+  #btn-profile-chip {height:44px;gap:4px}
+  #profile-popover {position:fixed;top:68px;left:50%;translate:-50% 0;width:min(350px,94vw)}
+  .header-wrapper .pill-nav .brand {min-height:36px;gap:4px}
+  #welcome .welcome-copy p {max-width:32ch;margin:12px auto 0}
+}
+@media(max-width:380px){
+  #btn-profile-chip .level-orbit {display:none}
+  .header-wrapper .pill-nav .brand-text {font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#welcome #gk-keyboard {transition:none}}
+@media(min-width:769px){#settings-toggle-btn[aria-expanded="true"] {position:relative;z-index:51}}
+#gk-board.shift-on [data-code^="Shift"],#gk-board.caps-on [data-code="CapsLock"] {outline:2px solid #70ffe3}
+#engine-toolbar #settings-panel .settings-heading {order:-1;min-height:38px;font:600 17px var(--font-sans)}
+#close-settings {font-size:14px;color:#00685f;background:#83e6d642;min-height:44px;padding-inline:15px;border-radius:99px}
+html.dark #close-settings {color:#80f5db}
+#gk-toggle-label {min-height:44px}

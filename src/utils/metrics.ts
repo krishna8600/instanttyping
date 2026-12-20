@@ -22,6 +22,7 @@ export interface MetricSummary {
   incorrectChars: number;
   elapsedSeconds: number;
   consistency: number;
+  accuracyTax: number;
   percentileText: string;
   rankTitle: string;
 }
@@ -45,18 +46,24 @@ export function calculateInstantaneousWpm(charsInSlice: number, sliceDurationSec
   return Math.max(0, Math.min(wpm, 250));
 }
 
+export function accuracyTax(raw: number, net: number) {
+  return Math.max(0, raw - net);
+}
+
 export function calculateMetrics(
   correctChars: number,
   incorrectChars: number,
   elapsedSeconds: number,
-  wpmHistory: number[] = []
+  wpmHistory: number[] = [],
+  retainedCorrect = correctChars
 ): MetricSummary {
   const timeMinutes = Math.max(elapsedSeconds / 60, 0.001);
   const totalKeystrokes = correctChars + incorrectChars;
 
   // Standard international typing speed definition: 5 characters = 1 word
   const rawWpm = Math.round((totalKeystrokes / 5) / timeMinutes);
-  const netWpm = Math.max(0, Math.round((correctChars / 5) / timeMinutes));
+  const output = Math.max(0, Math.min(correctChars, retainedCorrect));
+  const netWpm = Math.max(0, Math.round((output / 5) / timeMinutes));
 
   const accuracy = totalKeystrokes > 0
     ? Math.min(100, Math.max(0, Math.round((correctChars / totalKeystrokes) * 1000) / 10))
@@ -85,6 +92,7 @@ export function calculateMetrics(
     incorrectChars,
     elapsedSeconds,
     consistency,
+    accuracyTax: accuracyTax(rawWpm, netWpm),
     percentileText,
     rankTitle
   };

@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import geistUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import monoUrl from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
+import CookieConsent from '../components/CookieConsent.astro';
 import Footer from '../components/Footer.astro';
 import MoonlitBackground from '../components/MoonlitBackground.astro';
 
@@ -21,24 +24,17 @@ const {
 } = Astro.props;
 
 const siteUrl = 'https://instanttyping.com';
-const canonicalUrl = `${siteUrl}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+const canonicalUrl = new URL(canonicalPath.replace(/\/+$/, "") + "/", siteUrl).href;
 const ogImage = `${siteUrl}/og-image.png`;
 ---
 
 <!doctype html>
 <html lang="en">
  <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B38EYQLM2V"></script>
-  <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-B38EYQLM2V');
-  </script>
   <script src="/smooth-caret.js" defer></script>
  <meta charset="utf-8" />
+ <link rel="preload" href={geistUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+ <link rel="preload" href={monoUrl} as="font" type="font/woff2" crossorigin="anonymous" />
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
  
  <!-- Primary Meta Tags -->
@@ -168,6 +164,7 @@ const ogImage = `${siteUrl}/og-image.png`;
   </main>
 
  <Footer />
+ <CookieConsent />
  </body>
 </html>
 

@@ -1,3 +1,4 @@
+import { accuracyTax } from '../utils/metrics.ts';
 /**
  * src/scripts/profile.ts
  * P1 localStorage-first profile system: Streaks with weekly freeze, XP level curve,
@@ -317,7 +318,7 @@ export function updateProfileAfterTest(input: CompletedTestInput): ProfileUpdate
   }
 
   // Accuracy tax tracking: accuracyTax = max(0, rawWpm - netWpm)
-  const currentAccuracyTax = Math.max(0, input.rawWpm - input.netWpm);
+  const currentAccuracyTax = accuracyTax(input.rawWpm, input.netWpm);
   const recentTaxes = profile.stats.recentAccuracyTaxes || [];
   let accuracyTaxImproved = false;
   if (recentTaxes.length >= 1) {
@@ -434,7 +435,7 @@ export function updateProfileAfterTest(input: CompletedTestInput): ProfileUpdate
   // 5. month-streak: 30-day streak
   checkUnlock('month-streak', profile.streak.current >= 30);
   // 6. sharp: Accuracy tax <= 5% on a 60s+ test
-  const accuracyTaxPercent = input.rawWpm > 0 ? ((input.rawWpm - input.netWpm) / input.rawWpm) * 100 : 0;
+  const accuracyTaxPercent = input.rawWpm > 0 ? (accuracyTax(input.rawWpm, input.netWpm) / input.rawWpm) * 100 : 0;
   checkUnlock('sharp', input.durationSeconds >= 60 && accuracyTaxPercent <= 5);
   // 7. speed-50: Net WPM >= 50
   checkUnlock('speed-50', input.netWpm >= 50);

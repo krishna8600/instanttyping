@@ -59,7 +59,7 @@ const faqs = [
 
     <!-- Live Telemetry Bar -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="p-3.5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] shadow-sm flex flex-col justify-between">
+      <div class="p-3.5 rounded-xl border border-[var(--border)] bg-white dark:bg-[var(--surface)] shadow-sm flex flex-col justify-between">
         <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]" data-i18n="kt.stat_tested">Keys Tested</span>
         <div class="flex items-baseline gap-2 mt-1">
           <span id="stat-tested-count" class="text-2xl font-semibold text-[var(--text-primary)]">0</span>
@@ -67,7 +67,7 @@ const faqs = [
         </div>
       </div>
 
-      <div class="p-3.5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] shadow-sm flex flex-col justify-between">
+      <div class="p-3.5 rounded-xl border border-[var(--border)] bg-white dark:bg-[var(--surface)] shadow-sm flex flex-col justify-between">
         <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]" data-i18n="kt.stat_down">Keys Down</span>
         <div class="flex items-baseline gap-2 mt-1">
           <span id="stat-active-keys" class="text-2xl font-semibold text-[var(--text-primary)]">0</span>
@@ -75,14 +75,14 @@ const faqs = [
         </div>
       </div>
 
-      <div class="p-3.5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] shadow-sm flex flex-col justify-between">
+      <div class="p-3.5 rounded-xl border border-[var(--border)] bg-white dark:bg-[var(--surface)] shadow-sm flex flex-col justify-between">
         <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]" data-i18n="kt.stat_last">Last Key Code</span>
         <div class="mt-1">
           <span id="stat-last-code" class="text-sm sm:text-base font-mono font-medium text-[var(--text-primary)] truncate block" data-i18n="kt.none">None</span>
         </div>
       </div>
 
-      <div class="p-3.5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] shadow-sm flex flex-col justify-between">
+      <div class="p-3.5 rounded-xl border border-[var(--border)] bg-white dark:bg-[var(--surface)] shadow-sm flex flex-col justify-between">
         <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]" data-i18n="kt.stat_actions">Actions</span>
         <div class="flex items-center gap-2 mt-1">
           <button
@@ -109,7 +109,7 @@ const faqs = [
     </div>
 
     <!-- On-Screen Keyboard Container -->
-    <div class="p-3 sm:p-5 rounded-2xl border border-[var(--border)] bg-white dark:bg-[#111113] shadow-sm space-y-4">
+    <div class="p-3 sm:p-5 rounded-2xl border border-[var(--border)] bg-white dark:bg-[var(--surface)] shadow-sm space-y-4">
       <div class="flex items-center justify-between text-xs text-[var(--text-secondary)] pb-2 border-b border-[var(--border)]">
         <div class="flex items-center gap-4">
           <span class="flex items-center gap-1.5 font-mono text-[11px]">
@@ -296,7 +296,7 @@ const faqs = [
 
     <!-- Diagnostic Information Cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div class="p-5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] space-y-2">
+      <div class="p-5 rounded-xl border border-[var(--border)] bg-white dark:bg-[var(--surface)] space-y-2">
         <h2 class="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
           <Icon name="check-circle" class="w-4 h-4 text-emerald-500" />
           <span data-i18n="kt.card1_title">Key Chatter Detection</span>
@@ -306,7 +306,7 @@ const faqs = [
         </p>
       </div>
 
-      <div class="p-5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] space-y-2">
+      <div class="p-5 rounded-xl border border-[var(--border)] bg-white dark:bg-[var(--surface)] space-y-2">
         <h2 class="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
           <Icon name="speed" class="w-4 h-4 text-[#0072F5]" />
           <span data-i18n="kt.card2_title">N-Key Rollover (NKRO)</span>
@@ -316,7 +316,7 @@ const faqs = [
         </p>
       </div>
 
-      <div class="p-5 rounded-xl border border-[var(--border)] bg-white dark:bg-[#111113] space-y-2">
+      <div class="p-5 rounded-xl border border-[var(--border)] bg-white dark:bg-[var(--surface)] space-y-2">
         <h2 class="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
           <Icon name="info" class="w-4 h-4 text-amber-500" />
           <span data-i18n="kt.card3_title">Dead Keys &amp; Accents</span>
