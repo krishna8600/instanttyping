@@ -421,14 +421,8 @@ const { preview = false } = Astro.props;
     pressedKeys.clear();
   }
 
-  function isEnglish(): boolean {
-    const sel = document.getElementById('wordbank-select') as HTMLSelectElement | null;
-    if (!sel) return true;
-    return !['es','fr','de','pt','it'].includes(sel.value);
-  }
-
   function shouldShow(): boolean {
-    return enabled && isEnglish();
+    return enabled;
   }
 
   let gkHideTimer: number | undefined;
@@ -454,15 +448,12 @@ const { preview = false } = Astro.props;
     if (!toggle || !toggleThumb || !fingerZones) return;
     toggle.setAttribute('aria-checked', enabled ? 'true' : 'false');
     toggleText?.classList.toggle('opacity-40', !enabled);
-    // User toggle controls visibility; language only affects guides
+    // User toggle controls visibility across all languages (including es/fr/de/pt/it)
     if (enabled) {
       setKeyboardVisible(true);
-      if (isEnglish()) {
-        fingerZones.classList.remove('opacity-0');
-      } else {
-        fingerZones.classList.add('opacity-0');
-      }
+      fingerZones.classList.remove('opacity-0');
       fitKeyboard();
+      positionHands();
       window.dispatchEvent(new Event("typing-guide-ready"));
     } else {
       setKeyboardVisible(false);
@@ -660,9 +651,8 @@ const { preview = false } = Astro.props;
     }
   });
 
-  // Wordbank change
+  // Wordbank change — keep keyboard and hands visible across all languages
   document.getElementById('wordbank-select')?.addEventListener('change', () => {
-    if (!isEnglish()) clearAll();
     applyToggleUI();
   });
 
