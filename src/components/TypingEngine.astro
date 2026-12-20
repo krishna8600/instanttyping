@@ -880,11 +880,16 @@ const {
     <div class="report-head">
       <div class="report-summary">
         <div class="report-heading">
+          <span id="dash-score" hidden aria-hidden="true" style="position:relative;flex:none;width:48px;height:48px">
+            <video muted playsinline preload="none" poster="/images/mascot-roast.webp" style="width:100%;height:100%;border-radius:50%;object-fit:cover"></video>
+            <span style="position:absolute;bottom:-4px;right:-6px;font-size:20px"></span>
+          </span>
           <h2 data-i18n="results.title">Results</h2>
           <span id="res-rank-title"></span>
           <span id="res-band" hidden></span>
         </div>
         <div id="res-test-context"></div>
+        <a id="compare-run" href="/wpm-percentile/" class="inline-flex items-center gap-2 py-2 text-sm font-semibold hover:underline"><span data-i18n="tools.compare">Compare your speed</span> →</a>
         <div id="res-quote-attribution" class="hidden text-xs italic"></div>
       </div>
       <div class="report-actions">
@@ -935,7 +940,8 @@ const {
     <!-- Roast Mascot Card -->
     <div id="roast-card" class="premium-card flex flex-col sm:flex-row items-center gap-6 hidden">
       <div class="relative w-[120px] h-[120px] shrink-0 rounded-2xl overflow-hidden bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm flex items-center justify-center">
-        <img id="roast-img" class="absolute inset-0 w-full h-full object-cover" src="/images/mascot-roast.webp" alt="Roast Mascot" />
+        <img id="roast-img" class="absolute inset-0 w-full h-full object-cover" src="/images/mascot-roast.webp" alt="" />
+        <video id="roast-video" muted playsinline preload="none" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover hidden" src="/videos/mascot-roast.mp4"></video>
       </div>
       <div class="flex-1 space-y-2 text-center sm:text-left">
         <h3 class="text-sm font-semibold uppercase tracking-wider text-[#FF453A]" data-i18n="results.roast_title">Roast Mode</h3>
@@ -3031,6 +3037,10 @@ const {
       bandEl.textContent = locRank;
       rankEl.textContent = locRank;
 
+      let bestRun = psych?.isNewPb ?? false;
+      const comparison = document.querySelector<HTMLAnchorElement>("#compare-run")!;
+      comparison.hidden = summary.netWpm <= 0;
+      comparison.href = "/wpm-percentile/?wpm=" + summary.netWpm;
       const resNetWpmEl = document.getElementById("res-net-wpm")!;
       countUp(resNetWpmEl, summary.netWpm, { duration: 800 });
       const resAccuracyEl = document.getElementById("res-accuracy")!;
@@ -3074,7 +3084,8 @@ const {
         const modePb = recordModePb(pbKey, summary.netWpm, summary.totalKeystrokes);
         const nudge = document.getElementById("res-psych-nudge");
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (psych.isNewPb || modePb.isNewPb) {
+        bestRun ||= modePb.isNewPb;
+        if (bestRun) {
           if (nudge) nudge.classList.remove("hidden");
           if (nudge) nudge.innerHTML = `<span class="inline-flex items-center px-3 py-1 rounded-full bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#1D1D1F] text-xs font-bold">${t("results.new_best")}</span>`;
           if (!reduceMotion) {
@@ -3103,6 +3114,29 @@ const {
 
       // Keep the chart readable even when multiple badges unlock together.
       document.getElementById("run-achievements")!.replaceChildren();
+      const dash = document.getElementById('dash-score')!;
+      const clip = dash.querySelector('video')!;
+      const levelUp = lastProfileResult && lastProfileResult.levelAfter > lastProfileResult.levelBefore;
+      const badge = levelUp ? '🏆' : bestRun ? '🎉' : summary.accuracy >= 98 ? '👍' : '';
+      dash.querySelector('span')!.textContent = badge;
+      try {
+        dash.hidden = localStorage.getItem('it_mascot') === 'off';
+        sessionStorage.setItem('dash-badge',dash.hidden ? '' : badge);
+      } catch { dash.hidden = true; }
+      clip.pause();
+      if (!dash.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        clip.src = '/videos/mascot-roast.mp4';
+        clip.muted = true;
+        clip.play().catch(()=>{});
+        if (bestRun || levelUp) {
+          for (let i=0;i<12;i++) {
+            const piece = document.createElement('i');
+            piece.style.cssText='position:absolute;left:50%;top:50%;width:4px;height:7px;pointer-events:none;background:' + ['#48d9bf','#ffb954','#81baff'][i%3];
+            dash.append(piece);
+            piece.animate([{transform:'scale(0)'},{opacity:1,offset:.4},{transform:'rotate('+i*30+'deg) translateY(-58px)',opacity:0}],650).onfinish=()=>piece.remove();
+          }
+        }
+      }
       if (lastProfileResult) {
         if (lastProfileResult.newAchievements && lastProfileResult.newAchievements.length > 0) {
           lastProfileResult.newAchievements.forEach(ach => {
@@ -3158,14 +3192,16 @@ const {
         const roastLine = t(currentRoastKey, lang);
         roastText.textContent = "\u201C" + roastLine + "\u201D";
         roastCard.classList.remove("hidden");
-        // Fall back to the static mascot image if the roast video fails
         if (roastVideo && roastImg) {
-          const useImage = () => {
-            roastVideo.classList.add("hidden");
-            roastImg.classList.remove("hidden");
-          };
-          roastVideo.addEventListener("error", useImage, { once: true });
-          if (roastVideo.networkState === 3) useImage(); // NETWORK_NO_SOURCE
+          roastImg.parentElement!.classList.toggle('hidden',dash.hidden);
+          roastVideo.classList.add('hidden');
+          if (!dash.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            roastVideo.currentTime = 0;
+            roastVideo.muted = true;
+            roastVideo.play().then(() => {
+              if (!roastVideo.paused) roastVideo.classList.remove('hidden');
+            }).catch(() => {});
+          }
         }
       })();
 
@@ -5290,17 +5326,17 @@ const {
         if (d.correct === false) setMood('m-shock', 1200);
         else tap();
       });
-      // Fallback: direct keydown listener (in case typing events don't fire)
-      document.addEventListener('keydown', function(e) {
-        if (e.key && e.key.length === 1) tap();
-      });
       window.addEventListener('typing-start', function(){ setMood('m-typing'); });
       window.addEventListener('typing-stop', function(){
-        var roastCard = document.getElementById('roast-card');
-        if (roastCard && !roastCard.classList.contains('hidden')) setMood('m-roast', 3000);
-        else setMood('m-slow');
+        if (idleTimer) clearTimeout(idleTimer);
+        if (moodTimer) clearTimeout(moodTimer);
+        current = '';
+        document.querySelector<HTMLVideoElement>('#mascot-video')?.pause();
       });
-      window.addEventListener('typing-reset', function(){ setMood('m-slow'); });
+      window.addEventListener('typing-reset', function(){
+        document.querySelectorAll<HTMLVideoElement>('#dash-score video,#roast-video').forEach(clip=>clip.pause());
+        setMood('m-slow');
+      });
 
       // Settings toggle
       var mascotSelect = document.getElementById('mascot-mode-select') as HTMLSelectElement | null;

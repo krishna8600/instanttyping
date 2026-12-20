@@ -18,8 +18,9 @@ const description = 'Track your typing progress: level, XP, daily streaks and ac
       <div class="profile-heading flex items-center justify-between">
         <div style="display:flex;align-items:center;gap:16px;">
 
-<div id="profile-mascot-wrap" style="width:72px;height:72px;border-radius:50%;overflow:hidden;flex-shrink:0;">
-  <video id="profile-mascot-video" src="/videos/mascot-sleepy.mp4" muted loop playsinline poster="/images/mascot-roast.webp" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;"></video>
+<div id="profile-mascot-wrap" style="width:72px;height:72px;border-radius:50%;position:relative;flex-shrink:0;">
+  <span id="profile-badge" aria-hidden="true" style="position:absolute;bottom:-4px;right:-3px;font-size:24px"></span>
+  <video preload="none" id="profile-mascot-video" src="/videos/mascot-sleepy.mp4" muted loop playsinline poster="/images/mascot-roast.webp" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;"></video>
 </div>
 <h1 class="text-3xl font-bold" data-i18n="profile.heading">Your Profile</h1>
 </div>
@@ -130,14 +131,25 @@ const description = 'Track your typing progress: level, XP, daily streaks and ac
 
         if (!p || !(p.stats && p.stats.testsCompleted > 0)) {
           contentEl?.classList.add('hidden');
+          try {
+            document.querySelector<HTMLImageElement>('.profile-avatar')!.hidden = localStorage.getItem('it_mascot') === 'off';
+          } catch { /* Storage unavailable */ }
           emptyEl?.classList.remove('hidden');
           return;
         }
         emptyEl?.classList.add('hidden');
         contentEl?.classList.remove('hidden');
 
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-          document.querySelector<HTMLVideoElement>('#profile-mascot-video')?.play().catch(() => {});
+        try {
+          const clip = document.querySelector<HTMLVideoElement>('#profile-mascot-video')!;
+          const badge = sessionStorage.getItem('dash-badge') || '';
+          clip.parentElement!.hidden = localStorage.getItem('it_mascot') === 'off';
+          document.getElementById('profile-badge')!.textContent = badge;
+          if (!clip.parentElement!.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            if (badge) clip.src = '/videos/mascot-roast.mp4';
+            clip.play().catch(() => {});
+          }
+        } catch { /* Storage unavailable */ }
         var xp = p.xp || 0;
         const {level, nextLevelThreshold: next, progressPercent: pct} = getXpProgressForLevel(xp);
 

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ToolShelf from '../components/ToolShelf.astro';
 import HomeMascot from '../components/HomeMascot.astro';
 import GuidedKeyboard from '../components/GuidedKeyboard.astro';
 import FAQ from '../components/FAQ.astro';
@@ -123,6 +124,8 @@ const faqs = [
           location.replace("/typing-test/?mode=quote");
       </script>
     </section>
+
+  <ToolShelf />
 
   <!-- Quote of the Day Card -->
   <DailyQuoteCard />

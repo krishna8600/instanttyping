@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { shareLabel } from '../utils/percentile';
+---
+<Layout title="WPM Percentile Calculator | How Fast Do You Type?" description="Compare your typing speed with a model based on 168,960 typing study participants. Estimate your WPM percentile and try a one-minute typing test." canonicalPath="/wpm-percentile">
+  <section class="comparison">
+    <h1 data-i18n="tools.percentile">WPM Percentile</h1>
+    <div class="reading">
+      <label><span data-i18n="tools.speed">Your typing speed</span>
+        <span class="field"><input type="number" inputmode="decimal" min="1" step="any" value="60" id="speed" /> WPM</span>
+      </label>
+      <div><span data-i18n="tools.share">Estimated share below your speed</span>
+        <output for="speed" id="share">{shareLabel(60)}</output>
+      </div>
+    </div>
+    <div class="track" aria-hidden="true"><div id="fill"></div></div>
+    <div class="scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+    <div class="examples">{[30,50,80,100,135].map(n=><button type="button" data-example={n}>{n} WPM</button>)}</div>
+    <p data-i18n="tools.model">This estimate uses a skew-normal model fitted to a 2018 study of 168,960 volunteers. It is not a worldwide ranking. Extreme speeds are less certain.</p>
+    <a href="https://userinterfaces.aalto.fi/136Mkeystrokes/">Dhakal et al. · CHI 2018 ↗</a>
+    <div class="actions">
+      <a href="/1-minute-typing-test/" data-i18n="page_1min.h1">1 Minute Typing Test</a>
+      <a href="/wpm-calculator/" data-i18n="wpm_calc.title">WPM Calculator</a>
+    </div>
+  </section>
+</Layout>
+<script>
+  import {estimatedShare,shareLabel} from '../utils/percentile';
+  const speed = document.querySelector<HTMLInputElement>('#speed')!;
+  const output = document.querySelector<HTMLOutputElement>('#share')!;
+  const value = Number(new URLSearchParams(location.search).get('wpm'));
+  if (Number.isFinite(value) && value > 0) speed.value = String(value);
+  function refresh(){
+    const n = speed.valueAsNumber;
+    output.value = n>0 ? shareLabel(n) : '—';
+    document.getElementById('fill')!.style.width = estimatedShare(n)+'%';
+  }
+  speed.addEventListener('input',refresh);
+  document.querySelectorAll<HTMLButtonElement>('[data-example]').forEach(btn=>btn.onclick=()=>{
+    speed.value=btn.dataset.example!;
+    refresh();
+  });
+  refresh();
+</script>
+<style>
+.comparison {margin:clamp(16px,6vh,70px) auto;max-width:780px;padding:clamp(20px,4vw,48px);background:#ffffffe0;border:1px solid #fff8;backdrop-filter:blur(22px);border-radius:26px;box-shadow:0 16px 45px #122b3b14}
+:global(html.dark) .comparison {background:#10232ac9;border-color:#ffffff26}
+h1 {font-size:clamp(30px,4vw,52px);letter-spacing:-.05em;line-height:1.12;font-weight:650;text-wrap:balance}
+.reading,.actions,.examples,.scale {display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.reading {margin:32px 0 20px;justify-content:space-between;font-size:15px}
+.field,output {display:flex;align-items:center;gap:10px;height:74px;font:600 16px var(--font-mono)}
+input,output {font-size:clamp(30px,4.3vw,48px);letter-spacing:-.05em}
+input {width:4.6em;max-width:52vw;background:#86b8ba20;border:1px solid #81939966;border-radius:14px;padding:4px 10px}
+output,a {color:#076961}
+:global(html.dark) :is(output,a) {color:#86f3d9}
+.track,#fill {height:10px;border-radius:12px;background:#69899a44}
+#fill {background:linear-gradient(90deg,#138781,#55d9bd)}
+.scale {justify-content:space-between;font:12px var(--font-mono);margin-top:7px}
+.examples {gap:8px;margin:22px 0}
+button,.actions a {display:inline-flex;align-items:center;border-radius:30px;padding:10px 15px;min-height:44px;font-weight:600;font-size:14px;background:#789daa20}
+button:hover {background:#4bc9b544}
+p {line-height:1.65;font-size:15px;margin-bottom:6px}
+.actions {margin-top:28px}
+.actions a:first-child {background:#086664;color:white}
+@media(prefers-reduced-motion:no-preference){#fill{transition:width .24s ease-out}}
+</style>

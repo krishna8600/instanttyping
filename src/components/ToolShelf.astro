@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+const links = [
+  ['/typing-test/', 'nav.test', 'Typing Test', 'keyboard'],
+  ['/wpm-calculator/', 'wpm_calc.title', 'WPM Calculator', 'calculate'],
+  ['/1-minute-typing-test/', 'page_1min.h1', '1 Minute Typing Test', 'timer'],
+  ['/wpm-percentile/', 'tools.percentile', 'WPM Percentile', 'analytics'],
+  ['/numbers-punctuation-typing-test/', 'nav.numbers', 'Numbers & Symbols', 'numbers'],
+];
+---
+<nav class="tool-shelf" aria-label="Typing tools" data-i18n-aria-label="tools.label">
+  {links.map(([href,key,label,icon]) => (
+    <a href={href}>
+      <span class="mark" aria-hidden="true">
+        {icon==='calculate' ? '±' : icon==='numbers' ? '#' : <Icon name={icon} class="w-5 h-5"/>}
+      </span>
+      <span data-i18n={key}>{label}</span>
+    </a>
+  ))}
+</nav>
+<style>
+.tool-shelf {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:9px;border-radius:24px;background:#ffffff98;border:1px solid #fff9;backdrop-filter:blur(20px);margin:0 auto 26px;box-shadow:0 12px 34px #011b2312}
+:global(html.dark) .tool-shelf {background:#0c1b21aa;border-color:#ffffff24}
+a {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:94px;padding:10px;border-radius:16px;text-align:center;font-weight:580;font-size:14px;line-height:1.32;color:var(--text-primary);overflow-wrap:anywhere}
+.mark {display:grid;place-items:center;color:#076b65;font:600 24px/1 var(--font-mono);height:26px}
+:global(html.dark) .mark {color:#85ebd8}
+a:hover,a:focus-visible {background:#44cfb529}
+@media(max-width:760px){.tool-shelf{grid-template-columns:1fr 1fr;gap:4px}a{font-size:13px;min-height:82px}a:last-child{grid-column:1/-1;min-height:48px;flex-direction:row}}
+</style>

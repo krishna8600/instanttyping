@@ -26,7 +26,7 @@ const faqs = [
 ---
 
 <Layout
-  title="WPM Calculator | Words Per Minute & Accuracy Formula"
+  title="WPM Calculator – Calculate Words Per Minute, Accuracy & CPM"
   description="Calculate your Words Per Minute (WPM) and typing accuracy online. Input characters and time taken to calculate gross WPM, net WPM, and see the scoring formula."
   canonicalPath="/wpm-calculator"
 >
@@ -170,6 +170,10 @@ const faqs = [
           </div>
         </div>
 
+        <a id="compare-speed" href="/wpm-percentile/" class="flex justify-between items-center gap-3 py-3 font-medium">
+          <span data-i18n="tools.share">Estimated share below your speed</span>
+          <span id="comparison-value"></span>
+        </a>
         <a
           href="/1-minute-typing-test"
           class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg)] text-xs font-medium hover:opacity-90 transition-opacity text-center"
@@ -233,6 +237,7 @@ const faqs = [
 </Layout>
 
 <script>
+  import { shareLabel } from '../utils/percentile';
   import { calculateMetrics } from '../utils/metrics';
   import { t, getLanguage, type SupportedLanguage } from '../i18n';
 
@@ -248,6 +253,12 @@ const faqs = [
     const resCpm = document.getElementById('res-cpm');
     const resKph = document.getElementById('res-kph');
     const resRank = document.getElementById('res-rank-badge');
+
+    function compare(wpm:number) {
+      const link = document.querySelector<HTMLAnchorElement>('#compare-speed')!;
+      link.href = wpm > 0 ? '/wpm-percentile/?wpm=' + wpm : '/wpm-percentile/';
+      document.getElementById('comparison-value')!.textContent = wpm > 0 ? shareLabel(wpm) + ' →' : '→';
+    }
 
     function getRankKey(netWpm: number): string {
       if (netWpm < 30) return 'wpm_calc.rank_beginner';
@@ -270,9 +281,10 @@ const faqs = [
       if (totalMinutes <= 0 || chars <= 0) {
         if (resNetWpm) resNetWpm.textContent = '0';
         if (resGrossWpm) resGrossWpm.textContent = '0 WPM';
-        if (resAccuracy) resAccuracy.textContent = '100%';
+        if (resAccuracy) resAccuracy.textContent = '—';
         if (resCpm) resCpm.textContent = '0 CPM';
         if (resKph) resKph.textContent = '0 KPH';
+        compare(0);
         const rankKey = getRankKey(0);
         if (resRank) {
           resRank.setAttribute('data-i18n', rankKey);
@@ -292,6 +304,7 @@ const faqs = [
       if (resAccuracy) resAccuracy.textContent = `${accuracy}%`;
       if (resCpm) resCpm.textContent = `${cpm.toLocaleString()} CPM`;
       if (resKph) resKph.textContent = `${kph.toLocaleString()} KPH`;
+      compare(netWpm);
       const rankKey = getRankKey(netWpm);
       if (resRank) {
         resRank.setAttribute('data-i18n', rankKey);
