@@ -515,12 +515,30 @@ const { preview = false } = Astro.props;
     }
   }
 
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function playPreviewKey(key: HTMLElement, code: string) {
+    playKeyStrokeSound(code, code === 'Space');
+    if (reducedMotion.matches) return;
+    // A short pulse crosses the nearest caps without moving their legends.
+    for (const neighbor of [key.previousElementSibling, key.nextElementSibling]) {
+      neighbor?.animate([
+        {filter:'brightness(1)'},
+        {filter:'brightness(1.16) drop-shadow(0 0 5px #58ffdf)'},
+        {filter:'brightness(1)'}
+      ], {duration:320, easing:'ease-out'});
+    }
+  }
+
   // ── Physical key press-light — instant, no repeat, pre-cached Map ─────────
   window.addEventListener('keydown', (e: KeyboardEvent) => {
     if (e.repeat) return; // first frame only
     const el = keyMap.get(e.code);
     if (!el) return;
-    if (preview) playKeyStrokeSound(e.key, e.code === 'Space');
+    if (preview) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLInputElement ||
+          e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
+      playPreviewKey(el, e.code === 'Space' ? 'Space' : e.key);
+    }
     pressedKeys.add(e.code);
     el.classList.add('gk-pressed');
   });
@@ -560,7 +578,7 @@ const { preview = false } = Astro.props;
     pointerActiveCode = keyEl.getAttribute('data-code');
     e.preventDefault();
     const code = pointerActiveCode ?? '';
-    if (preview) playKeyStrokeSound(code, code === 'Space');
+    if (preview) playPreviewKey(keyEl, code.replace(/^Key/, ''));
     else window.dispatchEvent(new CustomEvent('guide-press', {detail:code}));
   });
 
@@ -648,9 +666,9 @@ const { preview = false } = Astro.props;
     applyToggleUI();
   });
 
-  if (preview && keyboardEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (preview && keyboardEl) {
     keyboardEl.onpointermove = e => {
-      if (e.pointerType === 'touch') return;
+      if (reducedMotion.matches || e.pointerType === 'touch') return;
       const box = keyboardEl.getBoundingClientRect();
       const x = (e.clientX-box.left)/box.width;
       const y = (e.clientY-box.top)/box.height;
@@ -658,7 +676,7 @@ const { preview = false } = Astro.props;
       keyboardEl.style.transform = `rotateX(${39-y*14}deg) rotateY(${x*10-5}deg) rotateZ(-5deg)`;
     };
     keyboardEl.onpointerleave = () => keyboardEl.style.removeProperty('transform');
-    keyMap.forEach((key,code) => key.style.animationDelay = (key.offsetLeft / 2 + key.offsetTop / 3) + 'ms');
+
   }
 
   // ── Scale-to-fit responsiveness observer ──────────────────────────────────

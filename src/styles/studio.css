@@ -164,7 +164,27 @@ html.dark #results-panel .report-characters #res-error-chars { color: #ff8093; }
 }
 
 #welcome {min-height:calc(94svh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:42px 0}
-#welcome h1 {font-size:clamp(36px,5vw,76px)}
+#welcome h1 {font-size:clamp(40px,min(6.4vw,9svh),92px);line-height:1.04}
+#welcome .test-label {display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:16px;font:650 12px/1.45 var(--font-sans);text-transform:uppercase;letter-spacing:.14em;color:#095d60}
+#welcome .test-label::before,#welcome .test-label::after {content:"";width:30px;height:1px;background:currentColor;opacity:.5}
+html.dark #welcome .test-label {color:#91edda}
+#welcome .test-headline {display:block;text-wrap:balance;letter-spacing:-.06em}
+#welcome .welcome-copy {max-width:100%;position:relative}
+#welcome .welcome-copy p {margin-top:14px;line-height:1.55}
+#welcome #gk-root::before {content:"";position:absolute;inset:-36% -3%;background:radial-gradient(ellipse,#3fdfc745,transparent 68%);pointer-events:none}
+html.dark #welcome .launch-test {background:linear-gradient(155deg,#a2ffe8,#61dbce);color:#092a35!important;box-shadow:inset 0 1px #fff8,0 8px 32px #3affd532}
+#welcome .launch-test span[aria-hidden] {font-size:24px;line-height:1}
+@media(max-width:600px){
+  #welcome .test-label {font-size:10px;letter-spacing:.09em;gap:6px}
+  #welcome h1 {font-size:clamp(34px,10vw,48px);overflow-wrap:anywhere}
+  #welcome .welcome-copy p {font-size:15px}
+  #welcome .launch-test {padding:14px 24px;font-size:17px}
+}
+@media(max-height:700px){
+  #welcome {padding:14px 0 24px}
+  #welcome .test-label {margin-bottom:8px}
+  #welcome .welcome-copy p {margin-top:8px}
+}
 .launch-test {display:inline-flex;align-items:center;gap:18px;background:#075fcf;color:white!important;font-weight:600;font-size:18px;padding:16px 30px;border-radius:99px;box-shadow:inset 0 1px #fff5,0 10px 32px #006fff38;transition:transform .2s}
 .launch-test:hover {transform:translateY(-2px)}
 /* One centered chevron for the mode, duration, count and preset menus. */
@@ -203,7 +223,7 @@ html.dark body .it-notify .it-notify-icon:is([data-icon="check"],[data-icon="cop
 #engine-toolbar:has([data-mode-btn]:is([data-mode-btn="code"],[data-mode-btn="quote"],[data-mode-btn="classics"],[data-mode-btn="custom"])[aria-pressed="true"]) #wordbank-select-container {display:none}
 
 /* Shared mechanical keyboard */
-#welcome #gk-root {width:min(94%,80svh,780px);margin:clamp(32px,6svh,64px) auto;perspective:1100px}
+#welcome #gk-root {position:relative;width:min(94%,84svh,810px);margin:clamp(26px,5svh,58px) auto;perspective:1100px}
 #welcome #gk-root > div:first-child, #welcome #gk-finger-zones {display:none}
 #welcome #gk-keyboard {transform:rotateX(32deg) rotateZ(-5deg);transition:transform .35s ease-out;padding:clamp(6px,1.6vw,16px)!important}
 #welcome #gk-board {gap:6px}
@@ -240,8 +260,24 @@ html.dark body .it-notify .it-notify-icon:is([data-icon="check"],[data-icon="cop
 @media(prefers-reduced-motion:no-preference){
   .digit path {transition:d 110ms ease-out}
   .digit ellipse {transition:cx 110ms,cy 110ms}
-  #welcome .gk-key {animation:key-rise .55s backwards}
-  @keyframes key-rise {from {opacity:0;translate:0 -20px} 55% {filter:brightness(1.5)}}
+  #welcome .welcome-copy {animation:copy-in .48s ease-out backwards}
+  #welcome #gk-root {animation:deck-in .76s cubic-bezier(.2,.75,.2,1) backwards}
+  #welcome .gk-key {animation:key-rise .54s cubic-bezier(.22,.7,.24,1) backwards}
+  #welcome .gk-key:nth-child(n+3) {animation-delay:60ms}
+  #welcome .gk-key:nth-child(n+5) {animation-delay:120ms}
+  #welcome .gk-key:nth-child(n+7) {animation-delay:180ms}
+  #welcome .gk-key:nth-child(n+9) {animation-delay:240ms}
+  #welcome .gk-key:nth-child(n+11) {animation-delay:300ms}
+  #welcome .gk-key:nth-child(n+13) {animation-delay:360ms}
+  #welcome .launch-test span[aria-hidden] {transition:translate .2s}
+  #welcome .launch-test:hover span[aria-hidden] {translate:4px 0}
+  @keyframes copy-in {from {opacity:0;translate:0 9px}}
+  @keyframes deck-in {from {opacity:0;translate:0 24px;scale:.92;rotate:3deg}}
+  @keyframes key-rise {
+    from {opacity:0;translate:0 -26px}
+    64% {translate:0 2px;filter:brightness(1.35)}
+    to {opacity:1;translate:0 0}
+  }
 }
 .launch-test {background:#095d60;box-shadow:inset 0 1px #fff5,0 8px 24px #03393742}
 html.dark {--ink-caret:#70fce1}
