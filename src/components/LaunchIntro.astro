@@ -1,0 +1,376 @@
+---
+// Homepage launch splash intro — starts `hidden` in HTML so CSS/JS failures
+// and crawlers never see a blocking overlay. Runs synchronously before paint.
+---
+
+<div
+  id="site-intro"
+  class="site-intro"
+  hidden
+  aria-hidden="true"
+>
+  <div class="site-intro-glow" aria-hidden="true"></div>
+
+  <div class="site-intro-stage">
+    <div class="site-intro-logo-wrap">
+      <span class="site-intro-ring" aria-hidden="true"></span>
+      <img
+        src="/favicon.svg"
+        alt=""
+        width="56"
+        height="56"
+        class="site-intro-logo"
+        decoding="sync"
+      />
+    </div>
+
+    <div class="site-intro-wordmark" aria-hidden="true">
+      <span class="site-intro-type">
+        <span class="site-intro-brand-primary">Instant</span>
+        <span class="site-intro-brand-secondary">Typing</span>
+      </span>
+      <span class="site-intro-caret"></span>
+    </div>
+
+    <div class="site-intro-track" aria-hidden="true">
+      <span class="site-intro-bar"></span>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var el = document.getElementById('site-intro');
+    if (!el) return;
+
+    var STORAGE_KEY = 'it_intro_seen_v1';
+
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var isReload = !!(navEntry && navEntry.type === 'reload');
+      var seen = false;
+      try {
+        seen = sessionStorage.getItem(STORAGE_KEY) === '1';
+      } catch (_) {}
+
+      // Show on first visit in the session, or on an explicit homepage reload
+      if (seen && !isReload) return;
+      try {
+        sessionStorage.setItem(STORAGE_KEY, '1');
+      } catch (_) {}
+    } catch (_) {
+      return;
+    }
+
+    var closed = false;
+    var exitTimer = null;
+    var hideTimer = null;
+
+    function finish() {
+      el.hidden = true;
+      el.classList.remove('is-playing', 'is-exiting');
+      document.documentElement.classList.remove('intro-active');
+    }
+
+    function dismiss() {
+      if (closed) return;
+      closed = true;
+      if (exitTimer) clearTimeout(exitTimer);
+      el.classList.add('is-exiting');
+      cleanupListeners();
+      hideTimer = setTimeout(finish, 420);
+    }
+
+    function onKey(e) {
+      if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+        dismiss();
+      }
+    }
+
+    function cleanupListeners() {
+      el.removeEventListener('click', dismiss);
+      window.removeEventListener('keydown', onKey, true);
+    }
+
+    // Activate immediately before the rest of the body paints
+    el.hidden = false;
+    document.documentElement.classList.add('intro-active');
+    void el.offsetWidth;
+    el.classList.add('is-playing');
+
+    el.addEventListener('click', dismiss, { once: true });
+    window.addEventListener('keydown', onKey, true);
+
+    exitTimer = setTimeout(dismiss, 1450);
+
+    // Ensure cleanup on bfcache / navigation
+    window.addEventListener(
+      'pagehide',
+      function () {
+        if (exitTimer) clearTimeout(exitTimer);
+        if (hideTimer) clearTimeout(hideTimer);
+        cleanupListeners();
+        finish();
+      },
+      { once: true }
+    );
+  })();
+</script>
+
+<style>
+  .site-intro[hidden] {
+    display: none !important;
+  }
+
+  .site-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f6f6f7;
+    color: #09090b;
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden;
+    opacity: 1;
+    transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.38s linear;
+  }
+
+  :global(html.dark) .site-intro {
+    background: #07080a;
+    color: #fafafa;
+  }
+
+  .site-intro.is-exiting {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .site-intro-glow {
+    position: absolute;
+    width: min(72vw, 620px);
+    height: min(72vw, 620px);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(9, 93, 96, 0.12) 0%, transparent 66%);
+    transform: scale(0.72);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :global(html.dark) .site-intro-glow {
+    background: radial-gradient(circle, rgba(88, 255, 223, 0.1) 0%, transparent 66%);
+  }
+
+  .site-intro.is-playing .site-intro-glow {
+    animation: it-intro-glow 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .site-intro-stage {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+  }
+
+  .site-intro.is-exiting .site-intro-stage {
+    transform: translateY(-10px) scale(0.97);
+    opacity: 0;
+  }
+
+  .site-intro-logo-wrap {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+  }
+
+  .site-intro-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 20px;
+    border: 1.5px solid rgba(9, 93, 96, 0.28);
+    opacity: 0;
+    transform: scale(0.84);
+  }
+
+  :global(html.dark) .site-intro-ring {
+    border-color: rgba(112, 252, 225, 0.3);
+  }
+
+  .site-intro.is-playing .site-intro-ring {
+    animation: it-intro-ring 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+  }
+
+  .site-intro-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: block;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    opacity: 0;
+    transform: scale(0.76) translateY(8px);
+  }
+
+  :global(html.dark) .site-intro-logo {
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  }
+
+  .site-intro.is-playing .site-intro-logo {
+    animation: it-intro-logo 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .site-intro-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: clamp(22px, 4vw, 28px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  .site-intro-type {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.26em;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 0;
+  }
+
+  .site-intro.is-playing .site-intro-type {
+    animation: it-intro-type 0.68s steps(14, end) 0.2s forwards;
+  }
+
+  .site-intro-brand-primary {
+    font-weight: 700;
+    color: #09090b;
+  }
+
+  :global(html.dark) .site-intro-brand-primary {
+    color: #f8fafc;
+  }
+
+  .site-intro-brand-secondary {
+    font-weight: 500;
+    color: #52525b;
+  }
+
+  :global(html.dark) .site-intro-brand-secondary {
+    color: #94a3b8;
+  }
+
+  .site-intro-caret {
+    width: 2.5px;
+    height: 1.05em;
+    border-radius: 2px;
+    background: #095d60;
+    opacity: 0;
+  }
+
+  :global(html.dark) .site-intro-caret {
+    background: #70fce1;
+  }
+
+  .site-intro.is-playing .site-intro-caret {
+    animation:
+      it-intro-caret-in 0.12s linear 0.16s forwards,
+      it-intro-caret-blink 0.55s step-end 0.84s infinite;
+  }
+
+  .site-intro-track {
+    width: 136px;
+    height: 2px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  :global(html.dark) .site-intro-track {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .site-intro-bar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: #095d60;
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  :global(html.dark) .site-intro-bar {
+    background: #70fce1;
+  }
+
+  .site-intro.is-playing .site-intro-bar {
+    animation: it-intro-bar 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+  }
+
+  :global(html.intro-active),
+  :global(html.intro-active) body {
+    overflow: hidden !important;
+  }
+
+  @keyframes it-intro-glow {
+    0% { opacity: 0; transform: scale(0.72); }
+    45% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0.75; transform: scale(1.08); }
+  }
+
+  @keyframes it-intro-logo {
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes it-intro-ring {
+    0% { opacity: 0; transform: scale(0.82); }
+    35% { opacity: 0.9; transform: scale(1.02); }
+    100% { opacity: 0; transform: scale(1.32); }
+  }
+
+  @keyframes it-intro-type {
+    to { max-width: 14ch; }
+  }
+
+  @keyframes it-intro-caret-in {
+    to { opacity: 1; }
+  }
+
+  @keyframes it-intro-caret-blink {
+    50% { opacity: 0; }
+  }
+
+  @keyframes it-intro-bar {
+    to { transform: scaleX(1); }
+  }
+
+  @media (max-width: 480px) {
+    .site-intro-logo-wrap,
+    .site-intro-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+    }
+    .site-intro-stage {
+      gap: 14px;
+    }
+    .site-intro-track {
+      width: 116px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-intro {
+      display: none !important;
+    }
+  }
+</style>

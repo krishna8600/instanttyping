@@ -7,6 +7,7 @@ import monoUrl from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-la
 import CookieConsent from '../components/CookieConsent.astro';
 import Footer from '../components/Footer.astro';
 import MoonlitBackground from '../components/MoonlitBackground.astro';
+import LaunchIntro from '../components/LaunchIntro.astro';
 
 interface Props {
  title: string;
@@ -160,6 +161,7 @@ const ogImage = `${siteUrl}/og-image.png`;
  <script src="../scripts/smooth-scroll.ts"></script>
 </head>
   <body class="bg-[#FAFAFA] dark:bg-black text-[#1D1D1F] dark:text-[#F5F5F7] min-h-screen flex flex-col font-sans transition-colors duration-150 selection:bg-[#0072F5] selection:text-white overflow-x-hidden">
+    {canonicalPath === '/' && <LaunchIntro />}
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#0072F5] focus:text-white focus:text-sm focus:font-semibold" data-i18n="a11y.skip_to_content">Skip to main content</a>
   <MoonlitBackground />
   <Header currentPath={canonicalPath} />

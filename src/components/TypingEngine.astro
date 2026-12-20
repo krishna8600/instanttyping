@@ -3468,26 +3468,41 @@ const {
     });
     hiddenInput.addEventListener("blur", blurTyping);
 
-    // Only panel changes and an opening mobile keyboard can move the document.
+    // Keep the active typing surface in view when scrolled away or when mobile keyboard opens.
     let revealFrame = 0;
+    let lastRevealTarget = -1;
+    let lastRevealAt = 0;
     function revealPanel(panel: HTMLElement) {
       cancelAnimationFrame(revealFrame);
       revealFrame = requestAnimationFrame(() => {
+        if (!panel || panel.classList.contains("hidden")) return;
         const bounds = panel.getBoundingClientRect();
         const top = bounds.top;
         const height = window.visualViewport?.height ?? innerHeight;
         if (cachedIsMobile && panel === typingSurfaceWrapper) {
           const inset = (window.visualViewport?.offsetTop ?? 0) + (document.querySelector(".header-wrapper")?.getBoundingClientRect().bottom ?? 60) + 12;
           if (top < inset || bounds.bottom > inset + height - 88) {
-            window.scrollTo({ top: window.scrollY + top - inset, behavior: "instant" });
+            window.scrollTo({ top: Math.max(0, window.scrollY + top - inset), behavior: "instant" });
           }
           return;
         }
-        if (top < 70 || top > height * .6) {
+        const headerBottom = document.querySelector(".header-wrapper")?.getBoundingClientRect().bottom ?? 60;
+        const minTop = Math.max(70, headerBottom + 10);
+        if (top < minTop || top > height * .6) {
           const home = panel === typingSurfaceWrapper && document.getElementById("typing-test-section");
-          window.scrollTo({ top: home ? 0 : window.scrollY + top - 90, behavior: cachedPrefersReduced ? "instant" : "smooth" });
+          const target = home ? 0 : Math.max(0, window.scrollY + top - Math.max(90, headerBottom + 20));
+          const now = performance.now();
+          if (Math.abs(window.scrollY - target) < 4) return;
+          if (Math.abs(target - lastRevealTarget) < 4 && now - lastRevealAt < 450) return;
+          lastRevealTarget = target;
+          lastRevealAt = now;
+          window.scrollTo({ top: target, behavior: cachedPrefersReduced ? "instant" : "smooth" });
         }
       });
+    }
+    function ensureTypingVisible() {
+      if (testCompleted || typingSurfaceWrapper.classList.contains("hidden")) return;
+      revealPanel(typingSurfaceWrapper);
     }
     window.visualViewport?.addEventListener("resize", () => {
       if (document.activeElement === hiddenInput && cachedIsMobile)
@@ -3504,6 +3519,7 @@ const {
       }
       if (!testActive) startTest();
       focusStage();
+      ensureTypingVisible();
       const nowInput = performance.now();
       lastKeystrokeTime = nowInput;
       if (isIdlePaused) resumeFromIdlePause();
@@ -3671,7 +3687,10 @@ const {
       if (strict || testCompleted) return;
       if (testActive) lastKeystrokeTime = performance.now();
       if (isIdlePaused) resumeFromIdlePause();
-      if (testActive) focusStage();
+      if (testActive) {
+        focusStage();
+        ensureTypingVisible();
+      }
 
       if (currentInput.length > 0) {
         session.erase(1);
