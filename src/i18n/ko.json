@@ -1084,5 +1084,14 @@
   "results.replay_play": "리플레이 보기",
   "results.replay_stop": "중지",
   "results.pb_gap_goal": "최고 기록({pb} WPM)까지 {gap} WPM 남음",
-  "test.paused": "일시 정지 — 입력하면 재개됩니다"
+  "test.paused": "일시 정지 — 입력하면 재개됩니다",
+  "settings.ignore_accents": "악센트 무시",
+  "settings.ignore_accents_help": "US 키보드에서 기본 문자를 허용합니다(예: ö → o, ß → s).",
+  "guide.hint_win": "Win",
+  "guide.hint_mac": "Mac",
+  "guide.hint_mobile": "모바일",
+  "guide.hint_plain": "기본 키",
+  "hero.enter_hint": "또는 누르기",
+  "hero.fullscreen_enter": "전체 화면",
+  "hero.fullscreen_exit": "전체 화면 종료"
 }

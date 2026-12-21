@@ -1084,5 +1084,14 @@
   "results.replay_play": "Ver repetición",
   "results.replay_stop": "Detener repetición",
   "results.pb_gap_goal": "{gap} PPM para superar tu récord de {pb} PPM",
-  "test.paused": "En pausa — escribe para reanudar"
+  "test.paused": "En pausa — escribe para reanudar",
+  "settings.ignore_accents": "Ignorar acentos",
+  "settings.ignore_accents_help": "Acepta letras simples en teclados US (p. ej. n por ñ, o por ö).",
+  "guide.hint_win": "Win",
+  "guide.hint_mac": "Mac",
+  "guide.hint_mobile": "Móvil",
+  "guide.hint_plain": "Tecla simple",
+  "hero.enter_hint": "o pulsa",
+  "hero.fullscreen_enter": "Pantalla completa",
+  "hero.fullscreen_exit": "Salir de pantalla completa"
 }

@@ -1084,5 +1084,14 @@
   "results.replay_play": "Voir le replay",
   "results.replay_stop": "Arrêter",
   "results.pb_gap_goal": "{gap} MPM avant votre record de {pb} MPM",
-  "test.paused": "En pause — tapez pour reprendre"
+  "test.paused": "En pause — tapez pour reprendre",
+  "settings.ignore_accents": "Ignorer les accents",
+  "settings.ignore_accents_help": "Accepter les lettres simples sur clavier US (ex. e pour é, s pour ß).",
+  "guide.hint_win": "Win",
+  "guide.hint_mac": "Mac",
+  "guide.hint_mobile": "Mobile",
+  "guide.hint_plain": "Touche simple",
+  "hero.enter_hint": "ou appuyez sur",
+  "hero.fullscreen_enter": "Plein écran",
+  "hero.fullscreen_exit": "Quitter le plein écran"
 }

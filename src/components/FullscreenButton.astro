@@ -1,0 +1,433 @@
+---
+interface Props {
+  id?: string;
+  size?: "hero" | "bar";
+  labelKey?: string;
+  exitLabelKey?: string;
+  label?: string;
+  exitLabel?: string;
+}
+
+const {
+  id = "btn-fullscreen-toggle",
+  size = "hero",
+  labelKey = "hero.fullscreen_enter",
+  exitLabelKey = "hero.fullscreen_exit",
+  label = "Full screen",
+  exitLabel = "Exit full screen",
+} = Astro.props;
+---
+
+<button
+  id={id}
+  type="button"
+  class:list={["it-fs-btn", size === "hero" ? "it-fs-btn--hero" : "it-fs-btn--bar"]}
+  data-fs-btn
+  data-label-key={labelKey}
+  data-exit-label-key={exitLabelKey}
+  data-label-fallback={label}
+  data-exit-label-fallback={exitLabel}
+  data-i18n-aria-label={labelKey}
+  aria-label={label}
+  aria-pressed="false"
+  title={label}
+>
+  <span class="it-fs-gloss" aria-hidden="true"></span>
+  <svg
+    class="it-fs-icon it-fs-icon--enter"
+    width={size === "hero" ? "20" : "15"}
+    height={size === "hero" ? "20" : "15"}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.85"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+    <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+    <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+    <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+  </svg>
+  <svg
+    class="it-fs-icon it-fs-icon--exit"
+    width={size === "hero" ? "20" : "15"}
+    height={size === "hero" ? "20" : "15"}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.85"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M4 14h6v6" />
+    <path d="M20 10h-6V4" />
+    <path d="M14 10l7-7" />
+    <path d="M3 21l7-7" />
+  </svg>
+</button>
+
+<style>
+  /* Classic optical-glass fullscreen button */
+  .it-fs-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    border-radius: 999px;
+    isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  /* Upper curved specular reflection dome */
+  .it-fs-gloss {
+    position: absolute;
+    inset: 1px 2px auto 2px;
+    height: 48%;
+    border-radius: 999px 999px 50% 50% / 999px 999px 38% 38%;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.14) 72%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  :global(html.dark) .it-fs-gloss {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.06) 68%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  /* Subtle diagonal glass sweep on hover */
+  .it-fs-btn::after {
+    content: "";
+    position: absolute;
+    inset: -30% -70%;
+    background: linear-gradient(
+      115deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.45) 50%,
+      transparent 60%
+    );
+    transform: translateX(-65%);
+    pointer-events: none;
+    z-index: 1;
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(html.dark) .it-fs-btn::after {
+    background: linear-gradient(
+      115deg,
+      transparent 40%,
+      rgba(210, 255, 245, 0.26) 50%,
+      transparent 60%
+    );
+  }
+
+  .it-fs-btn:hover::after {
+    transform: translateX(65%);
+  }
+
+  .it-fs-icon {
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.4));
+  }
+
+  :global(html.dark) .it-fs-icon {
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+  }
+
+  /* Hero circular crystal button */
+  .it-fs-btn--hero {
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(232, 241, 242, 0.78) 54%,
+      rgba(214, 229, 231, 0.86) 100%
+    );
+    color: #0b4f52;
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.98),
+      inset 0 -2px 4px rgba(9, 60, 62, 0.12),
+      0 10px 26px -4px rgba(3, 45, 44, 0.22),
+      0 2px 6px rgba(0, 0, 0, 0.08),
+      0 0 0 1px rgba(9, 93, 96, 0.14);
+  }
+
+  :global(html.dark) .it-fs-btn--hero {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: linear-gradient(
+      180deg,
+      rgba(48, 62, 72, 0.72) 0%,
+      rgba(16, 23, 30, 0.86) 54%,
+      rgba(8, 12, 16, 0.94) 100%
+    );
+    color: #e6fff9;
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
+      inset 0 -2px 5px rgba(0, 0, 0, 0.55),
+      0 14px 32px -6px rgba(0, 0, 0, 0.7),
+      0 3px 8px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(112, 252, 225, 0.16);
+  }
+
+  .it-fs-btn--hero:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 1),
+      inset 0 -2px 4px rgba(9, 60, 62, 0.14),
+      0 14px 30px -4px rgba(3, 45, 44, 0.28),
+      0 4px 10px rgba(0, 0, 0, 0.1),
+      0 0 0 1px rgba(9, 93, 96, 0.26);
+  }
+
+  :global(html.dark) .it-fs-btn--hero:hover {
+    border-color: rgba(155, 255, 236, 0.42);
+    color: #a8ffed;
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.42),
+      inset 0 -2px 5px rgba(0, 0, 0, 0.58),
+      0 16px 36px -6px rgba(0, 0, 0, 0.78),
+      0 0 20px rgba(112, 252, 225, 0.14),
+      0 0 0 1px rgba(112, 252, 225, 0.28);
+  }
+
+  /* Action-bar compact glossy button — matches btn-restart-test height (36px desktop / 44px mobile) */
+  .it-fs-btn--bar {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(236, 240, 243, 0.88) 100%
+    );
+    color: #1d1d1f;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.08),
+      0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  :global(html.dark) .it-fs-btn--bar {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: linear-gradient(
+      180deg,
+      rgba(44, 52, 60, 0.78) 0%,
+      rgba(16, 20, 26, 0.92) 100%
+    );
+    color: #f4f4f5;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.5),
+      0 3px 10px rgba(0, 0, 0, 0.4);
+  }
+
+  .it-fs-btn--bar:hover {
+    transform: translateY(-1px);
+  }
+
+  .it-fs-btn:active {
+    transform: scale(0.94) translateY(0);
+    transition-duration: 70ms;
+  }
+
+  .it-fs-btn:focus-visible {
+    outline: 2px solid #0072f5;
+    outline-offset: 3px;
+  }
+
+  .it-fs-btn[aria-pressed="true"].it-fs-btn--hero {
+    border-color: rgba(9, 93, 96, 0.42);
+    color: #064446;
+  }
+
+  :global(html.dark) .it-fs-btn[aria-pressed="true"].it-fs-btn--hero {
+    border-color: rgba(112, 252, 225, 0.48);
+    color: #70fce1;
+  }
+
+  .it-fs-icon--exit {
+    display: none;
+  }
+
+  .it-fs-btn[aria-pressed="true"] .it-fs-icon--enter {
+    display: none;
+  }
+
+  .it-fs-btn[aria-pressed="true"] .it-fs-icon--exit {
+    display: block;
+  }
+
+  @media (max-width: 600px) {
+    .it-fs-btn--hero {
+      width: 54px;
+      height: 54px;
+    }
+    .it-fs-btn--bar {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  /* CSS fallback immersive mode (used on iOS Safari where OS fullscreen isn't supported) */
+  :global(html.it-immersive) {
+    overflow: hidden !important;
+  }
+
+  :global(html.it-immersive) :global(footer),
+  :global(html.it-immersive) :global([data-immersive-hide]) {
+    display: none !important;
+  }
+
+  :global(html.it-immersive) :global(#main-content) {
+    min-height: 100dvh;
+    padding-top: max(68px, env(safe-area-inset-top));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .it-fs-btn,
+    .it-fs-btn::after {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { t } from "../i18n";
+
+  type FullscreenDoc = Document & {
+    webkitFullscreenElement?: Element | null;
+    webkitExitFullscreen?: () => Promise<void> | void;
+  };
+  type FullscreenEl = HTMLElement & {
+    webkitRequestFullscreen?: () => Promise<void> | void;
+  };
+
+  function getActiveFsElement(): Element | null {
+    const d = document as FullscreenDoc;
+    return d.fullscreenElement || d.webkitFullscreenElement || null;
+  }
+
+  function isImmersive(): boolean {
+    return !!getActiveFsElement() || document.documentElement.classList.contains("it-immersive");
+  }
+
+  function getBtnText(btn: HTMLElement, active: boolean): string {
+    const key = active ? btn.dataset.exitLabelKey : btn.dataset.labelKey;
+    const fallback = (active ? btn.dataset.exitLabelFallback : btn.dataset.labelFallback) || (active ? "Exit full screen" : "Full screen");
+    if (!key) return fallback;
+    const translated = t(key);
+    return translated && translated !== key ? translated : fallback;
+  }
+
+  function syncAllFullscreenButtons() {
+    const active = isImmersive();
+    document.querySelectorAll<HTMLButtonElement>("[data-fs-btn]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      const text = getBtnText(btn, active);
+      btn.setAttribute("aria-label", text);
+      btn.title = text;
+    });
+  }
+
+  async function toggleFullscreen(trigger?: HTMLButtonElement) {
+    const d = document as FullscreenDoc;
+    const root = document.documentElement as FullscreenEl;
+    const nativeSupported = typeof root.requestFullscreen === "function" || typeof root.webkitRequestFullscreen === "function";
+
+    try {
+      if (getActiveFsElement()) {
+        if (typeof d.exitFullscreen === "function") await d.exitFullscreen();
+        else if (typeof d.webkitExitFullscreen === "function") await d.webkitExitFullscreen();
+        document.documentElement.classList.remove("it-immersive");
+      } else if (document.documentElement.classList.contains("it-immersive")) {
+        document.documentElement.classList.remove("it-immersive");
+      } else if (nativeSupported) {
+        try {
+          if (typeof root.requestFullscreen === "function") {
+            await root.requestFullscreen();
+          } else {
+            await root.webkitRequestFullscreen?.();
+          }
+        } catch {
+          document.documentElement.classList.add("it-immersive");
+        }
+      } else {
+        document.documentElement.classList.add("it-immersive");
+      }
+    } catch {
+      document.documentElement.classList.toggle("it-immersive");
+    } finally {
+      trigger?.blur();
+      syncAllFullscreenButtons();
+    }
+  }
+
+  const win = window as Window & { __itFsBound?: boolean };
+  if (!win.__itFsBound) {
+    win.__itFsBound = true;
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!getActiveFsElement()) {
+        document.documentElement.classList.remove("it-immersive");
+      }
+      syncAllFullscreenButtons();
+    });
+    document.addEventListener("webkitfullscreenchange", () => {
+      if (!getActiveFsElement()) {
+        document.documentElement.classList.remove("it-immersive");
+      }
+      syncAllFullscreenButtons();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.documentElement.classList.contains("it-immersive")) {
+        document.documentElement.classList.remove("it-immersive");
+        syncAllFullscreenButtons();
+      }
+    });
+    window.addEventListener("instanttyping:languagechange", syncAllFullscreenButtons);
+    window.addEventListener("pagehide", () => {
+      document.documentElement.classList.remove("it-immersive");
+      syncAllFullscreenButtons();
+    });
+    window.addEventListener("pageshow", syncAllFullscreenButtons);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-fs-btn]").forEach((btn) => {
+    if (btn.dataset.fsReady === "1") return;
+    btn.dataset.fsReady = "1";
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleFullscreen(btn);
+    });
+  });
+
+  syncAllFullscreenButtons();
+</script>

@@ -81,3 +81,19 @@ test('mistake drills prioritise the most frequently missed expected keys', () =>
   s.record('quiz', 'q', 'x', 330);
   assert.deepEqual(mistakeDrill(s.misses, s.keys), ['quiz', 'cat']);
 });
+
+test('session record respects ignoreAccents default OFF and 1:1 ß -> s when ON', () => {
+  const strictSession = createSession();
+  assert.equal(strictSession.record('schön', 'ö', 'o', 100), false);
+  assert.equal(strictSession.record('straße', 'ß', 's', 200), false);
+  assert.equal(strictSession.record('straße', 'ß', 'ß', 300), true);
+  assert.equal(strictSession.retained, 1);
+
+  const foldedSession = createSession();
+  assert.equal(foldedSession.record('schön', 'ö', 'o', 100, true, true), true);
+  assert.equal(foldedSession.record('mañana', 'ñ', 'n', 200, true, true), true);
+  assert.equal(foldedSession.record('café', 'é', 'e', 300, true, true), true);
+  assert.equal(foldedSession.record('açúcar', 'ç', 'c', 400, true, true), true);
+  assert.equal(foldedSession.record('straße', 'ß', 's', 500, true, true), true);
+  assert.equal(foldedSession.retained, 5);
+});

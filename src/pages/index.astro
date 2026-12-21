@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToolShelf from '../components/ToolShelf.astro';
 import HomeMascot from '../components/HomeMascot.astro';
 import GuidedKeyboard from '../components/GuidedKeyboard.astro';
+import FullscreenButton from '../components/FullscreenButton.astro';
 import FAQ from '../components/FAQ.astro';
 
 import Icon from '../components/Icon.astro';
@@ -101,7 +102,20 @@ const faqs = [
       </div>
       <GuidedKeyboard preview />
       <HomeMascot />
-      <a class="launch-test" href="/typing-test/"><span data-i18n="hero.cta">Start typing</span><span aria-hidden="true">→</span></a>
+      <div class="hero-cta-wrap">
+        <div class="hero-cta-row">
+          <a class="launch-test glossy-cta" href="/typing-test/">
+            <span class="glossy-cta-dome" aria-hidden="true"></span>
+            <span class="glossy-cta-label" data-i18n="hero.cta">Start typing</span>
+            <span class="glossy-cta-arrow" aria-hidden="true">→</span>
+          </a>
+          <FullscreenButton id="hero-fs-toggle" size="hero" />
+        </div>
+        <p class="hero-enter-hint">
+          <span data-i18n="hero.enter_hint">or press</span>
+          <kbd class="glossy-kbd">Enter <span aria-hidden="true">↵</span></kbd>
+        </p>
+      </div>
       <script>
         const desktopMotion = matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px) and (prefers-reduced-motion:no-preference)');
         for (const card of document.querySelectorAll<HTMLElement>('.guide-card')) {
@@ -112,7 +126,8 @@ const faqs = [
             card.style.setProperty('--light-y', (event.clientY-box.top)+'px');
           };
         }
-        const launch = document.querySelector<HTMLElement>('.launch-test')!;
+        const hero = document.getElementById('welcome');
+        const launch = document.querySelector<HTMLAnchorElement>('.launch-test')!;
         launch.onpointermove = event => {
           if (!desktopMotion.matches || event.pointerType !== 'mouse') return;
           const box = launch.getBoundingClientRect();
@@ -120,6 +135,59 @@ const faqs = [
         };
         launch.onpointerleave = launch.onpointercancel = () => launch.style.translate = '';
         desktopMotion.onchange = () => launch.style.translate = '';
+
+        // Hardened Enter-to-Start: only triggers when #welcome hero is visible and no overlay/intro/toast/control owns focus
+        let heroVisible = true;
+        let navigating = false;
+        if (hero && typeof IntersectionObserver !== 'undefined') {
+          const io = new IntersectionObserver(
+            (entries) => {
+              heroVisible = entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.35);
+            },
+            { threshold: [0, 0.35, 0.7] }
+          );
+          io.observe(hero);
+        }
+
+        function hasOpenOverlay(): boolean {
+          if (document.documentElement.classList.contains('intro-active')) return true;
+          const intro = document.getElementById('site-intro');
+          if (intro && !intro.hidden) return true;
+          return !!document.querySelector(
+            '#profile-popover:not(.hidden), #volume-popover:not(.hidden), #lang-dropdown-menu:not(.hidden), .it-notify'
+          );
+        }
+
+        function isInteractiveTarget(target: EventTarget | null): boolean {
+          if (!(target instanceof Element)) return false;
+          return !!target.closest(
+            'a, button, input, textarea, select, summary, [role="button"], [role="menuitem"], [contenteditable="true"], [contenteditable=""]'
+          );
+        }
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter') return;
+          if (e.repeat || e.defaultPrevented || e.isComposing) return;
+          if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+          if (hasOpenOverlay() || isInteractiveTarget(e.target) || !heroVisible || navigating) return;
+
+          e.preventDefault();
+          navigating = true;
+          launch.classList.add('is-launching');
+          setTimeout(() => {
+            location.assign(launch.href);
+          }, 90);
+        });
+
+        window.addEventListener('pagehide', () => {
+          navigating = false;
+          launch.classList.remove('is-launching');
+        });
+        window.addEventListener('pageshow', () => {
+          navigating = false;
+          launch.classList.remove('is-launching');
+        });
+
         if (new URLSearchParams(location.search).get("mode") === "quote")
           location.replace("/typing-test/?mode=quote");
       </script>

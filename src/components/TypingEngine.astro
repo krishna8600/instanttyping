@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import FullscreenButton from "./FullscreenButton.astro";
 
 interface Props {
   initialDuration?: number;
@@ -408,6 +409,30 @@ const {
         <option class="dark:bg-[#1D1D1F]" value="off" data-i18n="options.off">Off</option>
         <option class="dark:bg-[#1D1D1F]" value="on" data-i18n="options.on">On</option>
       </select>
+    </div>
+
+    <!-- Ignore Accents Selector (default OFF; disabled in Strict exam mode) -->
+    <div
+      id="ignore-accents-container"
+      class="flex flex-col w-full gap-1 min-w-0"
+    >
+      <div class="flex items-center justify-between w-full gap-2 font-mono min-w-0">
+        <label
+          for="ignore-accents-select"
+          class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold shrink-0"
+          data-i18n="settings.ignore_accents"
+          >Ignore Accents</label
+        >
+        <select
+          id="ignore-accents-select"
+          aria-describedby="ignore-accents-help"
+          class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] disabled:opacity-50 disabled:cursor-not-allowed appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        >
+          <option class="dark:bg-[#1D1D1F]" value="off" data-i18n="options.off">Off</option>
+          <option class="dark:bg-[#1D1D1F]" value="on" data-i18n="options.on">On</option>
+        </select>
+      </div>
+      <small id="ignore-accents-help" class="text-[10.5px] leading-snug text-[#6E6E73] dark:text-[#A1A1A6]" data-i18n="settings.ignore_accents_help">Accept plain letters on US keyboards (e.g. o for ö, s for ß).</small>
     </div>
 
     <!-- Mascot Selector -->
@@ -853,6 +878,7 @@ const {
         </svg>
         <span data-i18n="test.restart">Restart</span>
       </button>
+      <FullscreenButton id="test-fs-toggle" size="bar" />
       <span class="hidden sm:inline font-mono text-[11px] text-[#5e5e62] dark:text-[#86868B]">
         <span data-i18n="test.shortcut">Shortcut:</span> <kbd
           class="px-1.5 py-0.5 rounded-md border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 font-sans"
@@ -1458,7 +1484,7 @@ const {
   import { updateProfileAfterTest, getXpProgressForLevel, getDailyQuote } from "../scripts/profile";
   import type { ProfileUpdateResult } from "../scripts/profile";
   import { notify } from "../scripts/notify";
-  import { characterForKey } from "../scripts/keyboard-map";
+  import { characterForKey, charsMatch, wordsMatch } from "../scripts/keyboard-map";
 
   function reportShareError(key: "dock.copy_failed" | "dock.download_failed") {
     notify({title: t(key), description: t("dock.try_again"), icon: "alert", politeness: "alert"});
@@ -1627,6 +1653,8 @@ const {
     }
     strictToggle.onchange = () => {
       if (stopOnErrorSelect) stopOnErrorSelect.disabled = strictToggle.checked;
+      if (ignoreAccentsSelect) ignoreAccentsSelect.disabled = strictToggle.checked;
+      emitIgnoreAccentsState();
       resetTest(true);
     };
     coachToggle.onchange = () => container.classList.toggle("coach-off", !coachToggle.checked);
@@ -1647,6 +1675,26 @@ const {
         selectedStopOnError = savedStopOnError;
       }
     } catch {}
+
+    let selectedIgnoreAccents: "on" | "off" = "off";
+    try {
+      const savedIgnoreAccents = localStorage.getItem("it_ignore_accents");
+      if (savedIgnoreAccents === "on" || savedIgnoreAccents === "off") {
+        selectedIgnoreAccents = savedIgnoreAccents;
+      }
+    } catch {}
+
+    function isIgnoreAccentsActive(): boolean {
+      return !strictToggle.checked && !strict && selectedIgnoreAccents === "on";
+    }
+
+    function emitIgnoreAccentsState() {
+      window.dispatchEvent(
+        new CustomEvent("it:typing-options-change", {
+          detail: { ignoreAccents: isIgnoreAccentsActive() },
+        }),
+      );
+    }
 
     let roastModeEnabled = true;
     try {
@@ -1716,6 +1764,9 @@ const {
     ) as HTMLSelectElement | null;
     const stopOnErrorSelect = document.getElementById(
       "stop-on-error-select",
+    ) as HTMLSelectElement | null;
+    const ignoreAccentsSelect = document.getElementById(
+      "ignore-accents-select",
     ) as HTMLSelectElement | null;
     const roastModeSelect = document.getElementById(
       "roast-mode-select",
@@ -3532,12 +3583,13 @@ const {
           return;
         }
 
-        const isWordCorrect = currentInput === targetWord;
+        const ignoreAccentsActive = isIgnoreAccentsActive();
+        const isWordCorrect = wordsMatch(currentInput, targetWord, ignoreAccentsActive);
         wordInputs[currentWordIndex] = currentInput;
 
         const expected = targetWord[currentInput.length] ?? " ";
         const blocked = !isWordCorrect && !strict && selectedStopOnError === "on";
-        if (session.record(targetWord, expected, " ", nowInput, !blocked)) correctKeystrokes++;
+        if (session.record(targetWord, expected, " ", nowInput, !blocked, ignoreAccentsActive)) correctKeystrokes++;
         else incorrectKeystrokes++;
 
         if (!isWordCorrect) {
@@ -3621,8 +3673,9 @@ const {
       const charIdx = currentInput.length;
       const targetWordLen = targetWord.length;
       const targetChar = charIdx < targetWordLen ? targetWord[charIdx] : "";
-      const accepted = strict || selectedStopOnError !== "on" || char.normalize("NFC") === targetChar.normalize("NFC");
-      const isCorrectChar = session.record(targetWord, targetChar, char, nowInput, accepted);
+      const ignoreAccentsActive = isIgnoreAccentsActive();
+      const accepted = strict || selectedStopOnError !== "on" || charsMatch(char, targetChar, ignoreAccentsActive);
+      const isCorrectChar = session.record(targetWord, targetChar, char, nowInput, accepted, ignoreAccentsActive);
 
       // VISUAL FIRST: update letter color immediately, before audio/events.
       // This is the most time-critical update — the user must see feedback instantly.
@@ -4892,6 +4945,19 @@ const {
       });
     }
 
+    if (ignoreAccentsSelect) {
+      ignoreAccentsSelect.value = selectedIgnoreAccents;
+      ignoreAccentsSelect.disabled = strictToggle.checked;
+      ignoreAccentsSelect.addEventListener("change", () => {
+        selectedIgnoreAccents = ignoreAccentsSelect.value === "on" ? "on" : "off";
+        try {
+          localStorage.setItem("it_ignore_accents", selectedIgnoreAccents);
+        } catch {}
+        emitIgnoreAccentsState();
+      });
+    }
+    emitIgnoreAccentsState();
+
     if (roastModeSelect) {
       roastModeSelect.value = roastModeEnabled ? "on" : "off";
       roastModeSelect.addEventListener("change", (e) => {
@@ -4906,6 +4972,7 @@ const {
     if (["es", "fr", "de", "pt", "it"].includes(currentLang) && ["top1000", "top200"].includes(currentWordbankName)) {
       currentWordbankName = currentLang;
       wordbankSelect.value = currentLang;
+      window.dispatchEvent(new CustomEvent("it:wordbank-change", { detail: { wordbank: currentLang } }));
     }
 
     function showRunAchievement(ach: { id?: string; name: string; tier: string; icon: string; description?: string }) {

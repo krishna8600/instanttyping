@@ -1084,5 +1084,14 @@
   "results.replay_play": "リプレイ再生",
   "results.replay_stop": "停止",
   "results.pb_gap_goal": "自己ベスト ({pb} WPM) まであと {gap} WPM",
-  "test.paused": "一時停止中 — キーを押して再開"
+  "test.paused": "一時停止中 — キーを押して再開",
+  "settings.ignore_accents": "アクセントを無視",
+  "settings.ignore_accents_help": "USキーボードで通常文字を許容します（例：öにo、ßにs）。",
+  "guide.hint_win": "Win",
+  "guide.hint_mac": "Mac",
+  "guide.hint_mobile": "モバイル",
+  "guide.hint_plain": "通常キー",
+  "hero.enter_hint": "または押す",
+  "hero.fullscreen_enter": "全画面表示",
+  "hero.fullscreen_exit": "全画面を終了"
 }

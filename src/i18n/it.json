@@ -1084,5 +1084,14 @@
   "results.replay_play": "Guarda replay",
   "results.replay_stop": "Ferma replay",
   "results.pb_gap_goal": "{gap} WPM al tuo record di {pb} WPM",
-  "test.paused": "In pausa — digita per riprendere"
+  "test.paused": "In pausa — digita per riprendere",
+  "settings.ignore_accents": "Ignora accenti",
+  "settings.ignore_accents_help": "Accetta lettere semplici su tastiere US (es. a per à, o per ö).",
+  "guide.hint_win": "Win",
+  "guide.hint_mac": "Mac",
+  "guide.hint_mobile": "Mobile",
+  "guide.hint_plain": "Tasto base",
+  "hero.enter_hint": "o premi",
+  "hero.fullscreen_enter": "Schermo intero",
+  "hero.fullscreen_exit": "Esci da schermo intero"
 }

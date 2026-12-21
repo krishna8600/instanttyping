@@ -1084,5 +1084,14 @@
   "results.replay_play": "Ver replay",
   "results.replay_stop": "Parar replay",
   "results.pb_gap_goal": "{gap} PPM para o seu recorde de {pb} PPM",
-  "test.paused": "Pausado — digite para retomar"
+  "test.paused": "Pausado — digite para retomar",
+  "settings.ignore_accents": "Ignorar acentos",
+  "settings.ignore_accents_help": "Aceitar letras simples em teclados US (ex. c para ç, o para ö).",
+  "guide.hint_win": "Win",
+  "guide.hint_mac": "Mac",
+  "guide.hint_mobile": "Celular",
+  "guide.hint_plain": "Tecla simples",
+  "hero.enter_hint": "ou pressione",
+  "hero.fullscreen_enter": "Tela cheia",
+  "hero.fullscreen_exit": "Sair da tela cheia"
 }

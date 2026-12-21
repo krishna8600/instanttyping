@@ -1,3 +1,5 @@
+import { charsMatch } from '../scripts/keyboard-map.ts';
+
 export interface Stroke {
   char: string;
   expectedChar: string;
@@ -18,8 +20,8 @@ export function createSession() {
   return {
     log, misses, keys,
     get retained() { return retained; },
-    record(word: string, expected: string, char: string, timestamp: number, accepted = true) {
-      const isCorrect = char.normalize('NFC') === expected.normalize('NFC');
+    record(word: string, expected: string, char: string, timestamp: number, accepted = true, ignoreAccents = false) {
+      const isCorrect = charsMatch(char, expected, ignoreAccents);
       const deltaMs = previous ? timestamp - previous.timestamp : 0;
       const prevChar = previous?.isCorrect && isCorrect && previous.char !== ' ' &&
         char !== ' ' && deltaMs > 0 && deltaMs < 5000 ? previous.char : '';
