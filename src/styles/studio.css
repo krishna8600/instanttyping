@@ -859,6 +859,31 @@ body.studio-zen #practice-language { visibility: hidden; }
 #race-score[hidden] { display:none; }
 #typing-test-section #gk-finger-zones { transition:opacity 140ms ease, transform 140ms ease; }
 #typing-test-section #gk-finger-zones.hands-hidden { opacity:0; transform:translate3d(0,5px,0); }
+
+/* Practice pages: subtle idle hairline dividers & pure-opacity fade while typing.
+   No display/contain/backdrop-filter toggling — keeps the 68ms caret untouched. */
+main:has(#typing-test-container) > div.space-y-12 > section.border-t {
+  border-top-color: rgba(0, 0, 0, 0.08);
+}
+html.dark main:has(#typing-test-container) > div.space-y-12 > section.border-t {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+main:has(#typing-test-container) > div.space-y-12 > :is(section, nav, article),
+body:has(#typing-test-container) > footer {
+  transition: opacity 220ms ease;
+}
+body.engine-running:has(#typing-test-container) main > div.space-y-12 > :is(section, nav, article),
+body.engine-running:has(#typing-test-container) > footer,
+body.engine-running:has(#typing-test-container) > footer a {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  main:has(#typing-test-container) > div.space-y-12 > :is(section, nav, article),
+  body:has(#typing-test-container) > footer {
+    transition: none !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   #passage-track, #typing-test-section #gk-finger-zones { transition:none !important; }
   #ghost-caret { display:none; }
