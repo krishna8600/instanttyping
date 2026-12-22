@@ -5,7 +5,7 @@ import FullscreenButton from "./FullscreenButton.astro";
 
 interface Props {
   initialDuration?: number;
-  initialMode?: "time" | "words" | "quote" | "custom" | "classics" | "code";
+  initialMode?: "time" | "words" | "quote" | "custom" | "classics" | "code" | "sentences";
   initialWordbank?: "top200" | "top1000" | "numbers" | "beginner" | "quote" | "classics" | string;
   initialTier?: "auto" | "beginner" | "intermediate" | "advanced";
   autoFocus?: boolean;
@@ -62,7 +62,7 @@ const {
   >
     <!-- Native mode picker on narrow screens, sharing the tab actions. -->
     <select id="phone-mode" aria-label="Test modes" data-i18n-aria-label="footer.test_modes">
-      {["time", "words", "quote", "classics", "custom", "code"].map(mode => (
+      {["time", "words", "sentences", "quote", "classics", "custom", "code"].map(mode => (
         <option value={mode} selected={mode === initialMode}
           data-i18n={mode === "time" || mode === "words" ? "test." + mode : "test.mode_" + mode}>
           {mode.charAt(0).toUpperCase() + mode.slice(1)}
@@ -97,6 +97,10 @@ const {
       </button>
       <button
         type="button"
+        data-mode-btn="sentences" data-i18n="test.mode_sentences"
+        class="mode-tab-btn relative z-10 px-4 py-1.5 min-h-[44px] min-[901px]:min-h-0 shrink-0 whitespace-nowrap rounded-full font-medium text-sm"
+      >Sentences</button>
+      <button type="button"
         data-mode-btn="quote"
         data-i18n="test.mode_quote"
         class="mode-tab-btn relative z-10 px-4 py-1.5 min-h-[44px] min-[901px]:min-h-0 min-w-[44px] shrink-0 whitespace-nowrap flex items-center justify-center rounded-full font-medium transition-colors duration-200 text-sm"
@@ -434,6 +438,14 @@ const {
       <small id="ignore-accents-help" class="text-[10.5px] leading-snug text-[#6E6E73] dark:text-[#A1A1A6]" data-i18n="settings.ignore_accents_help">Accept plain letters on US keyboards (e.g. o for ö, s for ß).</small>
     </div>
 
+      <label class="studio-setting">
+        <span data-i18n="feel.hands">Hands</span>
+        <select id="hands-mode" class="rounded-full border border-current/20 bg-transparent px-3 py-2">
+          <option value="auto" data-i18n="feel.auto">Auto-hide</option>
+          <option value="on" selected data-i18n="feel.on">Always on</option>
+          <option value="off" data-i18n="options.off">Off</option>
+        </select>
+      </label>
     </fieldset>
     <fieldset id="panel-look"><legend data-i18n="panel.look">Appearance</legend>
     <!-- Visual Theme Selector -->
@@ -505,6 +517,14 @@ const {
     </div>
   </div>
 
+  <div id="pace-goal" class="pace-goal" hidden>
+    <button type="button" id="goal-down" data-i18n-aria-label="feel.lower" aria-label="Lower goal by 5 WPM">−</button>
+    <span><strong id="goal-wpm">50</strong> WPM <span aria-hidden="true">·</span> <span id="goal-source" data-i18n="feel.starter">Starter pace</span></span>
+    <button type="button" id="goal-up" data-i18n-aria-label="feel.raise" aria-label="Raise goal by 5 WPM">+</button>
+    <button type="button" id="goal-auto" data-i18n="feel.auto_goal" hidden>Auto</button>
+    <label><input id="ghost-enabled" type="checkbox" /> <span id="ghost-label" data-i18n="feel.race_target">Race this pace</span></label>
+    <span id="pace-delta" hidden></span>
+  </div>
   <div id="practice-language" hidden>
     <span data-i18n="panel.practice">Practice language</span> · <strong></strong>
   </div>
@@ -617,6 +637,8 @@ const {
       class="relative flex flex-col justify-center w-full max-w-[1100px] mx-auto min-h-[140px] sm:min-h-[160px] py-5 sm:py-6 !px-5 sm:!px-8 font-mono text-[22px] md:text-[26px] lg:text-[30px] leading-[1.55] tracking-[0.02em] select-none cursor-text transition-colors duration-200 overflow-hidden !mb-0"
     >
       <div id="words-viewport" class="relative overflow-hidden w-full select-none">
+        <div id="passage-track">
+        <div id="ghost-caret" hidden aria-hidden="true"></div>
         <div
           id="typing-caret"
           class="typing-caret absolute top-0 left-0 pointer-events-none z-10 will-change-transform"
@@ -627,6 +649,7 @@ const {
           class="relative flex flex-wrap items-start content-start gap-x-3.5 sm:gap-x-4 lg:gap-x-5 gap-y-2 w-full px-1.5 will-change-transform"
         >
           <!-- Words rendered dynamically here -->
+        </div>
         </div>
       </div>
 
@@ -976,6 +999,7 @@ const {
         </div>
       </div>
         </div>
+        <p id="goal-result" class="text-center text-sm text-ds-text-secondary mt-2" hidden></p>
         <p id="run-delta" class="text-center text-sm text-ds-text-secondary mt-2" hidden></p>
         <div class="report-actions">
       <button
@@ -988,6 +1012,7 @@ const {
         </svg>
         <span data-i18n="results.retry">Restart Test</span>
       </button>
+      <button type="button" id="race-score" class="btn-secondary" hidden data-i18n="feel.race_score">Race this score</button>
       <button type="button" id="weak-drill" class="btn-secondary" data-i18n="flow.drill">Practice weak keys</button>
         </div>
       </div>
@@ -1526,6 +1551,8 @@ const {
   import { chooseRunRoast, personality } from "../utils/roasts";
   import { setupReaction } from "../scripts/dash-reaction";
   import { animate } from "animejs";
+  import { createGhostLoop, lastComparableScore, handsMode, hideHands, raceRematch, smoothPace, ghostCharacterX } from "../utils/typing-feel";
+  import { practiceSentences } from "../data/practice-sentences";
   import { getLanguage, updateDOM, t, loadLanguage, type SupportedLanguage } from "../i18n";
   import { recordTest, recordModePb, getDailyProgress } from "../scripts/progress";
   import {
@@ -1579,7 +1606,7 @@ const {
   import {
     calculateMetrics,
     calculateInstantaneousWpm, finalSample,
-    blockedInsertion, qualifies, previousDelta, saveTestResult,
+    blockedInsertion, qualifies, getTestHistory, previousDelta, saveTestResult,
     getPersonalBest,
     getRecommendedTier,
     type MetricSummary,
@@ -1601,6 +1628,9 @@ const {
     breakdown?: ReturnType<typeof characterBreakdown>;
     qualified: boolean;
     practiceLanguage: string | null;
+    goal?: number;
+    rematch?: ReturnType<typeof raceRematch>;
+    racedLast?: boolean;
     newBest?: boolean;
     errorSeconds?: number[];
     missedWords: string[];
@@ -1632,7 +1662,7 @@ const {
       10,
     );
     const initialModeAttr = (container.dataset.initialMode || "time") as
-      "time" | "words" | "quote" | "custom" | "classics";
+      "time" | "words" | "quote" | "custom" | "classics" | "code" | "sentences";
     const initialWordbankAttr = container.dataset.initialWordbank || "top1000";
     const initialTierAttr = (container.dataset.initialTier || (initialWordbankAttr === "beginner" ? "beginner" : "auto")) as "auto" | WordPoolTier;
     let savedTier: string | null = null;
@@ -1640,7 +1670,7 @@ const {
       savedTier = localStorage.getItem("it_tier");
     } catch {}
     let currentTier: "auto" | WordPoolTier = (initialTierAttr !== "auto" ? initialTierAttr : (savedTier as any) || "auto");
-    let currentMode: "time" | "words" | "quote" | "custom" | "classics" | "code" = initialModeAttr;
+    let currentMode: "time" | "words" | "quote" | "custom" | "classics" | "code" | "sentences" = initialModeAttr;
     currentQuoteObj = null;
     (window as any).__currentQuoteObj = null;
     let isDailyQuoteActive = false;
@@ -1778,6 +1808,7 @@ const {
 
     const testContainer = document.getElementById("typing-test-container");
     const wordsViewport = document.getElementById("words-viewport")!;
+    const passageTrack = document.getElementById("passage-track")!;
     const wordsWrapper = document.getElementById("words-wrapper")!;
     const typingDisplay = document.getElementById("typing-display")!;
     const caretEl = (document.getElementById("typing-caret") || document.createElement("div")) as HTMLElement;
@@ -2018,6 +2049,9 @@ const {
           wordsList.push(...customMistakeWords);
         }
         wordsList = wordsList.slice(0, currentMode === "words" ? targetWordCount : 50);
+      } else if (currentMode === "sentences") {
+        const first = Math.floor(Math.random() * practiceSentences.length);
+        wordsList = [0, 1, 2].flatMap(offset => practiceSentences[(first + offset) % practiceSentences.length].split(" "));
       } else if (currentMode === "custom") {
         const text = customTextInput.value.trim();
         if (text) {
@@ -2137,6 +2171,7 @@ const {
       }
       rowPitch = detectedPitch > 0 ? detectedPitch : wordH + 8;
       lineHeight = wordH;
+      passageTrack.style.setProperty("--ghost-height", caretH + "px");
       caretYOffset = Math.max(0, Math.round((wordH - caretH) / 2));
 
 
@@ -2194,15 +2229,143 @@ const {
     if (typeof window !== "undefined" && window.matchMedia) {
       window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) => {
         cachedPrefersReduced = e.matches;
+        if (e.matches) passageTrack.style.transition = "none";
+        syncGhost();
       });
     }
+
+    const goalPage = /^\/typing-test\/?$/.test(location.pathname);
+    const goalPill = document.getElementById("pace-goal")!;
+    const goalNumber = document.getElementById("goal-wpm")!;
+    const goalAuto = document.querySelector<HTMLButtonElement>("#goal-auto")!;
+    const ghostToggle = document.querySelector<HTMLInputElement>("#ghost-enabled")!;
+    const ghost = document.getElementById("ghost-caret")!;
+    const paceDelta = document.getElementById("pace-delta")!;
+    const handsSelect = document.querySelector<HTMLSelectElement>("#hands-mode")!;
+    function readPreference(key: string) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function savePreference(key: string, value: string) {
+      try { localStorage.setItem(key, value); } catch { /* Session only. */ }
+    }
+    const storedGoal = Number(readPreference("it_goal_wpm"));
+    let customGoal = Number.isSafeInteger(storedGoal) && storedGoal >= 5 ? storedGoal : 0;
+    let goalWpm = 50;
+    let rematchWpm = 0;
+    let goalSource = "feel.starter";
+    let lastDeltaUpdate = 0;
+    let lastPaceElapsed = 0;
+    let filteredPace: number | undefined;
+    let shownPace: number | undefined;
+    let ghostWord = 0;
+    let ghostWordStart = 0;
+
+    function comparableKey() {
+      if ((currentMode !== "time" && currentMode !== "words") || customMistakeWords || isDailyQuoteActive) return undefined;
+      return JSON.stringify([
+        currentMode, currentMode === "time" ? targetDuration : targetWordCount,
+        currentWordbankName, tierSelect?.disabled ? null : getActiveTier(), strict,
+        activeBackspaceMode, selectedStopOnError, isIgnoreAccentsActive()
+      ]);
+    }
+
+    function refreshGoal() {
+      const key = comparableKey();
+      const lastWpm = key ? lastComparableScore(key, getTestHistory().filter(run => run.accuracy >= 90)) : undefined;
+      goalWpm = rematchWpm || customGoal || lastWpm || 50;
+      goalSource = rematchWpm ? "feel.this_score" : customGoal ? "test.mode_custom"
+        : lastWpm ? "feel.last_run" : "feel.starter";
+      const source = document.getElementById("goal-source")!;
+      const label = document.getElementById("ghost-label")!;
+      source.dataset.i18n = goalSource;
+      label.dataset.i18n = goalSource === "feel.last_run" ? "feel.race_last"
+        : goalSource === "feel.starter" ? "feel.try_starter" : "feel.race_target";
+      source.textContent = t(goalSource);
+      label.textContent = t(label.dataset.i18n);
+      goalPill.hidden = !goalPage || !key;
+      goalNumber.textContent = String(goalWpm);
+      goalAuto.hidden = !customGoal;
+      for (const button of goalPill.querySelectorAll("button")) button.disabled = testActive;
+    }
+
+    const hands = document.getElementById("gk-finger-zones");
+    handsSelect.value = handsMode(readPreference("it_hands_mode"));
+    function syncHands(focused = testActive && !testCompleted && !isIdlePaused) {
+      hands?.classList.toggle("hands-hidden", hideHands(handsMode(handsSelect.value), focused));
+    }
+    handsSelect.onchange = () => {
+      savePreference("it_hands_mode", handsSelect.value);
+      syncHands();
+    };
+    syncHands(false);
+
+    ghostToggle.checked = readPreference("it_ghost_enabled") === "1";
+    const ghostLoop = createGhostLoop(requestAnimationFrame.bind(window), cancelAnimationFrame.bind(window), time => {
+      const elapsed = Math.max(0, (time - startTime) / 1000);
+      const target = elapsed * goalWpm / 12;
+      while (ghostWord < wordsList.length - 1 && ghostWordStart + wordsList[ghostWord].length + 1 <= target) {
+        ghostWordStart += wordsList[ghostWord].length + 1;
+        ghostWord++;
+      }
+      const offset = wordOffsets[ghostWord];
+      const glyphs = glyphCache.get(cachedWordNodes[ghostWord]);
+      if (offset && glyphs) {
+        const position = target - ghostWordStart;
+        const nextWord = wordOffsets[ghostWord + 1];
+        const spaceEnd = nextWord && nextWord.y === offset.y
+          ? nextWord.x - offset.x : glyphs.end;
+        const ghostX = offset.x + ghostCharacterX(position, glyphs.lefts, glyphs.end, spaceEnd);
+        ghost.style.transform = `translate3d(${ghostX}px,${offset.y + caretYOffset}px,0)`;
+        ghost.classList.toggle("near-caret", offset.y + caretYOffset === targetCaretY &&
+          Math.abs(ghostX - targetCaretX) <= 2 * Math.max(1, glyphs.end / wordsList[ghostWord].length));
+        ghost.hidden = false;
+      }
+      if (elapsed >= 2 && time - lastDeltaUpdate >= 250) {
+        filteredPace = smoothPace(filteredPace, session.retained * 12 / elapsed - goalWpm, elapsed - lastPaceElapsed);
+        lastPaceElapsed = elapsed;
+        if (shownPace === undefined || Math.abs(filteredPace - shownPace) >= .8) {
+          shownPace = Math.round(filteredPace);
+        }
+        const delta = shownPace;
+        const text = t(delta > 0 ? "feel.ahead" : delta < 0 ? "feel.behind" : "feel.even",
+          {wpm: Math.abs(delta)});
+        if (paceDelta.textContent !== text) paceDelta.textContent = text;
+        paceDelta.hidden = false;
+        lastDeltaUpdate = time;
+      }
+    }, () => ghostToggle.checked && !goalPill.hidden && !cachedPrefersReduced &&
+      !document.hidden && testActive && !testCompleted && !isIdlePaused);
+
+    function stopGhost() {
+      ghostLoop.stop();
+      ghost.hidden = true;
+      paceDelta.hidden = true;
+    }
+    function syncGhost() {
+      stopGhost();
+      ghostLoop.start();
+    }
+    ghostToggle.onchange = () => {
+      savePreference("it_ghost_enabled", ghostToggle.checked ? "1" : "0");
+      syncGhost();
+    };
+    function setGoal(value: number) {
+      if (testActive) return;
+      rematchWpm = 0;
+      customGoal = value;
+      savePreference("it_goal_wpm", String(value));
+      refreshGoal();
+    }
+    document.getElementById("goal-down")!.onclick = () => setGoal(Math.max(5, goalWpm - 5));
+    document.getElementById("goal-up")!.onclick = () => setGoal(goalWpm + 5);
+    goalAuto.onclick = () => setGoal(0);
 
     function applyTransforms() {
       transformRafId = null;
       if (appliedScrollY === targetScrollY) return;
       appliedScrollY = targetScrollY;
-      wordsWrapper.style.transition = cachedPrefersReduced ? "none" : "transform 95ms ease-out";
-      wordsWrapper.style.transform = `translate3d(0, -${targetScrollY}px, 0)`;
+      passageTrack.style.transition = cachedPrefersReduced ? "none" : "transform 200ms cubic-bezier(.22,1,.36,1)";
+      passageTrack.style.transform = `translate3d(0, -${targetScrollY}px, 0)`;
     }
 
     function updateCaretPosition() {
@@ -2241,7 +2404,7 @@ const {
     function appendMoreWords(count: number) {
       const newWords = !customMistakeWords && isExamPreset(currentWordbankName)
         ? buildPresetWordStream(currentWordbankName, count)
-        : getRandomWords(count, getSelectedCorpus());
+        : getRandomWords(count, getSelectedCorpus(), wordsList.at(-1));
       const startIdx = wordsList.length;
       wordsList.push(...newWords);
 
@@ -2282,7 +2445,7 @@ const {
     function renderWords() {
       // The caret and text inherit one scroll transform, including mid-transition retargets.
       wordsWrapper.replaceChildren(caretEl);
-      wordsWrapper.style.transform = "translate3d(0, 0, 0)";
+      passageTrack.style.transform = "translate3d(0, 0, 0)";
 
       cachedWordNodes = [];
       cachedCharNodes = [];
@@ -2360,6 +2523,7 @@ const {
     }
 
     function resetTest(userInitiated: boolean = false, retry = false) {
+      rematchWpm = 0;
       if (!retry) restarts = 0;
       roastVersion++;
       syncRoast();
@@ -2469,8 +2633,8 @@ const {
       targetScrollY = 0;
       appliedScrollY = 0;
       activeWordCharSyncIndex = -1;
-      wordsWrapper.style.transition = "none";
-      wordsWrapper.style.transform = "translate3d(0, 0, 0)";
+      passageTrack.style.transition = "none";
+      passageTrack.style.transform = "translate3d(0, 0, 0)";
       if (currentMode !== "quote" && currentWordbankName !== "quote") {
         currentQuoteObj = null;
         (window as any).__currentQuoteObj = null;
@@ -2480,6 +2644,11 @@ const {
       wordInputs = [];
       updateTierControlAvailability();
       generateWords();
+      stopGhost();
+      ghostWord = ghostWordStart = lastDeltaUpdate = lastPaceElapsed = 0;
+      filteredPace = shownPace = undefined;
+      refreshGoal();
+      syncHands(false);
       if (currentMode === "custom") timerMetric.textContent = String(wordsList.length);
 
       if (wasActiveOrCompleted || userInitiated) revealPanel(typingSurfaceWrapper);
@@ -2514,12 +2683,17 @@ const {
       lastSecondCorrectChars = 0;
       perSecondInstantWpm = [];
       secondBySecondWpm = [];
+      for (const button of goalPill.querySelectorAll("button")) button.disabled = true;
+      syncHands(true);
+      syncGhost();
       runTimerLoop();
     }
 
     function pauseForIdle() {
       if (!testActive || testCompleted || isIdlePaused) return;
       isIdlePaused = true;
+      stopGhost();
+      syncHands(false);
       if (testContainer) {
         testContainer.classList.remove("engine-running");
       }
@@ -2551,10 +2725,13 @@ const {
       startTime += performance.now() - idlePausedAt;
       lastKeystrokeTime = performance.now();
       idlePausePrompt.classList.add("hidden");
+      syncHands(true);
+      syncGhost();
       runTimerLoop();
     }
 
     function handleVisibilityPause() {
+      syncGhost();
       if (strict && !document.hidden && testActive && currentMode === "time" && performance.now() - startTime >= targetDuration * 1000) finishTest();
       if (!strict && document.hidden && testActive && !testCompleted) {
         pauseForIdle();
@@ -2634,6 +2811,8 @@ const {
     }
 
     function finishTest() {
+      stopGhost();
+      syncHands(false);
       if (animationFrameId) {
         cancelAnimationFrame(animationFrameId);
         animationFrameId = null;
@@ -2711,8 +2890,13 @@ const {
       const completedWords = wordInputs.slice(0, currentWordIndex + 1).filter(word => word.trim()).length;
       const qualified = qualifies(elapsedSeconds, completedWords, correctKeystrokes, incorrectKeystrokes);
       if (!qualified) summary.consistency = null;
+      const raceAvailable = !goalPill.hidden && summary.totalKeystrokes > 0;
+      const raceGoal = raceAvailable && ghostToggle.checked ? goalWpm : undefined;
       const testSummary: CompletedTestSummary = {
         practiceLanguage: practiceLanguage(),
+        rematch: raceAvailable ? raceRematch(raceGoal, summary.netWpm, summary.accuracy, qualified) : undefined,
+        goal: raceGoal,
+        racedLast: goalSource === "feel.last_run",
         qualified,
         ...summary,
         breakdown: characterBreakdown(wordsList, wordInputs, currentWordIndex, currentInput, isIgnoreAccentsActive()),
@@ -2749,13 +2933,7 @@ const {
       }
 
       // Compare repeatable presets only. Never persist custom text or drill content.
-      const comparable = (currentMode === "time" || currentMode === "words")
-        && !customMistakeWords && !isDailyQuoteActive && correctKeystrokes + incorrectKeystrokes > 0;
-      const comparisonKey = comparable ? JSON.stringify([
-        currentMode, currentMode === "time" ? targetDuration : targetWordCount,
-        currentWordbankName, tierSelect?.disabled ? null : getActiveTier(), strict,
-        activeBackspaceMode, selectedStopOnError, isIgnoreAccentsActive()
-      ]) : undefined;
+      const comparisonKey = correctKeystrokes + incorrectKeystrokes > 0 ? comparableKey() : undefined;
       previousRunDelta = previousDelta(comparisonKey, testSummary.netWpm);
       saveTestResult({
         qualified,
@@ -2830,8 +3008,27 @@ const {
 
       const currentLevel = getXpProgressForLevel(lastProfileResult?.profile.xp ?? 0);
       document.getElementById("res-level-title")!.textContent = t("results.xp_level", lang, { level: currentLevel.level });
+      const goalResult = document.getElementById("goal-result")!;
+      goalResult.hidden = activeSummary.goal == null;
+      const raceButton = document.getElementById("race-score")!;
+      const rematch = activeSummary.rematch;
+      raceButton.hidden = !rematch;
+      if (rematch) {
+        raceButton.textContent = rematch.retry
+          ? t("feel.try_again", lang, {wpm: rematch.wpm}) : t("feel.race_score", lang);
+      }
+      if (activeSummary.goal != null) {
+        const gap = activeSummary.netWpm - activeSummary.goal;
+        const comparison = t(gap < 0 ? "feel.short" : gap > 0 ? "feel.faster" : "feel.matched",
+          lang, {wpm: Math.abs(gap)});
+        const accuracy = t("feel.race_accuracy", lang, {accuracy: activeSummary.accuracy});
+        goalResult.textContent = `${activeSummary.netWpm} WPM · ${comparison} · ${accuracy}`;
+        if (gap > 0 && activeSummary.accuracy < 90) {
+          goalResult.textContent += ` · ${t("feel.keep_target", lang)}`;
+        }
+      }
       const delta = document.getElementById("run-delta")!;
-      delta.hidden = previousRunDelta === null;
+      delta.hidden = previousRunDelta === null || (activeSummary.goal != null && activeSummary.racedLast);
       if (previousRunDelta !== null) {
         delta.textContent = t("run.previous", lang, {
           delta: new Intl.NumberFormat(lang, {signDisplay:"exceptZero"}).format(previousRunDelta)
@@ -4371,7 +4568,7 @@ const {
     modeBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const mode = (btn as HTMLElement).dataset.modeBtn as
-          "time" | "words" | "quote" | "custom" | "classics";
+          "time" | "words" | "quote" | "custom" | "classics" | "code" | "sentences";
         if (mode === currentMode && !testActive && !testCompleted) {
           if (mode === "quote") {
             isDailyQuoteActive = false;
@@ -4661,6 +4858,7 @@ const {
     updateTierControlAvailability();
 
     function handleLanguageChange(e: any) {
+      lastDeltaUpdate = 0;
       updatePracticeLanguage();
       const lang = e.detail?.language;
       // If results panel is visible, re-render JS-injected strings with updated translations without resetting back to typing mode
@@ -4703,6 +4901,16 @@ const {
 
     restartBtn.addEventListener("click", restartAttempt);
     btnModalRestart.addEventListener("click", restartAttempt);
+    document.getElementById("race-score")!.addEventListener("click", () => {
+      const rematch = lastCompletedSummary?.rematch;
+      if (!rematch) return;
+      restartAttempt();
+      rematchWpm = rematch.wpm;
+      ghostToggle.checked = true;
+      savePreference("it_ghost_enabled", "1");
+      refreshGoal();
+      focusTyping();
+    });
     btnNextTest.addEventListener("click", () => resetTest(true));
 
     btnTrainMistakes.addEventListener("click", () => {
@@ -5311,6 +5519,7 @@ const {
     plotObserver?.observe(document.getElementById("timeline-chart-svg")!);
 
     const cleanup = () => {
+      stopGhost();
       plotObserver?.disconnect();
       window.removeEventListener("typing-guide-ready", dispatchNextChar);
       window.removeEventListener("keydown", handleKeydown);

@@ -41,7 +41,7 @@ export const TOP_200_WORDS: string[] = [
 // ─────────────────────────────────────────────────────────────────────────────
 // TOP 1000 — genuine vocabulary extension; no repeats from TOP_200
 // ─────────────────────────────────────────────────────────────────────────────
-export const TOP_1000_WORDS: string[] = [
+const extendedEnglish: string[] = [
   ...TOP_200_WORDS,
   "are", "more", "was", "page", "has", "search", "free", "information",
   "site", "may", "news", "contact", "here", "business", "web", "view",
@@ -144,6 +144,14 @@ export const TOP_1000_WORDS: string[] = [
   "although", "drug", "pics", "western", "income", "force", "cash", "employment",
   "overall", "bay", "commission", "package", "contents", "seen", "players", "engine",
 ];
+
+// Keep common conversational and practical words in the default drill.
+const omittedDrillWords = new Set(
+  "copyright jan info faq url mar feb apr aug sep oct nov dec www pdf html http php xml rss isbn jpeg gif jpeg seo microsoft ebay yahoo google australia france europe david united federal ltd inc corp hosting downloads webmaster newsletter login forums affiliate affiliates advertising procurement database databases domain domains directory directories classifieds corporation manufacturers warranties pharmaceutical florida paul sony corporate wireless electronics engineering commission employment european western kingdom".split(" ")
+);
+export const TOP_1000_WORDS = [...new Set(extendedEnglish)]
+  .filter(word => /^[a-z]{1,11}$/.test(word) && !omittedDrillWords.has(word));
+
 
 // ─────────────────────────────────────────────────────────────────────────────
 // NUMBERS & PUNCTUATION — realistic tokens that blend naturally into sentences.
@@ -676,11 +684,22 @@ export const CLASSIC_PASSAGES: QuoteItem[] = [
 ];
 
 
-export function getRandomWords(count: number, wordbank: string[] = TOP_200_WORDS): string[] {
+export function getRandomWords(count: number, wordbank: string[] = TOP_200_WORDS, previous?: string): string[] {
+  if (!wordbank.length) return [];
   const words: string[] = [];
   for (let i = 0; i < count; i++) {
-    const randomIndex = Math.floor(Math.random() * wordbank.length);
-    words.push(wordbank[randomIndex]);
+    const index = Math.floor(Math.random() * wordbank.length);
+    let word = wordbank[index];
+    if (word === previous) {
+      for (let offset = 1; offset < wordbank.length; offset++) {
+        const alternative = wordbank[(index + offset) % wordbank.length];
+        if (alternative === previous) continue;
+        word = alternative;
+        break;
+      }
+    }
+    words.push(word);
+    previous = word;
   }
   return words;
 }

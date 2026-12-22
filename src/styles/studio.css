@@ -687,3 +687,37 @@ body.studio-zen #practice-language { visibility: hidden; }
 }
 
 #results-panel :is(#btn-open-certificate,#btn-dock-award,#res-rank-title)[hidden] { display:none !important; }
+
+#passage-track { position:relative; will-change:transform; }
+.pace-goal {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  position:relative; gap:4px 9px; margin:6px auto; color:var(--text-secondary);
+  font-size:12px; font-variant-numeric:tabular-nums;
+}
+.pace-goal[hidden] { display:none; }
+.pace-goal button, .pace-goal label {
+  min-height:32px; padding:4px 9px; border-radius:999px;
+  border:1px solid var(--reading-edge); background:var(--reading-glass);
+}
+.pace-goal label { display:inline-flex; align-items:center; gap:6px; }
+.pace-goal input { accent-color:var(--accent); }
+.pace-goal button:disabled { opacity:.5; }
+.pace-goal:has(#ghost-enabled:checked) { padding-bottom:20px; }
+#pace-delta { position:absolute; bottom:0; inset-inline:0; text-align:center; }
+@media (prefers-reduced-motion: reduce) {
+  .pace-goal:has(#ghost-enabled:checked) { padding-bottom:0; }
+}
+#ghost-caret {
+  position:absolute; z-index:2; top:0; left:0; width:2.5px; height:var(--ghost-height, 20px);
+  background:rgba(52, 211, 153, .78); border-radius:2px;
+  pointer-events:none; will-change:transform;
+  transition:opacity 90ms ease-out;
+}
+#ghost-caret.near-caret { opacity:.72; }
+#race-score[hidden] { display:none; }
+#typing-test-section #gk-finger-zones { transition:opacity 140ms ease, transform 140ms ease; }
+#typing-test-section #gk-finger-zones.hands-hidden { opacity:0; transform:translate3d(0,5px,0); }
+@media (prefers-reduced-motion: reduce) {
+  #passage-track, #typing-test-section #gk-finger-zones { transition:none !important; }
+  #ghost-caret { display:none; }
+}
