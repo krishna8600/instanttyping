@@ -1246,5 +1246,6 @@
   "feel.faster": "目標より{wpm} WPM速い",
   "feel.matched": "目標ペースに到達",
   "feel.race_accuracy": "正確さ{accuracy}%",
-  "feel.keep_target": "正確さ90%までは同じ目標"
+  "feel.keep_target": "正確さ90%までは同じ目標",
+  "results.xp_bonus_quote": "今日の名言 +{amount}"
 }

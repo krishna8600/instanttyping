@@ -333,17 +333,151 @@ html.dark #welcome .glossy-kbd {
 @media (prefers-reduced-motion:reduce) {
   #welcome .launch-test.glossy-cta,#welcome .launch-test.glossy-cta::after,#welcome .glossy-cta-arrow {transition:none}
 }
-/* One centered chevron for the mode, duration, count and preset menus. */
-#engine-toolbar :is(#phone-mode,#compact-time,#compact-count,#wordbank-select) {
-  appearance: none;
-  padding-right: 32px !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23717b89' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-  background-size: 16px 16px !important;
-  background-repeat: no-repeat !important;
-  background-position: right 9px center !important;
+/* Site-wide unified <select> & chevron system (2 sizes: 34px standard, 32px compact). */
+:root {
+  --select-chevron-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236E6E73' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --select-chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A7B4C8' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --select-chevron: var(--select-chevron-light);
+  --select-bg: #ffffff;
+  --select-border: rgba(0, 0, 0, 0.12);
+  --select-text: #1d1d1f;
+  --select-focus-ring: rgba(0, 114, 245, 0.16);
+  --select-height: 34px;
+  --select-height-compact: 32px;
 }
-#engine-toolbar #phone-mode, html.dark #engine-toolbar :is(#compact-count,#compact-time,#wordbank-select) {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23919ba9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+html.dark {
+  --select-chevron: var(--select-chevron-dark);
+  --select-bg: rgba(255, 255, 255, 0.06);
+  --select-border: rgba(255, 255, 255, 0.14);
+  --select-text: #f5f5f7;
+  --select-focus-ring: rgba(0, 114, 245, 0.26);
+}
+
+.it-select,
+#engine-toolbar :is(#phone-mode, #compact-time, #compact-count, #wordbank-select),
+#settings-panel select {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  height: var(--select-height);
+  min-height: var(--select-height);
+  padding: 0 34px 0 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--select-border);
+  background-color: var(--select-bg);
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 12px;
+  color: var(--select-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: -0.005em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.it-select--compact,
+#engine-toolbar > #wordbank-select-container #wordbank-select,
+#engine-toolbar :is(#compact-time, #compact-count) {
+  height: var(--select-height-compact);
+  min-height: var(--select-height-compact);
+}
+
+:is(.it-select, #engine-toolbar select, #settings-panel select):hover:not(:disabled) {
+  border-color: rgba(0, 0, 0, 0.24);
+}
+html.dark :is(.it-select, #engine-toolbar select, #settings-panel select):hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+:is(.it-select, #engine-toolbar select, #settings-panel select):focus-visible,
+:is(.it-select, #engine-toolbar select, #settings-panel select):focus {
+  outline: none;
+  border-color: #0072f5;
+  box-shadow: 0 0 0 3px var(--select-focus-ring);
+}
+
+:is(.it-select, #engine-toolbar select, #settings-panel select):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:is(.it-select, #engine-toolbar select, #settings-panel select) option,
+:is(.it-select, #engine-toolbar select, #settings-panel select) optgroup {
+  background-color: #ffffff;
+  color: #1d1d1f;
+}
+html.dark :is(.it-select, #engine-toolbar select, #settings-panel select) option,
+html.dark :is(.it-select, #engine-toolbar select, #settings-panel select) optgroup {
+  background-color: #1c1c1e;
+  color: #f5f5f7;
+}
+
+/* Inverted solid pill for mobile mode selector keeps chevron legible in both themes. */
+#engine-toolbar #phone-mode {
+  background-image: var(--select-chevron-dark);
+  border-color: transparent;
+}
+html.dark #engine-toolbar #phone-mode {
+  background-image: var(--select-chevron-light);
+}
+
+/* Keep Settings drawer label hierarchy uniform across every row without altering select text. */
+#settings-panel fieldset label[for]:not(:has(select)),
+#settings-panel fieldset label:has(select) > span,
+#settings-panel fieldset .studio-setting > span {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6e6e73;
+}
+html.dark #settings-panel fieldset label[for]:not(:has(select)),
+html.dark #settings-panel fieldset label:has(select) > span,
+html.dark #settings-panel fieldset .studio-setting > span {
+  color: #a7b4c8;
+}
+#settings-panel #btn-settings-sound-toggle {
+  width: var(--select-height);
+  height: var(--select-height);
+}
+#settings-panel #tier-select-container {
+  justify-content: space-between;
+  width: 100%;
+}
+#settings-panel #gk-toggle-label {
+  justify-content: space-between;
+  width: 100%;
+}
+#settings-panel #gk-toggle-text {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #6e6e73;
+}
+html.dark #settings-panel #gk-toggle-text {
+  color: #a7b4c8;
+}
+#settings-panel #sound-select-container {
+  align-items: center;
+}
+#settings-panel #sound-select-container,
+#settings-panel #tier-select-container,
+#settings-panel #backspace-select-container,
+#settings-panel #stop-on-error-container,
+#settings-panel #ignore-accents-container > div,
+#settings-panel #mascot-mode-container,
+#settings-panel #roast-mode-container {
+  font-family: var(--font-sans);
 }
 @media (min-width:881px) {
   #typing-test-container #engine-toolbar #time-options:not(:has(.preset-custom-dur)) {flex:0 0 clamp(245px,26vw,320px)}
@@ -504,8 +638,8 @@ html.dark #typing-test-section #gk-key-label {color:#81fbe0}
   .header-wrapper .pill-nav .brand-secondary {display:none}
 }
 @media(max-width:640px){
-  #engine-toolbar #settings-panel select {font-family:var(--font-sans)}
-  #engine-toolbar #settings-panel #tier-select {max-width:78%}
+  #engine-toolbar #settings-panel select {font-family:var(--font-sans);height:var(--select-height);min-height:var(--select-height);font-size:13px}
+  #engine-toolbar #settings-panel #tier-select {max-width:64%}
 }
 @media(max-width:768px){
   body:has(#settings-toggle-btn[aria-expanded="true"]) #main-content {position:relative;z-index:101}
@@ -539,14 +673,22 @@ html.dark #close-settings {color:#80f5db}
 #wordbank-select.wordbank-native-hidden {display:none!important}
 #wordbank-trigger:not([hidden]) {
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  height:34px;min-width:0;width:100%;padding:0 12px;border-radius:18px;
-  border:1px solid #70848a36;background:#ffffffb8;color:#20383e;
-  font:550 12px/1.2 var(--font-sans);cursor:pointer;
+  height:var(--select-height-compact);min-width:0;width:100%;padding:0 12px 0 14px;border-radius:9999px;
+  border:1px solid var(--select-border);background:var(--select-bg);color:var(--select-text);
+  font:500 13px/1.2 var(--font-sans);letter-spacing:-0.005em;cursor:pointer;
+  transition:border-color 0.15s ease,box-shadow 0.15s ease,background-color 0.15s ease;
 }
+#wordbank-trigger:not([hidden]):hover {border-color:rgba(0,0,0,0.24)}
+html.dark #wordbank-trigger:not([hidden]):hover {border-color:rgba(255,255,255,0.26)}
+#wordbank-trigger:not([hidden]):focus-visible {outline:none;border-color:#0072f5;box-shadow:0 0 0 3px var(--select-focus-ring)}
 #wordbank-current {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wordbank-chevron {flex:none;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
-#wordbank-trigger[aria-expanded=true] .wordbank-chevron {transform:rotate(225deg);margin-top:3px}
-html.dark #wordbank-trigger:not([hidden]) {background:#16262f;color:#dcefed;border-color:#91aea32e}
+.wordbank-chevron {
+  flex:none;width:12px;height:12px;
+  background-image:var(--select-chevron);background-repeat:no-repeat;
+  background-position:center;background-size:12px 12px;
+  transition:transform 0.18s cubic-bezier(0.16,1,0.3,1);
+}
+#wordbank-trigger[aria-expanded=true] .wordbank-chevron {transform:rotate(180deg)}
 #wordbank-menu {
   position:fixed;inset:auto;margin:0;padding:7px;border:1px solid #8aa6a348;
   border-radius:17px;background:#f8fcfc;color:#1d3137;box-shadow:0 16px 44px #00151d46;
@@ -563,7 +705,7 @@ html.dark .wordbank-group-title {color:#98b8b7}
 .wordbank-option[aria-selected=true] {background:#a8e6d8;color:#124844;font-weight:650}
 html.dark .wordbank-option[aria-selected=true] {background:#28534f;color:#baffea}
 .wordbank-option[aria-selected=true]::after {content:'✓';flex:none}
-@media(max-width:640px){#wordbank-trigger:not([hidden]){height:42px}.wordbank-option{min-height:44px}}
+@media(max-width:640px){#wordbank-trigger:not([hidden]){height:var(--select-height)}.wordbank-option{min-height:44px}}
 
 /* Keep the guide responsive without repainting a filtered hand on each key. */
 body.engine-running #gk-finger-zones svg { filter: none; }

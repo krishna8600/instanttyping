@@ -1246,5 +1246,6 @@
   "feel.faster": "목표보다 {wpm} WPM 빠름",
   "feel.matched": "목표 페이스 달성",
   "feel.race_accuracy": "정확도 {accuracy}%",
-  "feel.keep_target": "정확도 90%까지 같은 목표 유지"
+  "feel.keep_target": "정확도 90%까지 같은 목표 유지",
+  "results.xp_bonus_quote": "오늘의 문장 +{amount}"
 }

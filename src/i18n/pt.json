@@ -1246,5 +1246,6 @@
   "feel.faster": "{wpm} PPM mais rápido",
   "feel.matched": "Ritmo igualado",
   "feel.race_accuracy": "{accuracy}% de precisão",
-  "feel.keep_target": "Mesma meta até 90% de precisão"
+  "feel.keep_target": "Mesma meta até 90% de precisão",
+  "results.xp_bonus_quote": "Citação do dia +{amount}"
 }

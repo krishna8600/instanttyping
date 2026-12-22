@@ -61,7 +61,7 @@ const {
     class="relative z-30 premium-card !mb-0 flex flex-wrap items-center justify-between gap-1.5 !py-1.5 !px-3 text-xs sm:text-sm max-w-full min-w-0"
   >
     <!-- Native mode picker on narrow screens, sharing the tab actions. -->
-    <select id="phone-mode" aria-label="Test modes" data-i18n-aria-label="footer.test_modes">
+    <select id="phone-mode" class="it-select" aria-label="Test modes" data-i18n-aria-label="footer.test_modes">
       {["time", "words", "sentences", "quote", "classics", "custom", "code"].map(mode => (
         <option value={mode} selected={mode === initialMode}
           data-i18n={mode === "time" || mode === "words" ? "test." + mode : "test.mode_" + mode}>
@@ -143,7 +143,7 @@ const {
         data-i18n="test.time"
         >Duration:</span
       >
-      <select id="compact-time" class="studio-compact" aria-label="Duration" data-i18n-aria-label="a11y.test_duration">
+      <select id="compact-time" class="studio-compact it-select it-select--compact" aria-label="Duration" data-i18n-aria-label="a11y.test_duration">
         {[15, 30, 60, 120, 180].map(seconds => <option value={seconds}>{seconds}s</option>)}
       </select>
       <div class="seg" style="--n:5" role="radiogroup" data-i18n-aria-label="a11y.test_duration" aria-label="Test duration">
@@ -164,7 +164,7 @@ const {
       id="words-options"
       class="hidden items-center gap-1.5 font-mono animate-spring-enter max-w-full min-w-0 flex-wrap"
     >
-      <select id="compact-count" class="studio-compact" aria-label="Words" data-i18n-aria-label="test.words">
+      <select id="compact-count" class="studio-compact it-select it-select--compact" aria-label="Words" data-i18n-aria-label="test.words">
         {[10, 25, 50, 100].map(count => <option value={count}>{count}</option>)}
       </select>
       <span
@@ -211,8 +211,8 @@ const {
       >
       <select
         id="wordbank-select"
-        class="w-full sm:w-auto max-w-full min-w-0 flex-1 sm:flex-initial truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
-       data-i18n-aria-label="a11y.select_word_bank" aria-label="Select word bank">
+        class="it-select it-select--compact w-full sm:w-auto max-w-full min-w-0 flex-1 sm:flex-initial truncate"
+        data-i18n-aria-label="a11y.select_word_bank" aria-label="Select word bank">
         <option class="dark:bg-[#1D1D1F]" value="top200" data-i18n="options.corpus_top200"
           >Common Words (Top 200)</option
         >
@@ -316,7 +316,7 @@ const {
         </button>
         <select
           id="sound-select"
-          class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+          class="it-select min-w-0 max-w-full truncate"
         >
           {soundPresets.map(({id, label}) => (
             <option class="dark:bg-[#1D1D1F]" value={id} data-i18n={'options.sound_' + id}>{label}</option>
@@ -346,7 +346,7 @@ const {
       >
       <select
         id="tier-select"
-        class="max-w-full min-w-0 truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        class="it-select max-w-full min-w-0 truncate"
         aria-label="Difficulty tier"
         data-i18n-aria-label="settings.tier_aria"
       >
@@ -365,9 +365,9 @@ const {
         <label class="studio-setting"><span data-i18n="studio.coach">Coach mode</span>
           <input type="checkbox" id="coach-mode" checked class="accent-blue-500" />
         </label>
-    <label class="flex items-center justify-between gap-2" for="caret-mode">
+    <label class="studio-setting" for="caret-mode">
       <span data-i18n="flow.caret">Caret</span>
-      <select id="caret-mode" class="rounded-full border border-current/20 bg-transparent px-3 py-2">
+      <select id="caret-mode" class="it-select min-w-0 max-w-full truncate">
         {['smooth', 'instant', 'block', 'underline'].map(mode => (
           <option class="dark:bg-[#1D1D1F]" value={mode} data-i18n={`flow.${mode}`}>{mode}</option>
         ))}
@@ -387,7 +387,7 @@ const {
       >
       <select
         id="backspace-select"
-        class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        class="it-select min-w-0 max-w-full truncate"
       >
         <option class="dark:bg-[#1D1D1F]" value="full" data-i18n="options.backspace_full">Full</option>
         <option class="dark:bg-[#1D1D1F]" value="current" data-i18n="options.backspace_current">Current Word Only</option>
@@ -407,7 +407,7 @@ const {
       >
       <select
         id="stop-on-error-select"
-        class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        class="it-select min-w-0 max-w-full truncate"
       >
         <option class="dark:bg-[#1D1D1F]" value="off" data-i18n="options.off">Off</option>
         <option class="dark:bg-[#1D1D1F]" value="on" data-i18n="options.on">On</option>
@@ -429,7 +429,7 @@ const {
         <select
           id="ignore-accents-select"
           aria-describedby="ignore-accents-help"
-          class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] disabled:opacity-50 disabled:cursor-not-allowed appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+          class="it-select min-w-0 max-w-full truncate"
         >
           <option class="dark:bg-[#1D1D1F]" value="off" data-i18n="options.off">Off</option>
           <option class="dark:bg-[#1D1D1F]" value="on" data-i18n="options.on">On</option>
@@ -438,9 +438,9 @@ const {
       <small id="ignore-accents-help" class="text-[10.5px] leading-snug text-[#6E6E73] dark:text-[#A1A1A6]" data-i18n="settings.ignore_accents_help">Accept plain letters on US keyboards (e.g. o for ö, s for ß).</small>
     </div>
 
-      <label class="studio-setting">
+      <label class="studio-setting" for="hands-mode">
         <span data-i18n="feel.hands">Hands</span>
-        <select id="hands-mode" class="rounded-full border border-current/20 bg-transparent px-3 py-2">
+        <select id="hands-mode" class="it-select min-w-0 max-w-full truncate">
           <option value="auto" data-i18n="feel.auto">Auto-hide</option>
           <option value="on" selected data-i18n="feel.on">Always on</option>
           <option value="off" data-i18n="options.off">Off</option>
@@ -458,7 +458,7 @@ const {
       >
       <select
         id="theme-select"
-        class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        class="it-select min-w-0 max-w-full truncate"
       >
         <option class="dark:bg-[#1D1D1F]" value="default" data-i18n="options.theme_default">Default</option>
         <option class="dark:bg-[#1D1D1F]" value="theme-cyberpunk" data-i18n="options.theme_cyberpunk"
@@ -484,7 +484,7 @@ const {
       >Mascot</label>
       <select
         id="mascot-mode-select"
-        class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        class="it-select min-w-0 max-w-full truncate"
       >
         <option class="dark:bg-[#1D1D1F]" value="off" data-i18n="options.off">Off</option>
         <option class="dark:bg-[#1D1D1F]" value="on" data-i18n="options.on">On</option>
@@ -503,7 +503,7 @@ const {
       >Roast Mode</label>
       <select
         id="roast-mode-select"
-        class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        class="it-select min-w-0 max-w-full truncate"
       >
         <option class="dark:bg-[#1D1D1F]" value="off" data-i18n="options.off">Off</option>
         <option class="dark:bg-[#1D1D1F]" value="friendly" data-i18n="dash.friendly">Friendly</option>

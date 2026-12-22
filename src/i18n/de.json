@@ -1246,5 +1246,6 @@
   "feel.faster": "{wpm} WPM schneller",
   "feel.matched": "Tempo erreicht",
   "feel.race_accuracy": "{accuracy}% Genauigkeit",
-  "feel.keep_target": "Gleiches Ziel bis 90% Genauigkeit"
+  "feel.keep_target": "Gleiches Ziel bis 90% Genauigkeit",
+  "results.xp_bonus_quote": "Zitat des Tages +{amount}"
 }
