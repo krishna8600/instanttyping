@@ -15,7 +15,17 @@ const friendly = group('kind', 5);
 const savage = [...group('dash', 8), ...group('savage', 8)];
 const mixed = [...savage, ...group('family', 6), ...group('dating', 6)];
 
+// The engine weights eligible categories. Direct trigger selection stays deterministic.
+export function chooseRunRoast(...args: Parameters<typeof chooseRoast>) {
+  return selectRoast(true, ...args);
+}
+
 export function chooseRoast(mode: Personality, run: Run, record: boolean, restarts: number,
+  hour: number, recent: string[], random = Math.random) {
+  return selectRoast(false, mode, run, record, restarts, hour, recent, random);
+}
+
+function selectRoast(weighted: boolean, mode: Personality, run: Run, record: boolean, restarts: number,
   hour: number, recent: string[], random = Math.random) {
   if (mode === 'off') return null;
   const { netWpm: wpm, incorrectChars: errors, accuracy } = run;
@@ -44,7 +54,22 @@ export function chooseRoast(mode: Personality, run: Run, record: boolean, restar
   });
   const special = mode !== 'friendly' && triggers.find(id => !recent.includes(id));
   const fresh = pool.filter(id => !recent.includes(id));
-  const id = special || fresh[Math.floor(random() * fresh.length)] ||
+  function pickMixed() {
+    const categories: [number, string[]][] = [
+      [35, special ? [special] : []],
+      [30, fresh.filter(id => id.startsWith('dash'))],
+      [15, fresh.filter(id => id.startsWith('savage'))],
+      [10, fresh.filter(id => id.startsWith('family'))],
+      [10, fresh.filter(id => id.startsWith('dating'))],
+    ];
+    const available = categories.filter(([,ids]) => ids.length);
+    let roll = random() * available.reduce((sum, [weight]) => sum + weight, 0);
+    for (const [weight, ids] of available) {
+      roll -= weight;
+      if (roll < 0) return ids[Math.floor(random() * ids.length)];
+    }
+  }
+  const id = (weighted && mode === 'mixed' ? pickMixed() : special) || fresh[Math.floor(random() * fresh.length)] ||
     recent.find(old => pool.includes(old))!;
   return { id, params: { wpm, errors, key }, history: [...recent.filter(old => old !== id), id].slice(-8) };
 }

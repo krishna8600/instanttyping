@@ -1201,5 +1201,14 @@
   "guide.hint_plain": "기본 키",
   "hero.enter_hint": "또는 누르기",
   "hero.fullscreen_enter": "전체 화면",
-  "hero.fullscreen_exit": "전체 화면 종료"
+  "hero.fullscreen_exit": "전체 화면 종료",
+  "panel.typing": "입력",
+  "panel.look": "화면",
+  "panel.personality": "캐릭터",
+  "panel.preview": "미리 듣기",
+  "panel.practice": "연습 언어",
+  "panel.time": "0초보다 긴 시간을 입력하세요.",
+  "run.previous": "지난 기록 대비 {delta} WPM",
+  "run.include": "이미지에 대시의 한마디 넣기",
+  "run.milestones": "목표"
 }

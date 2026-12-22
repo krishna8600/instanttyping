@@ -1201,5 +1201,14 @@
   "guide.hint_plain": "Plain key",
   "hero.enter_hint": "or press",
   "hero.fullscreen_enter": "Full screen",
-  "hero.fullscreen_exit": "Exit full screen"
+  "hero.fullscreen_exit": "Exit full screen",
+  "panel.typing": "Typing",
+  "panel.look": "Appearance",
+  "panel.personality": "Personality",
+  "panel.preview": "Preview",
+  "panel.practice": "Practice language",
+  "panel.time": "Enter a time greater than zero.",
+  "run.previous": "{delta} WPM vs last run",
+  "run.include": "Include Dash on the image",
+  "run.milestones": "Milestones"
 }

@@ -1201,5 +1201,14 @@
   "guide.hint_plain": "Tasto base",
   "hero.enter_hint": "o premi",
   "hero.fullscreen_enter": "Schermo intero",
-  "hero.fullscreen_exit": "Esci da schermo intero"
+  "hero.fullscreen_exit": "Esci da schermo intero",
+  "panel.typing": "Digitazione",
+  "panel.look": "Aspetto",
+  "panel.personality": "Personalità",
+  "panel.preview": "Ascolta",
+  "panel.practice": "Lingua di pratica",
+  "panel.time": "Inserisci una durata maggiore di zero.",
+  "run.previous": "{delta} PPM rispetto all’ultimo test",
+  "run.include": "Includi Dash nell’immagine",
+  "run.milestones": "Traguardi"
 }

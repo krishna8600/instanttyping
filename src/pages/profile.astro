@@ -40,6 +40,10 @@ const description = 'Track your typing progress: level, XP, daily streaks and ac
         </div>
       </section>
 
+      <section class="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 mb-4">
+        <h2 class="font-semibold mb-3" data-i18n="run.milestones">Milestones</h2>
+        <ul id="milestones" class="space-y-3 text-sm"></ul>
+      </section>
       <!-- Stats grid -->
       <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
         <div class="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4 text-center">
@@ -243,6 +247,24 @@ const description = 'Track your typing progress: level, XP, daily streaks and ac
         if (statTime) statTime.textContent = fmtTime(p.stats.totalSecondsTyped);
 
         const st = p.streak;
+        const milestones = document.getElementById('milestones')!;
+        milestones.replaceChildren();
+        const tests = p.stats.testsCompleted || 0;
+        const weekly = (st.longest || 0) < 7;
+        const targets = [
+          [tests < 10 ? 'ten_tests' : 'hundred_tests', tests, tests < 10 ? 10 : 100],
+          ['speed_50', p.stats.bestWpm || 0, 50],
+          [weekly ? 'week_streak' : 'month_streak', (st.longest || 0) >= 30 ? st.longest : st.current || 0, weekly ? 7 : 30]
+        ] as const;
+        for (const [id, value, target] of targets) {
+          const row = document.createElement('li');
+          const label = document.createElement('span');
+          label.textContent = t('achievement.' + id + '.desc', currentLang);
+          const count = document.createElement('strong');
+          count.textContent = value >= target ? '✓' : value.toLocaleString(currentLang) + ' / ' + target;
+          row.append(label, count);
+          milestones.append(row);
+        }
         const streakCurrent = document.getElementById('streak-current');
         if (streakCurrent) streakCurrent.textContent = String(st.current || 0);
 

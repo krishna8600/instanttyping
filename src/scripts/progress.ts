@@ -220,7 +220,7 @@ export function getDailyProgress(): { done: number; goal: number } {
   return { done: s.dailyTests[todayKey()] || 0, goal: DAILY_GOAL };
 }
 
-export function recordModePb(modeKey: string, wpm: number, keystrokes: number = -1): { pb: number; isNewPb: boolean; gap: number | null } {
+export function recordModePb(modeKey: string, wpm: number, keystrokes: number = -1): { pb: number; isNewPb: boolean; gap: number | null; improvement?: number } {
   const s = loadProgress();
   const prevPb = s.pbs[modeKey] || 0;
   if (keystrokes === 0 || wpm <= 0) {
@@ -230,7 +230,7 @@ export function recordModePb(modeKey: string, wpm: number, keystrokes: number = 
     const rounded = Math.round(wpm * 10) / 10;
     s.pbs[modeKey] = rounded;
     saveProgress(s);
-    return { pb: rounded, isNewPb: prevPb > 0, gap: null };
+    return { pb: rounded, isNewPb: prevPb > 0, gap: null, ...(prevPb > 0 ? { improvement: rounded - prevPb } : {}) };
   }
   const diff = prevPb - wpm;
   return { pb: prevPb, isNewPb: false, gap: diff > 0 ? Math.max(1, Math.ceil(diff)) : null };

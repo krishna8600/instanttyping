@@ -81,3 +81,17 @@ for (const lang of ['en','de','es','fr','it','ja','ko','pt']) {
     }
   });
 }
+
+test('the most recent language request wins even for cached dictionaries', async () => {
+  const { setLanguage, getLanguage } = await import('./index.ts');
+  const previous = getLanguage();
+  const saved = DICTIONARIES.fr;
+  DICTIONARIES.fr = { sample: 'test' };
+  try {
+    await Promise.all([setLanguage('fr'), setLanguage('en')]);
+    assert.equal(getLanguage(), 'en');
+  } finally {
+    DICTIONARIES.fr = saved;
+    await setLanguage(previous);
+  }
+});

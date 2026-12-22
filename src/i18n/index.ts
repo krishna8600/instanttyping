@@ -223,15 +223,16 @@ export function updateDOM(lang: SupportedLanguage = getLanguage()) {
   window.dispatchEvent(new CustomEvent("instanttyping:i18nready", { detail: { language: lang } }));
 }
 
+let languageRequest = 0;
 export async function setLanguage(lang: SupportedLanguage): Promise<void> {
   if (!isSupportedLanguage(lang)) return;
+  const request = ++languageRequest;
+  await loadLanguage(lang);
+  if (request !== languageRequest || !DICTIONARIES[lang]) return;
   currentLanguage = lang;
   try {
     localStorage.setItem(STORAGE_KEY, lang);
   } catch {}
-
-  await loadLanguage(lang);
-  if (lang !== getLanguage()) return;
   updateDOM(lang);
 
   if (typeof window !== "undefined") {

@@ -132,6 +132,7 @@ const faqs = [
                 <span class="pr-3 text-xs text-[var(--text-secondary)] font-mono" id="unit-seconds" data-i18n="wpm_calc.unit_sec">sec</span>
               </div>
             </div>
+      <p id="duration-warning" hidden role="alert" class="col-span-full text-sm font-medium text-red-700 dark:text-red-300" data-i18n="panel.time">Enter a time greater than zero.</p>
           </div>
         </div>
       </div>
@@ -278,7 +279,21 @@ const faqs = [
 
       const totalMinutes = mins + (secs / 60);
 
-      if (totalMinutes <= 0 || chars <= 0) {
+      const invalid = !(totalMinutes > 0);
+      document.getElementById('duration-warning')!.hidden = !invalid;
+      for (const input of [inputMinutes,inputSeconds]) {
+        input?.setAttribute('aria-invalid', String(invalid));
+        input?.setAttribute('aria-describedby', 'duration-warning');
+      }
+      if (resRank) resRank.hidden = invalid;
+      if (invalid) {
+        for (const output of [resNetWpm,resGrossWpm,resAccuracy,resCpm,resKph]) {
+          if (output) output.textContent = '—';
+        }
+        compare(0);
+        return;
+      }
+      if (chars <= 0) {
         if (resNetWpm) resNetWpm.textContent = '0';
         if (resGrossWpm) resGrossWpm.textContent = '0 WPM';
         if (resAccuracy) resAccuracy.textContent = '—';

@@ -1201,5 +1201,14 @@
   "guide.hint_plain": "Tecla simple",
   "hero.enter_hint": "o pulsa",
   "hero.fullscreen_enter": "Pantalla completa",
-  "hero.fullscreen_exit": "Salir de pantalla completa"
+  "hero.fullscreen_exit": "Salir de pantalla completa",
+  "panel.typing": "Escritura",
+  "panel.look": "Apariencia",
+  "panel.personality": "Personalidad",
+  "panel.preview": "Escuchar",
+  "panel.practice": "Idioma de práctica",
+  "panel.time": "Indica un tiempo mayor que cero.",
+  "run.previous": "{delta} PPM frente al intento anterior",
+  "run.include": "Incluir a Dash en la imagen",
+  "run.milestones": "Metas"
 }

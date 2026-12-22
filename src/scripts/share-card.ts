@@ -1,6 +1,6 @@
 import { t } from "../i18n";
 // src/scripts/share-card.ts — Monochrome shareable result card & copy text
-// Generates 1200x630 monochrome PNG + clipboard text summary.
+// Generates a 1200px-wide PNG + clipboard text summary.
 
 export interface ShareData {
   wpm: number;
@@ -9,6 +9,8 @@ export interface ShareData {
   date: string;
   rank?: string;
   quoteAttribution?: string;
+  bestImprovement?: number;
+  reaction?: string;
   isMobile?: boolean;
 }
 
@@ -32,7 +34,8 @@ export function generateShareText(data: ShareData): string {
 
 export async function generateShareImage(data: ShareData): Promise<Blob> {
   const W = 1200;
-  const H = 630;
+  const best = Math.round(data.bestImprovement ?? 0);
+  const H = 660 + (data.reaction ? 100 : 0) + (best > 0 ? 50 : 0) + (data.quoteAttribution ? 46 : 0);
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
@@ -126,7 +129,32 @@ export async function generateShareImage(data: ShareData): Promise<Blob> {
     ctx.textAlign = 'center';
     let attr = data.quoteAttribution;
     if (attr.length > 75) attr = attr.slice(0, 72) + '...';
-    ctx.fillText(attr, W / 2, 505);
+    ctx.fillText(attr, W / 2, 537);
+  }
+
+  let y = data.quoteAttribution ? 588 : 542;
+  ctx.textAlign = 'center';
+  if (best > 0) {
+    ctx.fillStyle = '#99caff';
+    ctx.font = `600 26px ${BRAND.font}`;
+    ctx.fillText(`${t('results.new_best')}  ·  +${best} WPM`, W / 2, y, W - 140);
+    y += 50;
+  }
+  if (data.reaction) {
+    ctx.fillStyle = BRAND.text;
+    ctx.font = `500 24px ${BRAND.font}`;
+    const lines: string[] = [];
+    let line = '';
+    for (const word of data.reaction.split(/(\s+|[一-龯ぁ-んァ-ン])/u)) {
+      if (line && ctx.measureText(line + word).width > W - 160) {
+        lines.push(line.trim());
+        line = '';
+      }
+      line += word;
+    }
+    lines.push(line.trim());
+    if (lines.length > 3) lines.splice(2, lines.length - 2, lines.slice(2).join(' '));
+    lines.forEach((text,i) => ctx.fillText(text, W / 2, y + i * 31, W - 140));
   }
 
   // Device badge (mobile vs desktop)

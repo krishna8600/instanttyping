@@ -351,16 +351,41 @@ async function nature(ctx: AudioContext) {
   quietTimer = window.setTimeout(stopVoices, 6500);
 }
 
+let previewTimer: number | undefined;
+function endPreview() {
+  if (previewTimer === undefined) return;
+  window.clearTimeout(previewTimer);
+  previewTimer = undefined;
+  stopVoices();
+  applyMasterVolume();
+}
+
+// An explicit audition is independent of the saved typing sound and mute state.
+export function previewSound(theme: SoundTheme) {
+  const ctx = ensureAudioContext();
+  if (!ctx) return;
+  endPreview();
+  stopVoices();
+  getMasterGainNode()?.gain.setValueAtTime(((currentVolume || preMuteVolume) / 100) ** 2, ctx.currentTime);
+  previewTimer = window.setTimeout(endPreview, 1800);
+  playTone(theme, "a", false, false);
+}
+
 export function playKeyStrokeSound(key: string, isSpace = false, isError = false): void {
+  endPreview();
   if (!soundEnabled || currentVolume === 0) return;
+  playTone(currentTheme, key, isSpace, isError);
+}
+
+function playTone(theme: SoundTheme, key: string, isSpace: boolean, isError: boolean) {
   try {
     const ctx = ensureAudioContext();
     if (!ctx) return;
-    if (currentTheme === 'thock' || currentTheme === 'tactile') {
+    if (theme === 'thock' || theme === 'tactile') {
       const output = getMasterGainNode();
       if (!output) return;
       const now = ctx.currentTime;
-      const crisp = currentTheme === 'tactile';
+      const crisp = theme === 'tactile';
       const pitch = (0.97 + Math.random() * 0.06) * (isSpace ? 0.82 : 1);
       // Short attack followed by a lower, damped keycap resonance.
       for (const attack of [true, false]) {
@@ -379,12 +404,12 @@ export function playKeyStrokeSound(key: string, isSpace = false, isError = false
         osc.start(now);
         osc.stop(now + duration);
       }
-    } else if (currentTheme === 'piano') {
+    } else if (theme === 'piano') {
       const token = generation;
       void piano(ctx, isError).catch(() => {
         if (token === generation) playVoice(ctx, 'piano', key, isSpace, isError);
       });
-    } else if (currentTheme === 'classic_piano') {
+    } else if (theme === 'classic_piano') {
       playVoice(ctx, 'classic_piano', key, isSpace, isError);
     } else {
       const token = generation;

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setSoundTheme, getSoundTheme, initAudioFromStorage } from './audio.ts';
-import { calculateMetrics, calculateInstantaneousWpm, finalSample } from './metrics.ts';
+import { previewSound, setSoundTheme, getSoundTheme, initAudioFromStorage } from './audio.ts';
+import { previousDelta, calculateMetrics, calculateInstantaneousWpm, finalSample } from './metrics.ts';
 
 test('each sound selection survives synchronous UI resync on the first click', t => {
   const events = new EventTarget();
@@ -36,4 +36,22 @@ test('steadiness needs at least two samples with measurable speed',()=>{
   for(const series of [[],[50],[0,0]]) assert.equal(calculateMetrics(5,0,1,series).consistency,null);
   assert.equal(calculateMetrics(10,0,2,[60,60]).consistency,100);
   assert.equal(calculateMetrics(10,0,2,[0,120]).consistency,0);
+});
+
+test('auditions leave the chosen typing preset unchanged without audio support', () => {
+  const selected = getSoundTheme();
+  for (const theme of ['nature','piano','classic_piano','thock','tactile'] as const) {
+    previewSound(theme);
+    assert.equal(getSoundTheme(), selected);
+  }
+});
+
+test('only the latest comparable completed run supplies the WPM delta', () => {
+  const history = [{netWpm:98},{comparisonKey:'30-de',netWpm:99},
+    {comparisonKey:'60-en',netWpm:60},{comparisonKey:'60-en',netWpm:70}];
+  assert.equal(previousDelta('60-en',66,history),6);
+  assert.equal(previousDelta('60-en',55,history),-5);
+  assert.equal(previousDelta('60-en',60,history),0);
+  assert.equal(previousDelta('30-en',66,history),null);
+  assert.equal(previousDelta(undefined,66,history),null);
 });

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {chooseRoast, personality} from './roasts.ts';
+import {chooseRunRoast, chooseRoast, personality} from './roasts.ts';
 const run = {netWpm:60, incorrectChars:2, accuracy:95, keyMistakes:{}};
 for (const [id, patch, pb, retries, hour] of [
   ['slow',{netWpm:44,incorrectChars:10},false,0,11],
@@ -38,4 +38,18 @@ test('Friendly stays gentle and Savage excludes family and dating',()=>{
       history=next.history;
     }
   }
+});
+
+test('Mixed distributes eligible categories and excludes recent or unearned reactions', () => {
+  const counts: Record<string, number> = {};
+  for (let i = 0; i < 100; i++) {
+    const random = () => (i + .5) / 100;
+    const first = chooseRunRoast('mixed',run,true,0,11,[],random)!;
+    const category = first.id.replace(/[0-9]+$/, '');
+    counts[category] = (counts[category] || 0) + 1;
+    const next = chooseRunRoast('mixed',run,false,0,11,first.history,random)!;
+    assert.notEqual(next.id, first.id);
+    assert.ok(!['record','dating6','family4'].includes(next.id));
+  }
+  assert.deepEqual(counts,{record:35,dash:30,savage:15,family:10,dating:10});
 });

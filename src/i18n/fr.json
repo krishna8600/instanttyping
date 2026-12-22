@@ -1201,5 +1201,14 @@
   "guide.hint_plain": "Touche simple",
   "hero.enter_hint": "ou appuyez sur",
   "hero.fullscreen_enter": "Plein écran",
-  "hero.fullscreen_exit": "Quitter le plein écran"
+  "hero.fullscreen_exit": "Quitter le plein écran",
+  "panel.typing": "Saisie",
+  "panel.look": "Apparence",
+  "panel.personality": "Personnalité",
+  "panel.preview": "Écouter",
+  "panel.practice": "Langue de pratique",
+  "panel.time": "Saisissez une durée supérieure à zéro.",
+  "run.previous": "{delta} MPM par rapport au dernier essai",
+  "run.include": "Inclure Dash sur l’image",
+  "run.milestones": "Étapes"
 }

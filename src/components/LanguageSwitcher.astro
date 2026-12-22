@@ -350,13 +350,18 @@ import { LANGUAGES } from "../i18n";
       toggleMenu();
     };
 
+    let request = 0;
     const options = menuEl.querySelectorAll<HTMLButtonElement>(".lang-option-btn");
     options.forEach((opt) => {
       opt.onclick = (e) => {
         e.stopPropagation();
         const code = opt.getAttribute("data-lang-code") as SupportedLanguage;
         if (code) {
-          setLanguage(code);
+          const ticket = ++request;
+          btnEl.setAttribute("aria-busy", "true");
+          void setLanguage(code).finally(() => {
+            if (ticket === request) btnEl.removeAttribute("aria-busy");
+          });
         }
         closeMenu();
         btnEl.focus();

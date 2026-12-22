@@ -1201,5 +1201,14 @@
   "guide.hint_plain": "通常キー",
   "hero.enter_hint": "または押す",
   "hero.fullscreen_enter": "全画面表示",
-  "hero.fullscreen_exit": "全画面を終了"
+  "hero.fullscreen_exit": "全画面を終了",
+  "panel.typing": "入力",
+  "panel.look": "表示",
+  "panel.personality": "キャラクター",
+  "panel.preview": "試聴",
+  "panel.practice": "練習言語",
+  "panel.time": "0秒より長い時間を入力してください。",
+  "run.previous": "前回比 {delta} WPM",
+  "run.include": "画像にダッシュのコメントを入れる",
+  "run.milestones": "目標"
 }

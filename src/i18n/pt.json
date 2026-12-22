@@ -1201,5 +1201,14 @@
   "guide.hint_plain": "Tecla simples",
   "hero.enter_hint": "ou pressione",
   "hero.fullscreen_enter": "Tela cheia",
-  "hero.fullscreen_exit": "Sair da tela cheia"
+  "hero.fullscreen_exit": "Sair da tela cheia",
+  "panel.typing": "Digitação",
+  "panel.look": "Aparência",
+  "panel.personality": "Personalidade",
+  "panel.preview": "Ouvir",
+  "panel.practice": "Idioma de treino",
+  "panel.time": "Informe um tempo maior que zero.",
+  "run.previous": "{delta} PPM em relação ao último teste",
+  "run.include": "Incluir Dash na imagem",
+  "run.milestones": "Metas"
 }

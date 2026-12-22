@@ -616,3 +616,72 @@ body.engine-running #typing-display { contain: layout style; }
   #roast-card { gap: 12px; }
   #dash-reaction { width: 104px; height: 104px; }
 }
+
+@media (min-width: 1024px) {
+  #welcome .test-headline { letter-spacing: -.04167em; }
+}
+:root {
+  --reading-glass: rgb(255 255 255 / 88%);
+  --reading-edge: rgb(24 36 52 / 14%);
+  --reading-depth: inset 0 1px #ffffff38, 0 8px 24px #0815210d;
+  --action-fill: linear-gradient(#136edb, #064ea9);
+  --action-ink: white;
+}
+html.dark {
+  --reading-glass: rgb(15 23 35 / 91%);
+  --reading-edge: rgb(255 255 255 / 14%);
+  --reading-depth: inset 0 1px #ffffff0a, 0 8px 24px #0002;
+  --action-fill: linear-gradient(#bbdeff, #78baff);
+  --action-ink: #08213a;
+}
+body main .guide-card,
+#typing-test-container:not([class*="theme-"]) :is(#engine-toolbar, #typing-display),
+html #typing-test-container #results-panel > .premium-card {
+  background: var(--reading-glass);
+  border-color: var(--reading-edge);
+  box-shadow: var(--reading-depth);
+}
+html:is(.dark, :root) #welcome .launch-test.glossy-cta,
+#results-panel .report-actions #btn-modal-restart,
+#typing-test-container #btn-start-custom {
+  background: var(--action-fill) !important;
+  color: var(--action-ink) !important;
+  box-shadow: inset 0 1px #ffffff52, 0 6px 18px #005fc326 !important;
+}
+#results-panel .report-actions #btn-modal-restart:hover { filter: brightness(.94); }
+
+#btn-lang-switcher[aria-busy="true"] { cursor: progress; outline: 2px solid var(--accent); }
+#btn-lang-switcher[aria-busy="true"] .lang-switcher-current-label { opacity: .55; }
+#settings-panel fieldset {
+  min-inline-size: 0; display: grid; gap: 10px; padding: 10px 0 0;
+  border-top: 1px solid var(--reading-edge); font: 14px/1.4 var(--font-sans);
+}
+#settings-panel legend { padding-right: 10px; color: var(--text-primary); font-weight: 650; }
+#settings-panel fieldset > div { min-width: 0; }
+#settings-panel .audition {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  min-height: 42px; padding: 6px 10px; border-radius: 12px; background: #8881;
+}
+#settings-panel .audition:is(:hover,:focus-visible) { background: #438aff24; }
+#settings-panel .audition > span:last-child { font-size: 13px; font-weight: 600; }
+#practice-language { text-align: center; font-size: 13px; color: var(--text-secondary); }
+body.studio-zen #practice-language { visibility: hidden; }
+
+#milestones li { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#milestones strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
+#include-reaction:not([hidden]) { order:-3; grid-column:1/-1; display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; }
+#include-reaction input { accent-color:var(--accent); width:18px; height:18px; }
+#run-delta { font-variant-numeric:tabular-nums; line-height:1.45; }
+@keyframes dash-arrive {
+  from { opacity:.6; transform:translateY(5px) scale(.97); }
+  to { opacity:1; transform:none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #home-mascot:not([hidden]), #roast-card:not([hidden]) #dash-reaction {
+    animation:dash-arrive .24s cubic-bezier(.2,.8,.28,1);
+  }
+  #dash-reaction :is(img, video) { transition:opacity .18s ease; }
+  #home-mascot { transition:opacity .16s ease; }
+  #welcome:has(.launch-test.is-launching) ~ #home-mascot,
+  body:has(.launch-test.is-launching) #home-mascot { opacity:.6; }
+}

@@ -1201,5 +1201,14 @@
   "guide.hint_plain": "Grundtaste",
   "hero.enter_hint": "oder drücke",
   "hero.fullscreen_enter": "Vollbild",
-  "hero.fullscreen_exit": "Vollbild beenden"
+  "hero.fullscreen_exit": "Vollbild beenden",
+  "panel.typing": "Tippen",
+  "panel.look": "Aussehen",
+  "panel.personality": "Persönlichkeit",
+  "panel.preview": "Anhören",
+  "panel.practice": "Übungssprache",
+  "panel.time": "Gib eine Zeit größer als null ein.",
+  "run.previous": "{delta} WPM zum letzten Test",
+  "run.include": "Dash im Bild zeigen",
+  "run.milestones": "Meilensteine"
 }

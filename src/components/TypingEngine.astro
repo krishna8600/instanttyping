@@ -274,38 +274,7 @@ const {
       <strong data-i18n="a11y.settings">Settings</strong>
       <button type="button" id="close-settings" data-i18n="guide.done">Done</button>
     </div>
-    <!-- Difficulty Tier Selector (Separate axis from languages) -->
-    <div
-      id="tier-select-container"
-      class="flex items-center gap-1.5 font-mono max-w-[calc(100%-3.5rem)] sm:max-w-full min-w-0 transition-opacity duration-200"
-    >
-      <label
-        for="tier-select"
-        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] hidden sm:inline uppercase tracking-wide font-semibold shrink-0"
-        data-i18n="settings.tier"
-        >Tier:</label
-      >
-      <select
-        id="tier-select"
-        class="max-w-full min-w-0 truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
-        aria-label="Difficulty tier"
-        data-i18n-aria-label="settings.tier_aria"
-      >
-        <option class="dark:bg-[#1D1D1F]" value="auto" data-i18n="options.tier_auto">Auto (Match Skill)</option>
-        <option class="dark:bg-[#1D1D1F]" value="beginner" data-i18n="options.tier_beginner">Beginner</option>
-        <option class="dark:bg-[#1D1D1F]" value="intermediate" data-i18n="options.tier_intermediate">Intermediate</option>
-        <option class="dark:bg-[#1D1D1F]" value="advanced" data-i18n="options.tier_advanced">Advanced</option>
-      </select>
-    </div>
-
-    
-        <label class="studio-setting"><span data-i18n="studio.strict">Strict exam mode</span>
-          <input type="checkbox" id="strict-mode" class="accent-blue-500" aria-describedby="strict-help" />
-        </label>
-        <small id="strict-help" data-i18n="studio.help">Restarts the test. No deletion, pause or live WPM.</small>
-        <label class="studio-setting"><span data-i18n="studio.coach">Coach mode</span>
-          <input type="checkbox" id="coach-mode" checked class="accent-blue-500" />
-        </label>
+    <fieldset id="panel-sound"><legend data-i18n="settings.sound">Sound</legend>
 <!-- Sound Theme Selector -->
     <div
       id="sound-select-container"
@@ -353,7 +322,60 @@ const {
         <input type="range" id="engine-volume-slider" min="0" max="100" title="Volume" data-i18n-title="header.volume" aria-label="Volume" data-i18n-aria-label="header.aria_volume_slider" class="vol-slider w-20 sm:w-24 shrink-0 h-8 ml-1 appearance-none bg-transparent cursor-pointer" />
       </div>
     </div>
+      <button type="button" class="audition" data-preview="piano">
+        <span data-i18n="options.sound_piano">Kawai Grand</span>
+        <span><span data-i18n="panel.preview">Preview</span> <span aria-hidden="true">▶</span></span>
+      </button>
+      <button type="button" class="audition" data-preview="classic_piano">
+        <span data-i18n="options.sound_classic_piano">Piano</span>
+        <span><span data-i18n="panel.preview">Preview</span> <span aria-hidden="true">▶</span></span>
+      </button>
+      <button type="button" class="audition" data-preview="nature">
+        <span data-i18n="options.sound_nature">Nature</span>
+        <span><span data-i18n="panel.preview">Preview</span> <span aria-hidden="true">▶</span></span>
+      </button>
+      <button type="button" class="audition" data-preview="thock">
+        <span data-i18n="flow.thock">Soft Thock</span>
+        <span><span data-i18n="panel.preview">Preview</span> <span aria-hidden="true">▶</span></span>
+      </button>
+      <button type="button" class="audition" data-preview="tactile">
+        <span data-i18n="flow.tactile">Crisp Tactile</span>
+        <span><span data-i18n="panel.preview">Preview</span> <span aria-hidden="true">▶</span></span>
+      </button>
+    </fieldset>
+    <fieldset id="panel-typing"><legend data-i18n="panel.typing">Typing</legend>
+    <!-- Difficulty Tier Selector (Separate axis from languages) -->
+    <div
+      id="tier-select-container"
+      class="flex items-center gap-1.5 font-mono max-w-[calc(100%-3.5rem)] sm:max-w-full min-w-0 transition-opacity duration-200"
+    >
+      <label
+        for="tier-select"
+        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] hidden sm:inline uppercase tracking-wide font-semibold shrink-0"
+        data-i18n="settings.tier"
+        >Tier:</label
+      >
+      <select
+        id="tier-select"
+        class="max-w-full min-w-0 truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+        aria-label="Difficulty tier"
+        data-i18n-aria-label="settings.tier_aria"
+      >
+        <option class="dark:bg-[#1D1D1F]" value="auto" data-i18n="options.tier_auto">Auto (Match Skill)</option>
+        <option class="dark:bg-[#1D1D1F]" value="beginner" data-i18n="options.tier_beginner">Beginner</option>
+        <option class="dark:bg-[#1D1D1F]" value="intermediate" data-i18n="options.tier_intermediate">Intermediate</option>
+        <option class="dark:bg-[#1D1D1F]" value="advanced" data-i18n="options.tier_advanced">Advanced</option>
+      </select>
+    </div>
 
+
+        <label class="studio-setting"><span data-i18n="studio.strict">Strict exam mode</span>
+          <input type="checkbox" id="strict-mode" class="accent-blue-500" aria-describedby="strict-help" />
+        </label>
+        <small id="strict-help" data-i18n="studio.help">Restarts the test. No deletion, pause or live WPM.</small>
+        <label class="studio-setting"><span data-i18n="studio.coach">Coach mode</span>
+          <input type="checkbox" id="coach-mode" checked class="accent-blue-500" />
+        </label>
     <label class="flex items-center justify-between gap-2" for="caret-mode">
       <span data-i18n="flow.caret">Caret</span>
       <select id="caret-mode" class="rounded-full border border-current/20 bg-transparent px-3 py-2">
@@ -362,29 +384,6 @@ const {
         ))}
       </select>
     </label>
-
-    <!-- Visual Theme Selector -->
-    <div class="flex items-center justify-between w-full gap-2 font-mono min-w-0">
-      <label
-        for="theme-select"
-        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold shrink-0"
-        data-i18n="settings.theme"
-        >Theme:</label
-      >
-      <select
-        id="theme-select"
-        class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
-      >
-        <option class="dark:bg-[#1D1D1F]" value="default" data-i18n="options.theme_default">Default</option>
-        <option class="dark:bg-[#1D1D1F]" value="theme-cyberpunk" data-i18n="options.theme_cyberpunk"
-          >Cyberpunk Neon</option
-        >
-        <option class="dark:bg-[#1D1D1F]" value="theme-gradient" data-i18n="options.theme_gradient"
-          >Ocean Gradient</option
-        >
-        <option class="dark:bg-[#1D1D1F]" value="theme-3d" data-i18n="options.theme_3d">3D Embossed</option>
-      </select>
-    </div>
 
     <!-- Backspace Behavior Selector -->
     <div
@@ -450,6 +449,33 @@ const {
       <small id="ignore-accents-help" class="text-[10.5px] leading-snug text-[#6E6E73] dark:text-[#A1A1A6]" data-i18n="settings.ignore_accents_help">Accept plain letters on US keyboards (e.g. o for ö, s for ß).</small>
     </div>
 
+    </fieldset>
+    <fieldset id="panel-look"><legend data-i18n="panel.look">Appearance</legend>
+    <!-- Visual Theme Selector -->
+    <div class="flex items-center justify-between w-full gap-2 font-mono min-w-0">
+      <label
+        for="theme-select"
+        class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold shrink-0"
+        data-i18n="settings.theme"
+        >Theme:</label
+      >
+      <select
+        id="theme-select"
+        class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
+      >
+        <option class="dark:bg-[#1D1D1F]" value="default" data-i18n="options.theme_default">Default</option>
+        <option class="dark:bg-[#1D1D1F]" value="theme-cyberpunk" data-i18n="options.theme_cyberpunk"
+          >Cyberpunk Neon</option
+        >
+        <option class="dark:bg-[#1D1D1F]" value="theme-gradient" data-i18n="options.theme_gradient"
+          >Ocean Gradient</option
+        >
+        <option class="dark:bg-[#1D1D1F]" value="theme-3d" data-i18n="options.theme_3d">3D Embossed</option>
+      </select>
+    </div>
+
+    </fieldset>
+    <fieldset id="panel-personality"><legend data-i18n="panel.personality">Personality</legend>
     <!-- Mascot Selector -->
     <div
       id="mascot-mode-container"
@@ -488,11 +514,15 @@ const {
         <option class="dark:bg-[#1D1D1F]" value="mixed" data-i18n="dash.mixed">Mixed</option>
       </select>
     </div>
+    </fieldset>
   
       </div>
     </div>
   </div>
 
+  <div id="practice-language" hidden>
+    <span data-i18n="panel.practice">Practice language</span> · <strong></strong>
+  </div>
   <!-- Custom Text Input Section -->
   <div
     id="custom-text-container"
@@ -942,7 +972,7 @@ const {
       <div class="result-main">
         <div class="report-scores">
       <div class="report-score">
-        <div class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.wpm_short">WPM</div>
+        <div class="text-xs font-semibold uppercase text-ds-text-secondary" data-i18n="results.wpm_short">WPM</div>
         <div
           id="res-net-wpm"
           class="text-3xl font-mono font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7] mt-2 font-mono"
@@ -951,7 +981,7 @@ const {
         </div>
       </div>
       <div class="report-score">
-        <div class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.accuracy">Accuracy</div>
+        <div class="text-xs font-semibold text-ds-text-secondary" data-i18n="results.accuracy">Accuracy</div>
         <div
           id="res-accuracy"
           class="text-3xl font-mono font-bold tracking-tight mt-2 font-mono text-[#1D1D1F] dark:text-[#F5F5F7]"
@@ -960,6 +990,7 @@ const {
         </div>
       </div>
         </div>
+        <p id="run-delta" class="text-center text-sm text-ds-text-secondary mt-2" hidden></p>
         <div class="report-actions">
       <button
         id="btn-modal-restart"
@@ -981,7 +1012,7 @@ const {
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>
       </button>
       <div class="flex-1 space-y-2 text-left">
-        <h3 class="text-sm font-semibold uppercase tracking-wider text-[#FF453A]" data-i18n="results.roast_title">Roast Mode</h3>
+        <h3 class="text-sm font-semibold text-[#FF453A]" data-i18n="results.roast_title">Roast Mode</h3>
         <p id="roast-text" class="text-lg sm:text-xl font-medium italic text-ds-text-primary leading-snug"></p>
       </div>
     </div>
@@ -1052,7 +1083,7 @@ const {
       <summary data-i18n="results.details">Detailed statistics</summary>
       <div class="report-scores">
       <div class="report-score">
-        <div class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.raw_speed">Raw Speed</div>
+        <div class="text-xs font-semibold text-ds-text-secondary" data-i18n="results.raw_speed">Raw Speed</div>
         <div
           id="res-raw-wpm"
           class="text-3xl font-mono font-bold tracking-tight mt-1 text-ds-text-primary mt-2 font-mono text-[#1D1D1F] dark:text-[#F5F5F7]"
@@ -1060,14 +1091,14 @@ const {
           0
         </div>
         <div
-          class="text-[11px] text-[#86868B] mt-2 font-medium uppercase tracking-wide"
+          class="text-[11px] text-[#86868B] mt-2 font-medium"
           data-i18n="results.gross_wpm"
         >
           Gross WPM
         </div>
       </div>
       <div class="report-score">
-        <div class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.consistency">Consistency</div>
+        <div class="text-xs font-semibold text-ds-text-secondary" data-i18n="results.consistency">Consistency</div>
         <div
           id="res-consistency"
           class="text-3xl font-mono font-bold tracking-tight mt-1 text-ds-text-primary mt-2 font-mono text-[#1D1D1F] dark:text-[#F5F5F7]"
@@ -1090,7 +1121,7 @@ const {
           class="flex flex-col gap-1 p-3 rounded-xl bg-[#FAFAFA] dark:bg-white/5 border border-[#E5E5E5]/60 dark:border-white/10"
         >
           <span
-            class="text-xs font-semibold uppercase tracking-wide text-[#6E6E73] dark:text-[#A1A1A6]"
+            class="text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6]"
             data-i18n="results.correct_chars"
             >Correct Chars</span
           >
@@ -1103,7 +1134,7 @@ const {
           class="flex flex-col gap-1 p-3 rounded-xl bg-[#FAFAFA] dark:bg-white/5 border border-[#E5E5E5]/60 dark:border-white/10"
         >
           <span
-            class="text-xs font-semibold uppercase tracking-wide text-[#6E6E73] dark:text-[#A1A1A6]"
+            class="text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6]"
             data-i18n="flow.incorrect"
             >Incorrect</span
           >
@@ -1116,7 +1147,7 @@ const {
           class="flex flex-col gap-1 p-3 rounded-xl bg-[#FAFAFA] dark:bg-white/5 border border-[#E5E5E5]/60 dark:border-white/10"
         >
           <span
-            class="text-xs font-semibold uppercase tracking-wide text-[#6E6E73] dark:text-[#A1A1A6]"
+            class="text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6]"
             data-i18n="flow.extra"
             >Extra</span
           >
@@ -1128,7 +1159,7 @@ const {
           class="flex flex-col gap-1 p-3 rounded-xl bg-[#FAFAFA] dark:bg-white/5 border border-[#E5E5E5]/60 dark:border-white/10"
         >
           <span
-            class="text-xs font-semibold uppercase tracking-wide text-[#6E6E73] dark:text-[#A1A1A6]"
+            class="text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6]"
             data-i18n="flow.missed"
             >Missed</span
           >
@@ -1235,7 +1266,7 @@ const {
         <div class="flex items-center gap-2">
           <span class="text-base" aria-hidden="true">🔥</span>
           <span class="font-semibold" id="res-streak">0</span>
-          <span class="text-xs uppercase tracking-wide font-medium" data-i18n="results.day_streak">day streak</span>
+          <span class="text-xs font-medium" data-i18n="results.day_streak">day streak</span>
         </div>
         <div class="flex items-center gap-2">
           <span class="font-semibold" id="res-level-title">Novice</span>
@@ -1245,7 +1276,7 @@ const {
           <span class="text-xs font-mono" id="res-xp-text">+0 XP</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-xs uppercase tracking-wide font-medium" data-i18n="results.today">Today</span>
+          <span class="text-xs font-medium" data-i18n="results.today">Today</span>
           <span class="font-semibold font-mono" id="res-daily">0/3</span>
         </div>
       </div>
@@ -1258,7 +1289,7 @@ const {
       <div class="flex items-baseline justify-between">
         <div class="flex items-baseline gap-2">
           <span id="xp-receipt-total" class="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-[var(--text-primary)]">+0 XP</span>
-          <span class="text-xs font-mono text-[var(--text-secondary)] uppercase" data-i18n="results.xp_earned">Earned</span>
+          <span class="text-xs font-mono text-[var(--text-secondary)]" data-i18n="results.xp_earned">Earned</span>
         </div>
         <div id="xp-receipt-level-tag" class="text-xs font-mono font-medium px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-white/10 text-[var(--text-primary)]" data-i18n="results.xp_level_default">
           Level 1
@@ -1284,6 +1315,10 @@ const {
     </div>
 
     <!-- 7. Actions Card: Dock replacing button row with generous top clearance -->
+      <label id="include-reaction" class="text-sm" hidden>
+        <input id="share-reaction" type="checkbox" />
+        <span data-i18n="run.include">Include Dash on the image</span>
+      </label>
     <div id="results-dock" class="flex items-center justify-center pt-14 pb-4 sm:pt-16 sm:pb-6"></div>
     <div
       class="hidden premium-card flex flex-col sm:flex-row items-center justify-center gap-3"
@@ -1394,6 +1429,8 @@ const {
     const settingsPanel = document.getElementById('settings-panel');
     const settingsBackdropEl = document.getElementById('settings-backdrop');
     function setSettingsPanelOpen(open: boolean) {
+      const guide = document.querySelector("#settings-panel > #gk-toggle-label");
+      if (open && guide) document.getElementById("panel-typing")?.append(guide);
       if (!settingsPanel) return;
       settingsBtn?.setAttribute('aria-expanded', String(open));
       settingsPanel.hidden = !open;
@@ -1500,7 +1537,7 @@ const {
     __activeTimeouts.push(id);
     return id;
   };
-  import { chooseRoast, personality } from "../utils/roasts";
+  import { chooseRunRoast, personality } from "../utils/roasts";
   import { setupReaction } from "../scripts/dash-reaction";
   import { animate } from "animejs";
   import { getLanguage, updateDOM, t, loadLanguage, type SupportedLanguage } from "../i18n";
@@ -1556,13 +1593,13 @@ const {
   import {
     calculateMetrics,
     calculateInstantaneousWpm, finalSample,
-    saveTestResult,
+    previousDelta, saveTestResult,
     getPersonalBest,
     getRecommendedTier,
     type MetricSummary,
   } from "../utils/metrics";
   import { 
-    playKeyStrokeSound, 
+    playKeyStrokeSound, previewSound, type SoundTheme,
     ensureAudioContext, 
     setSoundTheme, 
     initSoundThemeFromStorage,
@@ -1593,6 +1630,8 @@ const {
   }
 
   // Script-scoped test summary so results screen, coaching card, and share handlers share identical data
+  let previousRunDelta: number | null = null;
+  let bestImprovement: number | undefined;
   let lastCompletedSummary: CompletedTestSummary | null = null;
   (window as any).__lastTestSummary = null;
   let currentQuoteObj: { id?: string; text: string; author?: string; source: string } | null = null;
@@ -1968,7 +2007,15 @@ const {
       }
     }
 
+    function updatePracticeLanguage() {
+      const label = document.getElementById("practice-language")!;
+      const bank = currentMode === "time" || currentMode === "words" ? currentWordbankName : currentMode;
+      label.hidden = ["code", "custom", "numbers"].includes(bank);
+      const lang = ["es","fr","de","pt","it"].includes(bank) ? bank : "en";
+      label.querySelector("strong")!.textContent = new Intl.DisplayNames([getLanguage()], {type: "language"}).of(lang) ?? lang;
+    }
     function generateWords() {
+      updatePracticeLanguage();
       wordsList = [];
       quoteCitation.classList.add("hidden");
 
@@ -2702,7 +2749,17 @@ const {
         console.error("Failed to update profile after test:", e);
       }
 
+      // Compare repeatable presets only. Never persist custom text or drill content.
+      const comparable = (currentMode === "time" || currentMode === "words")
+        && !customMistakeWords && !isDailyQuoteActive && correctKeystrokes + incorrectKeystrokes > 0;
+      const comparisonKey = comparable ? JSON.stringify([
+        currentMode, currentMode === "time" ? targetDuration : targetWordCount,
+        currentWordbankName, tierSelect?.disabled ? null : getActiveTier(), strict,
+        activeBackspaceMode, selectedStopOnError, isIgnoreAccentsActive()
+      ]) : undefined;
+      previousRunDelta = previousDelta(comparisonKey, testSummary.netWpm);
       saveTestResult({
+        comparisonKey,
         id: `ptt_${Date.now()}`,
         timestamp: Date.now(),
         mode:
@@ -2769,6 +2826,13 @@ const {
 
       const currentLevel = getXpProgressForLevel(lastProfileResult?.profile.xp ?? 0);
       document.getElementById("res-level-title")!.textContent = t("results.xp_level", lang, { level: currentLevel.level });
+      const delta = document.getElementById("run-delta")!;
+      delta.hidden = previousRunDelta === null;
+      if (previousRunDelta !== null) {
+        delta.textContent = t("run.previous", lang, {
+          delta: new Intl.NumberFormat(lang, {signDisplay:"exceptZero"}).format(previousRunDelta)
+        });
+      }
       const ctxEl = document.getElementById("res-test-context");
       if (ctxEl) {
         const modeLabel = currentMode === "time"
@@ -3235,6 +3299,7 @@ const {
       bandEl.textContent = locRank;
       rankEl.textContent = locRank;
 
+      bestImprovement = undefined;
       let bestRun = psych?.isNewPb ?? false;
       const comparison = document.querySelector<HTMLAnchorElement>("#compare-run")!;
       comparison.hidden = summary.netWpm <= 0;
@@ -3293,6 +3358,8 @@ const {
         const modePb = recordModePb(pbKey, summary.netWpm, summary.totalKeystrokes);
         const nudge = document.getElementById("res-psych-nudge");
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        bestImprovement = modePb.improvement ??
+          (psych?.isNewPb && psych.prevPb > 0 ? summary.netWpm - psych.prevPb : undefined);
         bestRun ||= modePb.isNewPb;
         if (bestRun) {
           if (nudge) nudge.classList.remove("hidden");
@@ -3372,9 +3439,13 @@ const {
 
       // Roast mode: show a performance-picked roast on the results screen.
       // The card stays hidden unless roast mode is enabled.
+      const optIn = document.querySelector<HTMLInputElement>("#share-reaction")!;
+      optIn.checked = false;
+      const include = document.getElementById("include-reaction")!;
+      include.hidden = true;
       const version = ++roastVersion;
       const record = !!(bestRun || summary.newBest);
-      const choice = chooseRoast(syncRoast(), summary, record, restarts, new Date().getHours(), recentRoasts);
+      const choice = chooseRunRoast(syncRoast(), summary, record, restarts, new Date().getHours(), recentRoasts);
       restarts = 0;
       (async function showRoast() {
         if (!roastCard || !roastText) return;
@@ -3390,6 +3461,7 @@ const {
         roastParams = choice.params;
         const roastLine = t(currentRoastKey, getLanguage(), roastParams);
         roastText.textContent = "\u201C" + roastLine + "\u201D";
+        include.hidden = false;
         roastCard.hidden = false;
         roastCard.classList.remove("hidden");
         reactToRun(dash.hidden, !!(bestRun || summary.newBest), summary.accuracy, summary.netWpm);
@@ -4400,7 +4472,7 @@ const {
     const bankAnchor = document.createComment("desktop presets");
     banks.before(bankAnchor);
     function placePresets() {
-      if (compactScreen.matches) document.getElementById("settings-panel")?.prepend(banks);
+      if (compactScreen.matches) document.querySelector("#panel-typing legend")?.after(banks);
       else bankAnchor.after(banks);
     }
     compactScreen.addEventListener("change", placePresets);
@@ -4564,6 +4636,7 @@ const {
     updateTierControlAvailability();
 
     function handleLanguageChange(e: any) {
+      updatePracticeLanguage();
       const lang = e.detail?.language;
       // If results panel is visible, re-render JS-injected strings with updated translations without resetting back to typing mode
       if (!resultsPanel.classList.contains("hidden")) {
@@ -4948,6 +5021,9 @@ const {
       updateCaretPosition();
     };
 
+    document.querySelectorAll<HTMLButtonElement>("#panel-sound button[data-preview]").forEach(button => {
+      button.addEventListener("click", () => previewSound(button.dataset.preview as SoundTheme));
+    });
     if (soundSelect) {
       // Initialize the sound theme from local storage
       soundSelect.value = initSoundThemeFromStorage();
@@ -5321,6 +5397,10 @@ const {
         var rank = summary ? summary.rankTitle : (rankEl ? (rankEl.textContent || 'Typist').trim() : 'Typist');
         var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && Math.min(window.innerWidth, window.innerHeight) < 768);
         return {
+          bestImprovement,
+          reaction: document.querySelector<HTMLInputElement>('#share-reaction')?.checked &&
+            !document.getElementById('roast-card')?.hidden
+            ? document.getElementById('roast-text')?.textContent || undefined : undefined,
           wpm: wpm,
           accuracy: acc,
           consistency: consistency,

@@ -2,6 +2,7 @@ export interface TestHistoryEntry {
   id: string;
   timestamp: number;
   mode: string;
+  comparisonKey?: string;
   durationSeconds: number;
   netWpm: number;
   rawWpm: number;
@@ -122,6 +123,13 @@ export function getPercentileRank(wpm: number): { rankTitle: string; percentileT
 
 // Local storage history helpers
 const STORAGE_KEY = 'ptt_test_history_v1';
+
+export function previousDelta(key: string | undefined, score: number,
+  history: Pick<TestHistoryEntry, 'comparisonKey' | 'netWpm'>[] = getTestHistory()) {
+  if (!key) return null;
+  const previous = history.find(entry => entry.comparisonKey === key && Number.isFinite(entry.netWpm));
+  return previous ? Math.round(score - previous.netWpm) : null;
+}
 
 export function saveTestResult(entry: TestHistoryEntry): void {
   if (typeof window === 'undefined') return;
