@@ -1,4 +1,28 @@
+export function blockedInsertion(type: string, data: string | null, composing = false) {
+  return /paste|drop/i.test(type) || (!composing && type !== 'insertCompositionText' &&
+    type !== 'insertFromComposition' && !!data && [...data.normalize('NFC')].length > 1);
+}
+
+export function qualifies(seconds: number, words: number, correct: number, errors: number) {
+  return (seconds >= 15 || words >= 25) && correct > 0 && correct * 10 >= (correct + errors) * 7;
+}
+
+export function calculatorValues(characters: string, mistakes: string, minutes: string, seconds: string) {
+  const parse = (text: string) => {
+    const value = Number(text);
+    return Number.isFinite(value) && value >= 0 ? value : NaN;
+  };
+  const chars = Math.floor(parse(characters));
+  const errors = Math.floor(parse(mistakes));
+  const totalMinutes = parse(minutes) + parse(seconds) / 60;
+  const invalid = !Number.isFinite(totalMinutes + chars + errors) || totalMinutes <= 0;
+  const wrong = Math.min(errors, chars);
+  const score = invalid ? null : calculateMetrics(chars - wrong, wrong, totalMinutes * 60);
+  return { chars, errors, totalMinutes, score, excess: errors > chars };
+}
+
 export interface TestHistoryEntry {
+  qualified?: boolean;
   id: string;
   timestamp: number;
   mode: string;
@@ -165,6 +189,7 @@ export function getPersonalBest(): { highestWpm: number; highestAccuracy: number
   let highestWpm = 0;
   let highestAccuracy = 0;
   history.forEach(item => {
+    if (item.qualified === false) return;
     if (item.netWpm > highestWpm) highestWpm = item.netWpm;
     if (item.accuracy > highestAccuracy) highestAccuracy = item.accuracy;
   });

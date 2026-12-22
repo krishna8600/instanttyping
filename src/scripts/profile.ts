@@ -258,6 +258,7 @@ export interface CompletedTestInput {
   rawWpm: number;
   accuracy: number;
   durationSeconds: number;
+  qualified?: boolean;
   isDrill?: boolean;
   isDailyQuote?: boolean;
   dailyQuoteId?: string;
@@ -340,11 +341,11 @@ export function updateProfileAfterTest(input: CompletedTestInput): ProfileUpdate
   profile.stats.totalSecondsTyped += Math.round(input.durationSeconds);
   profile.dailyCounts = profile.dailyCounts || {};
   profile.dailyCounts[today] = (profile.dailyCounts[today] || 0) + 1;
-  const isNewPersonalBest = input.netWpm > previousBestWpm;
+  const isNewPersonalBest = input.qualified !== false && input.netWpm > previousBestWpm;
   if (isNewPersonalBest) {
     profile.stats.bestWpm = input.netWpm;
   }
-  if (input.accuracy > profile.stats.bestAccuracy) {
+  if (input.qualified !== false && input.accuracy > profile.stats.bestAccuracy) {
     profile.stats.bestAccuracy = input.accuracy;
   }
   if (input.isDrill) {
@@ -451,7 +452,7 @@ export function updateProfileAfterTest(input: CompletedTestInput): ProfileUpdate
   // 5. Achievement checks (launch set of 8)
   const newAchievements: AchievementDef[] = [];
   function checkUnlock(id: string, condition: boolean) {
-    if (!profile.achievements[id] && condition) {
+    if (input.qualified !== false && !profile.achievements[id] && condition) {
       profile.achievements[id] = now.toISOString();
       const def = ACHIEVEMENTS.find(a => a.id === id);
       if (def) newAchievements.push(def);

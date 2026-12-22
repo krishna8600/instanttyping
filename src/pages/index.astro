@@ -1,4 +1,5 @@
 ---
+import { soundPresets } from '../utils/sound-presets';
 import Layout from '../layouts/Layout.astro';
 import '../styles/scrollcraft.css';
 import ToolShelf from '../components/ToolShelf.astro';
@@ -107,8 +108,8 @@ const faqs = [
       <GuidedKeyboard preview />
       <HomeMascot />
       <div class="hero-sounds" role="group" aria-label="Sound" data-i18n-aria-label="settings.sound">
-        {(['nature', 'piano', 'classic_piano'] as const).map((sound) => (
-          <button type="button" data-hero-sound={sound} data-i18n={'options.sound_' + sound} aria-pressed="false">{sound === 'piano' ? 'Kawai Grand' : sound === 'classic_piano' ? 'Piano' : 'Nature'}</button>
+        {soundPresets.map(({id, label}) => (
+          <button type="button" data-hero-sound={id} data-i18n={'options.sound_' + id} aria-pressed="false">{label}</button>
         ))}
       </div>
       <div class="hero-cta-wrap">

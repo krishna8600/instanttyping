@@ -1,3 +1,6 @@
+import type { SoundTheme } from './sound-presets.ts';
+export type { SoundTheme };
+
 // Web Audio API Synthesizer for Mechanical Keyboard Keypress Audio
 let audioCtx: AudioContext | null = null;
 let masterGainNode: GainNode | null = null;
@@ -5,9 +8,6 @@ let masterGainNode: GainNode | null = null;
 let soundEnabled = false;
 let currentVolume = 70; // 0-100 scale
 let preMuteVolume = 70; // Remembers volume level before mute
-
-// Defines the available sound themes for the application
-export type SoundTheme = 'thock' | 'tactile' | 'piano' | 'classic_piano' | 'nature';
 
 // Module-level variable to store the currently active sound theme
 let currentTheme: SoundTheme = 'nature';
@@ -153,7 +153,14 @@ export function initSoundThemeFromStorage(): SoundTheme {
   if (typeof window !== 'undefined') {
     try {
       const saved = localStorage.getItem('ptt_sound_theme');
-      currentTheme = saved === 'thock' || saved === 'tactile' ? saved : saved === 'classic_piano' ? 'classic_piano' : saved === 'piano' || saved === 'steinway' ? 'piano' : 'nature';
+      if (saved === 'thock' || saved === 'tactile') {
+        currentTheme = 'mechanical';
+        localStorage.setItem('ptt_sound_theme', currentTheme);
+      } else if (saved === 'piano' || saved === 'steinway') {
+        currentTheme = 'piano';
+      } else {
+        currentTheme = saved === 'classic_piano' || saved === 'mechanical' ? saved : 'nature';
+      }
     } catch {
       // ignore
     }
@@ -183,6 +190,7 @@ if (typeof window !== 'undefined') {
   const unlockAudio = () => {
     if (!isAudioEnabled() || !ensureAudioContext()) return;
 
+    if (currentTheme === 'mechanical' && audioCtx) warmMechanical(audioCtx);
     window.removeEventListener('click', unlockAudio);
     window.removeEventListener('keydown', unlockAudio);
   };
@@ -250,6 +258,7 @@ let loadingAmbience = false;
 
 function stopVoices() {
   generation++;
+  waitingForSwitch = false;
   window.clearTimeout(quietTimer);
   for (const source of playing) source.stop();
   playing.clear();
@@ -270,7 +279,8 @@ if (typeof window !== 'undefined') {
 function sample(ctx: AudioContext, name: string) {
   const cached = samples.get(name);
   if (cached) return cached;
-  const request = fetch('/sounds/studio/' + name + '.mp3')
+  const url = name.startsWith('nk-cream/') ? '/sounds/' + name + '.wav' : '/sounds/studio/' + name + '.mp3';
+  const request = fetch(url)
     .then(response => {
       if (!response.ok) throw new Error(name);
       return response.arrayBuffer();
@@ -377,33 +387,50 @@ export function playKeyStrokeSound(key: string, isSpace = false, isError = false
   playTone(currentTheme, key, isSpace, isError);
 }
 
+// Only load these short recordings on a Mechanical selection or audition.
+const switches = ['s', 'd', 'j', 'space'] as const;
+const keycaps = new Map<string, AudioBuffer>();
+let waitingForSwitch = false;
+
+function warmMechanical(ctx: AudioContext) {
+  for (const id of switches) {
+    if (keycaps.has(id)) continue;
+    sample(ctx, 'nk-cream/' + id).then(buffer => keycaps.set(id, buffer)).catch(() => {});
+  }
+}
+
+function playMechanical(ctx: AudioContext, key: string, space: boolean, error: boolean) {
+  const id = space ? 'space' : switches[key.charCodeAt(0) % 3];
+  const hit = (buffer: AudioBuffer) => {
+    const output = getMasterGainNode();
+    if (!output) return;
+    const source = sourceFor(ctx, buffer);
+    const gain = ctx.createGain();
+    gain.gain.value = (buffer === keycaps.get('space') ? 1.65 : 2.4) * (error ? .78 : 1);
+    source.playbackRate.value = (error || key === 'Backspace' ? .84 : .94) + Math.random() * .035;
+    source.connect(gain).connect(output);
+    source.start();
+  };
+  const ready = keycaps.get(id) ?? keycaps.get('d') ?? keycaps.get('s') ?? keycaps.get('j');
+  if (ready) return hit(ready);
+  // One pending hit maximum. Never replay a burst when the network catches up.
+  if (waitingForSwitch) return;
+  const token = generation;
+  waitingForSwitch = true;
+  warmMechanical(ctx);
+  sample(ctx, 'nk-cream/' + id).then(buffer => {
+    if (token === generation) hit(buffer);
+  }).catch(() => {}).finally(() => {
+    if (token === generation) waitingForSwitch = false;
+  });
+}
+
 function playTone(theme: SoundTheme, key: string, isSpace: boolean, isError: boolean) {
   try {
     const ctx = ensureAudioContext();
     if (!ctx) return;
-    if (theme === 'thock' || theme === 'tactile') {
-      const output = getMasterGainNode();
-      if (!output) return;
-      const now = ctx.currentTime;
-      const crisp = theme === 'tactile';
-      const pitch = (0.97 + Math.random() * 0.06) * (isSpace ? 0.82 : 1);
-      // Short attack followed by a lower, damped keycap resonance.
-      for (const attack of [true, false]) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const frequency = isError ? (attack ? 270 : 116)
-          : attack ? (crisp ? 2600 : 1050) : (crisp ? 580 : 290);
-        const duration = attack ? 0.012 : crisp ? 0.042 : 0.07;
-        osc.type = attack ? 'triangle' : 'sine';
-        osc.frequency.setValueAtTime(frequency * pitch, now);
-        osc.frequency.exponentialRampToValueAtTime(frequency * pitch * 0.48, now + duration);
-        gain.gain.setValueAtTime(0, now);
-        gain.gain.linearRampToValueAtTime(attack ? 0.08 : 0.19, now + 0.001);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-        osc.connect(gain).connect(output);
-        osc.start(now);
-        osc.stop(now + duration);
-      }
+    if (theme === 'mechanical') {
+      playMechanical(ctx, key, isSpace, isError);
     } else if (theme === 'piano') {
       const token = generation;
       void piano(ctx, isError).catch(() => {

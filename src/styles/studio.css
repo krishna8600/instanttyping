@@ -685,3 +685,5 @@ body.studio-zen #practice-language { visibility: hidden; }
   #welcome:has(.launch-test.is-launching) ~ #home-mascot,
   body:has(.launch-test.is-launching) #home-mascot { opacity:.6; }
 }
+
+#results-panel :is(#btn-open-certificate,#btn-dock-award,#res-rank-title)[hidden] { display:none !important; }

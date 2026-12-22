@@ -48,8 +48,6 @@
   "flow.smooth": "なめらか",
   "flow.block": "ブロック",
   "flow.underline": "下線",
-  "flow.thock": "柔らかい打鍵音",
-  "flow.tactile": "軽快なクリック音",
   "flow.incorrect": "誤入力",
   "flow.extra": "余分な文字",
   "flow.missed": "入力漏れ",
@@ -1210,5 +1208,16 @@
   "panel.time": "0秒より長い時間を入力してください。",
   "run.previous": "前回比 {delta} WPM",
   "run.include": "画像にダッシュのコメントを入れる",
-  "run.milestones": "目標"
+  "run.milestones": "目標",
+  "guard.manual": "貼り付けはできません。直接入力してください。",
+  "guard.excess": "ミスの数が文字数を超えたため、スコアは0です。",
+  "profile.level_with_rank": "レベル{level}・{rank}",
+  "rank.novice": "入門者",
+  "rank.apprentice": "見習い",
+  "rank.tactile": "指先の感覚",
+  "rank.flow": "流れるタイピング",
+  "rank.precision": "正確無比",
+  "rank.virtuoso": "技巧派",
+  "rank.maestro": "達人",
+  "rank.legend": "伝説"
 }

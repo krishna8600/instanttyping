@@ -48,8 +48,6 @@
   "flow.smooth": "Sanft",
   "flow.block": "Block",
   "flow.underline": "Unterstrich",
-  "flow.thock": "Weicher Anschlag",
-  "flow.tactile": "Klarer Klick",
   "flow.incorrect": "Falsch",
   "flow.extra": "Zusätzlich",
   "flow.missed": "Ausgelassen",
@@ -1210,5 +1208,16 @@
   "panel.time": "Gib eine Zeit größer als null ein.",
   "run.previous": "{delta} WPM zum letzten Test",
   "run.include": "Dash im Bild zeigen",
-  "run.milestones": "Meilensteine"
+  "run.milestones": "Meilensteine",
+  "guard.manual": "Bitte selbst tippen. Einfügen ist deaktiviert.",
+  "guard.excess": "Mehr Fehler als Zeichen. Ergebnis auf 0 gesetzt.",
+  "profile.level_with_rank": "Stufe {level} · {rank}",
+  "rank.novice": "Einstieg",
+  "rank.apprentice": "Lehrling",
+  "rank.tactile": "Tastengefühl",
+  "rank.flow": "Schreibrhythmus",
+  "rank.precision": "Präzision",
+  "rank.virtuoso": "Virtuose",
+  "rank.maestro": "Meister",
+  "rank.legend": "Legende"
 }

@@ -1,4 +1,5 @@
 ---
+import { soundPresets } from '../utils/sound-presets';
 import Icon from "./Icon.astro";
 import FullscreenButton from "./FullscreenButton.astro";
 
@@ -313,35 +314,19 @@ const {
           id="sound-select"
           class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
         >
-          <option class="dark:bg-[#1D1D1F]" value="piano" data-i18n="options.sound_piano">Kawai Grand</option>
-          <option class="dark:bg-[#1D1D1F]" value="classic_piano" data-i18n="options.sound_classic_piano">Piano</option>
-          <option class="dark:bg-[#1D1D1F]" value="nature" data-i18n="options.sound_nature">Nature</option>
-          <option class="dark:bg-[#1D1D1F]" value="thock" data-i18n="flow.thock">Soft Thock</option>
-          <option class="dark:bg-[#1D1D1F]" value="tactile" data-i18n="flow.tactile">Crisp Tactile</option>
+          {soundPresets.map(({id, label}) => (
+            <option class="dark:bg-[#1D1D1F]" value={id} data-i18n={'options.sound_' + id}>{label}</option>
+          ))}
         </select>
         <input type="range" id="engine-volume-slider" min="0" max="100" title="Volume" data-i18n-title="header.volume" aria-label="Volume" data-i18n-aria-label="header.aria_volume_slider" class="vol-slider w-20 sm:w-24 shrink-0 h-8 ml-1 appearance-none bg-transparent cursor-pointer" />
       </div>
     </div>
-      <button type="button" class="audition" data-preview="piano">
-        <span data-i18n="options.sound_piano">Kawai Grand</span>
-        <span><span data-i18n="panel.preview">Preview</span> <span aria-hidden="true">▶</span></span>
-      </button>
-      <button type="button" class="audition" data-preview="classic_piano">
-        <span data-i18n="options.sound_classic_piano">Piano</span>
-        <span><span data-i18n="panel.preview">Preview</span> <span aria-hidden="true">▶</span></span>
-      </button>
-      <button type="button" class="audition" data-preview="nature">
-        <span data-i18n="options.sound_nature">Nature</span>
-        <span><span data-i18n="panel.preview">Preview</span> <span aria-hidden="true">▶</span></span>
-      </button>
-      <button type="button" class="audition" data-preview="thock">
-        <span data-i18n="flow.thock">Soft Thock</span>
-        <span><span data-i18n="panel.preview">Preview</span> <span aria-hidden="true">▶</span></span>
-      </button>
-      <button type="button" class="audition" data-preview="tactile">
-        <span data-i18n="flow.tactile">Crisp Tactile</span>
-        <span><span data-i18n="panel.preview">Preview</span> <span aria-hidden="true">▶</span></span>
-      </button>
+      {soundPresets.map(({id, label}) => (
+        <button type="button" class="audition" data-preview={id}>
+          <span data-i18n={'options.sound_' + id}>{label}</span>
+          <span><span data-i18n="panel.preview">Preview</span> <span aria-hidden="true">▶</span></span>
+        </button>
+      ))}
     </fieldset>
     <fieldset id="panel-typing"><legend data-i18n="panel.typing">Typing</legend>
     <!-- Difficulty Tier Selector (Separate axis from languages) -->
@@ -895,6 +880,7 @@ const {
       </div>
     </div>
 
+    <div id="manual-notice" role="status" class="absolute inset-x-0 bottom-1 text-center text-sm font-sans"></div>
     <!-- Hidden Mobile-Friendly Text Input -->
     <input
       type="text"
@@ -1593,7 +1579,7 @@ const {
   import {
     calculateMetrics,
     calculateInstantaneousWpm, finalSample,
-    previousDelta, saveTestResult,
+    blockedInsertion, qualifies, previousDelta, saveTestResult,
     getPersonalBest,
     getRecommendedTier,
     type MetricSummary,
@@ -1613,6 +1599,8 @@ const {
 
   export interface CompletedTestSummary extends MetricSummary {
     breakdown?: ReturnType<typeof characterBreakdown>;
+    qualified: boolean;
+    practiceLanguage: string | null;
     newBest?: boolean;
     errorSeconds?: number[];
     missedWords: string[];
@@ -2007,11 +1995,16 @@ const {
       }
     }
 
+    function practiceLanguage() {
+      const bank = currentMode === "time" || currentMode === "words" ? currentWordbankName : currentMode;
+      if (["code", "custom", "numbers"].includes(bank)) return null;
+      return ["es", "fr", "de", "pt", "it"].includes(bank) ? bank : "en";
+    }
     function updatePracticeLanguage() {
       const label = document.getElementById("practice-language")!;
-      const bank = currentMode === "time" || currentMode === "words" ? currentWordbankName : currentMode;
-      label.hidden = ["code", "custom", "numbers"].includes(bank);
-      const lang = ["es","fr","de","pt","it"].includes(bank) ? bank : "en";
+      const lang = practiceLanguage();
+      label.hidden = !lang;
+      if (!lang) return;
       label.querySelector("strong")!.textContent = new Intl.DisplayNames([getLanguage()], {type: "language"}).of(lang) ?? lang;
     }
     function generateWords() {
@@ -2715,11 +2708,16 @@ const {
       );
 
       if (last >= 0) secondBySecondWpm[last] = summary.netWpm;
+      const completedWords = wordInputs.slice(0, currentWordIndex + 1).filter(word => word.trim()).length;
+      const qualified = qualifies(elapsedSeconds, completedWords, correctKeystrokes, incorrectKeystrokes);
+      if (!qualified) summary.consistency = null;
       const testSummary: CompletedTestSummary = {
+        practiceLanguage: practiceLanguage(),
+        qualified,
         ...summary,
         breakdown: characterBreakdown(wordsList, wordInputs, currentWordIndex, currentInput, isIgnoreAccentsActive()),
         errorSeconds: [...errorSeconds],
-        newBest: summary.netWpm > getPersonalBest().highestWpm,
+        newBest: qualified && summary.netWpm > getPersonalBest().highestWpm,
         missedWords: [...new Set(missedWords)],
         keyMistakes: { ...keyMistakes },
         keystrokeLog: [...keystrokeLog],
@@ -2732,6 +2730,7 @@ const {
       // P1 Profile Update: XP, Streak, Achievements
       try {
         lastProfileResult = updateProfileAfterTest({
+          qualified,
           netWpm: testSummary.netWpm,
           rawWpm: testSummary.rawWpm,
           accuracy: testSummary.accuracy,
@@ -2759,6 +2758,7 @@ const {
       ]) : undefined;
       previousRunDelta = previousDelta(comparisonKey, testSummary.netWpm);
       saveTestResult({
+        qualified,
         comparisonKey,
         id: `ptt_${Date.now()}`,
         timestamp: Date.now(),
@@ -2783,7 +2783,11 @@ const {
         wpmHistory: testSummary.perSecondInstantWpm,
       });
 
-      showResults(testSummary, recordTest(testSummary.netWpm, testSummary.accuracy, currentMode, correctKeystrokes + incorrectKeystrokes));
+      // Use the non-awarding result path for practice-only samples.
+      const progress = qualified
+        ? recordTest(testSummary.netWpm, testSummary.accuracy, currentMode, correctKeystrokes + incorrectKeystrokes)
+        : recordTest(testSummary.netWpm, testSummary.accuracy, currentMode, 0);
+      showResults(testSummary, progress);
       dispatchNextChar(); // Emits char: null since testCompleted is true
     }
 
@@ -2844,7 +2848,7 @@ const {
         ctxEl.textContent = [
           modeLabel,
           ...(currentMode === "time" || currentMode === "words" ? [corpusOption] : []),
-          lang.toUpperCase(),
+          ...(activeSummary.practiceLanguage ? [activeSummary.practiceLanguage.toUpperCase()] : []),
           ...(currentMode === "time" ? [] : [`${Math.round(activeSummary.elapsedSeconds)}s`]),
           `${t("results.total_keystrokes", lang)} ${activeSummary.totalKeystrokes}`,
         ].join(" · ");
@@ -2865,7 +2869,7 @@ const {
         const mistakesArr = Object.entries(activeKeyMistakes)
           .map(([key, data]: [string, any]) => ({ key, errors: data.errors, total: data.total }))
           .sort((a, b) => b.errors - a.errors)
-          .filter((item) => item.errors > 0);
+          .filter((item) => item.total >= 3 && item.errors > 0);
 
         if (mistakesArr.length > 0) {
           const worstKey = mistakesArr[0];
@@ -2937,7 +2941,7 @@ const {
 
       const accuracyTax = activeSummary.accuracyTax;
       if (coachTaxBadge) {
-        coachTaxBadge.textContent = accuracyTax > 0 
+        coachTaxBadge.textContent = accuracyTax > 0 || activeSummary.incorrectChars > 0
           ? t("results.coach_tax_wpm", lang, { tax: accuracyTax })
           : t("results.coach_tax_clean", lang);
       }
@@ -2971,12 +2975,12 @@ const {
 
       const slowestKeysArr = Object.entries(keyStats)
         .map(([key, data]) => ({ key, avgMs: Math.round(data.totalMs / data.count), count: data.count }))
-        .filter(d => d.count >= 1)
+        .filter(d => d.count >= 3)
         .sort((a, b) => b.avgMs - a.avgMs);
 
       const slowestTransitionsArr = Object.entries(transitionStats)
         .map(([pair, data]: [string, any]) => ({ pair, avgMs: Math.round(data.totalMs / data.count), count: data.count }))
-        .filter(d => d.count >= 1)
+        .filter(d => d.count >= 3)
         .sort((a, b) => b.avgMs - a.avgMs);
 
       const worstTransition = slowestTransitionsArr[0];
@@ -2984,7 +2988,7 @@ const {
       const mistakesArr = Object.entries(activeKeyMistakes)
         .map(([key, data]: [string, any]) => ({ key, errors: data.errors, total: data.total }))
         .sort((a, b) => b.errors - a.errors)
-        .filter((item) => item.errors > 0);
+        .filter((item) => item.total >= 3 && item.errors > 0);
 
       const slowestKeyList = slowestKeysArr.length > 0 
         ? slowestKeysArr.slice(0, 3).map(k => k.key.toUpperCase())
@@ -3299,6 +3303,10 @@ const {
       bandEl.textContent = locRank;
       rankEl.textContent = locRank;
 
+      rankEl.hidden = !summary.qualified;
+      btnOpenCert.hidden = !summary.qualified;
+      const award = document.getElementById("btn-dock-award");
+      if (award) award.hidden = !summary.qualified;
       bestImprovement = undefined;
       let bestRun = psych?.isNewPb ?? false;
       const comparison = document.querySelector<HTMLAnchorElement>("#compare-run")!;
@@ -3320,7 +3328,7 @@ const {
       document.getElementById("res-missed")!.textContent = String(output?.missed ?? 0);
 
       const weak = Object.entries(summary.keyMistakes ?? {})
-        .filter(([, stat]) => stat.errors > 0)
+        .filter(([, stat]) => stat.total >= 3 && stat.errors > 0)
         .sort(([, a], [, b]) => b.errors - a.errors || b.errors / b.total - a.errors / a.total)
         .slice(0, 3);
       resultsPanel.querySelectorAll("details").forEach(section => section.open = false);
@@ -3355,7 +3363,7 @@ const {
             : currentMode === "words"
               ? `words-${targetWordCount}`
               : currentMode;
-        const modePb = recordModePb(pbKey, summary.netWpm, summary.totalKeystrokes);
+        const modePb = recordModePb(pbKey, summary.netWpm, summary.qualified ? summary.totalKeystrokes : 0);
         const nudge = document.getElementById("res-psych-nudge");
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         bestImprovement = modePb.improvement ??
@@ -3370,7 +3378,7 @@ const {
               { duration: 300, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }
             );
           }
-        } else if (modePb.gap !== null && modePb.pb > 0) {
+        } else if (summary.qualified && modePb.gap !== null && modePb.pb > 0) {
           if (nudge) nudge.classList.remove("hidden");
           if (nudge) nudge.innerHTML = `<span class="text-[#6E6E73] dark:text-[#A1A1A6]">${t("results.pb_gap_goal", undefined, { gap: modePb.gap, pb: Math.round(modePb.pb) })}</span>`;
         } else if (psych.nearMiss !== null) {
@@ -3660,8 +3668,20 @@ const {
     }
     window.addEventListener("blur", pauseOnBlur);
     window.addEventListener("pointermove", restoreOnMove, { passive: true });
-    hiddenInput.addEventListener("paste", event => {
-      if (strict || currentMode === "time") event.preventDefault();
+    let noticeTimer: number | undefined;
+    function rejectInsertion(event: Event) {
+      event.preventDefault();
+      hiddenInput.value = currentInput;
+      const notice = document.getElementById("manual-notice")!;
+      notice.textContent = t("guard.manual");
+      window.clearTimeout(noticeTimer);
+      noticeTimer = window.setTimeout(() => notice.textContent = "", 2000);
+    }
+    hiddenInput.addEventListener("paste", rejectInsertion);
+    hiddenInput.addEventListener("drop", rejectInsertion);
+    hiddenInput.addEventListener("beforeinput", event => {
+      const input = event as InputEvent;
+      if (blockedInsertion(input.inputType, input.data, input.isComposing)) rejectInsertion(event);
     });
 
     // Prevent the display div (tabindex="0") from stealing focus on mouse
@@ -4222,7 +4242,7 @@ const {
     function handleInput(e: Event) {
       const inputEv = e as InputEvent;
       if (inputEv.isComposing || testCompleted) return;
-      if ((strict && inputEv.inputType?.startsWith("delete")) || ((strict || currentMode === "time") && inputEv.inputType === "insertFromPaste")) {
+      if (strict && inputEv.inputType?.startsWith("delete")) {
         hiddenInput.value = currentInput;
         return;
       }
@@ -4240,6 +4260,11 @@ const {
       // Mobile keyboards may replace a suffix in one input event.
       let prefix = 0;
       while (prefix < currentInput.length && currentInput[prefix] === newValue[prefix]) prefix++;
+      if (blockedInsertion(inputEv.inputType, inputEv.data) ||
+          blockedInsertion(inputEv.inputType, newValue.slice(prefix))) {
+        rejectInsertion(e);
+        return;
+      }
       if (strict && prefix < currentInput.length) {
         hiddenInput.value = currentInput;
         return;
@@ -4258,7 +4283,7 @@ const {
     }
     hiddenInput.addEventListener("input", handleInput);
     hiddenInput.addEventListener("compositionend", () => {
-      if (hiddenInput.value !== currentInput) handleInput(new InputEvent("input"));
+      if (hiddenInput.value !== currentInput) handleInput(new InputEvent("input", {inputType:"insertFromComposition"}));
     });
 
 
@@ -4688,7 +4713,7 @@ const {
     });
 
     btnOpenCert.addEventListener("click", () => {
-      if (!lastCompletedSummary) return;
+      if (!lastCompletedSummary?.qualified) return;
       generateCertificateCanvas(lastCompletedSummary);
       certModal.hidden = false;
       certModal.classList.remove("hidden");
@@ -4841,7 +4866,7 @@ const {
       }
       const stats: Array<[string, string, string, string]> = [
         [String(summary.netWpm), t("cert.net_wpm"), BLUE, `700 44px ${MONO}`],
-        [`${summary.accuracy}%`, t("cert.accuracy"), GREEN, `700 44px ${MONO}`],
+        [`${summary.accuracy}%`, t("cert.accuracy"), summary.accuracy >= 95 ? GREEN : INK, `700 44px ${MONO}`],
         [summary.consistency == null ? "—" : summary.consistency + "%", t("cert.consistency"), INK, `700 44px ${MONO}`],
       ];
       stats.forEach(([val, label, color], i) => {
@@ -4960,6 +4985,7 @@ const {
       ctx.fillText(isMobileDevice ? t("cert.taken_on_mobile") : t("cert.taken_on_desktop"), cx, badgeY + 22);
     }
     btnDownloadCert.addEventListener("click", () => {
+      if (!lastCompletedSummary?.qualified) return;
       const link = document.createElement("a");
       link.download = `practice-test-typing-certificate-${Date.now()}.png`;
       link.href = certCanvas.toDataURL("image/png");
@@ -5227,7 +5253,7 @@ const {
           label: t("dock.certificate"),
           onClick: () => {
             const summary = lastCompletedSummary || (window as any).__lastTestSummary;
-            if (summary) {
+            if (summary?.qualified) {
               generateCertificateCanvas(summary);
               certModal.hidden = false;
               certModal.classList.remove("hidden");

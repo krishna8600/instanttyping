@@ -48,8 +48,6 @@
   "flow.smooth": "Fluido",
   "flow.block": "Blocco",
   "flow.underline": "Sottolineato",
-  "flow.thock": "Tocco morbido",
-  "flow.tactile": "Clic nitido",
   "flow.incorrect": "Errati",
   "flow.extra": "In più",
   "flow.missed": "Saltati",
@@ -1210,5 +1208,16 @@
   "panel.time": "Inserisci una durata maggiore di zero.",
   "run.previous": "{delta} PPM rispetto all’ultimo test",
   "run.include": "Includi Dash nell’immagine",
-  "run.milestones": "Traguardi"
+  "run.milestones": "Traguardi",
+  "guard.manual": "Digita il testo. Non è possibile incollarlo.",
+  "guard.excess": "Gli errori superano i caratteri. Punteggio impostato a 0.",
+  "profile.level_with_rank": "Livello {level} · {rank}",
+  "rank.novice": "Principiante",
+  "rank.apprentice": "Apprendista",
+  "rank.tactile": "Tocco",
+  "rank.flow": "Fluidità",
+  "rank.precision": "Precisione",
+  "rank.virtuoso": "Virtuosismo",
+  "rank.maestro": "Maestria",
+  "rank.legend": "Leggenda"
 }

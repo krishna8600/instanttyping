@@ -48,8 +48,6 @@
   "flow.smooth": "부드럽게",
   "flow.block": "블록",
   "flow.underline": "밑줄",
-  "flow.thock": "부드러운 타건음",
-  "flow.tactile": "선명한 클릭음",
   "flow.incorrect": "오타",
   "flow.extra": "추가 문자",
   "flow.missed": "누락",
@@ -1210,5 +1208,16 @@
   "panel.time": "0초보다 긴 시간을 입력하세요.",
   "run.previous": "지난 기록 대비 {delta} WPM",
   "run.include": "이미지에 대시의 한마디 넣기",
-  "run.milestones": "목표"
+  "run.milestones": "목표",
+  "guard.manual": "붙여넣을 수 없습니다. 직접 입력하세요.",
+  "guard.excess": "오류 수가 글자 수보다 많아 점수를 0으로 표시합니다.",
+  "profile.level_with_rank": "레벨 {level} · {rank}",
+  "rank.novice": "입문자",
+  "rank.apprentice": "수련생",
+  "rank.tactile": "손끝 감각",
+  "rank.flow": "리듬",
+  "rank.precision": "정확성",
+  "rank.virtuoso": "고수",
+  "rank.maestro": "달인",
+  "rank.legend": "전설"
 }

@@ -38,8 +38,6 @@
   "flow.smooth": "Smooth",
   "flow.block": "Block",
   "flow.underline": "Underline",
-  "flow.thock": "Soft Thock",
-  "flow.tactile": "Crisp Tactile",
   "flow.incorrect": "Incorrect",
   "flow.extra": "Extra",
   "flow.missed": "Missed",
@@ -1210,5 +1208,16 @@
   "panel.time": "Enter a time greater than zero.",
   "run.previous": "{delta} WPM vs last run",
   "run.include": "Include Dash on the image",
-  "run.milestones": "Milestones"
+  "run.milestones": "Milestones",
+  "guard.manual": "Type the text yourself. Pasting is disabled.",
+  "guard.excess": "Errors exceed total characters. Score set to 0.",
+  "profile.level_with_rank": "Level {level} · {rank}",
+  "rank.novice": "Novice",
+  "rank.apprentice": "Apprentice",
+  "rank.tactile": "Tactile",
+  "rank.flow": "Flow",
+  "rank.precision": "Precision",
+  "rank.virtuoso": "Virtuoso",
+  "rank.maestro": "Maestro",
+  "rank.legend": "Legend"
 }

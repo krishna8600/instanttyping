@@ -48,8 +48,6 @@
   "flow.smooth": "Fluide",
   "flow.block": "Bloc",
   "flow.underline": "Souligné",
-  "flow.thock": "Frappe douce",
-  "flow.tactile": "Clic net",
   "flow.incorrect": "Incorrects",
   "flow.extra": "En trop",
   "flow.missed": "Omis",
@@ -1210,5 +1208,16 @@
   "panel.time": "Saisissez une durée supérieure à zéro.",
   "run.previous": "{delta} MPM par rapport au dernier essai",
   "run.include": "Inclure Dash sur l’image",
-  "run.milestones": "Étapes"
+  "run.milestones": "Étapes",
+  "guard.manual": "Saisissez le texte au clavier. Le collage est désactivé.",
+  "guard.excess": "Plus d’erreurs que de caractères. Score ramené à 0.",
+  "profile.level_with_rank": "Niveau {level} · {rank}",
+  "rank.novice": "Débutant",
+  "rank.apprentice": "Apprenti",
+  "rank.tactile": "Toucher",
+  "rank.flow": "Fluidité",
+  "rank.precision": "Précision",
+  "rank.virtuoso": "Virtuose",
+  "rank.maestro": "Maître",
+  "rank.legend": "Légende"
 }

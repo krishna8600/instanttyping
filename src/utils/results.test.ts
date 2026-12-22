@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { previewSound, setSoundTheme, getSoundTheme, initAudioFromStorage } from './audio.ts';
-import { previousDelta, calculateMetrics, calculateInstantaneousWpm, finalSample } from './metrics.ts';
+import { blockedInsertion, qualifies, calculatorValues, previousDelta, calculateMetrics, calculateInstantaneousWpm, finalSample } from './metrics.ts';
 
 test('each sound selection survives synchronous UI resync on the first click', t => {
   const events = new EventTarget();
@@ -21,9 +21,15 @@ test('each sound selection survives synchronous UI resync on the first click', t
     initAudioFromStorage();
     observed.push(getSoundTheme());
   });
-  const themes = ['nature','piano','classic_piano','thock','tactile','nature'] as const;
+  const themes = ['nature','piano','classic_piano','mechanical','nature'] as const;
   for(const theme of themes) setSoundTheme(theme);
   assert.deepEqual(observed,themes);
+  for (const legacy of ['thock','tactile']) {
+    values.set('ptt_sound_theme', legacy);
+    initAudioFromStorage();
+    assert.equal(getSoundTheme(), 'mechanical');
+    assert.equal(values.get('ptt_sound_theme'), 'mechanical');
+  }
 });
 
 test('fast samples are uncapped and include the final partial second',()=>{
@@ -40,7 +46,7 @@ test('steadiness needs at least two samples with measurable speed',()=>{
 
 test('auditions leave the chosen typing preset unchanged without audio support', () => {
   const selected = getSoundTheme();
-  for (const theme of ['nature','piano','classic_piano','thock','tactile'] as const) {
+  for (const theme of ['nature','piano','classic_piano','mechanical'] as const) {
     previewSound(theme);
     assert.equal(getSoundTheme(), selected);
   }
@@ -54,4 +60,36 @@ test('only the latest comparable completed run supplies the WPM delta', () => {
   assert.equal(previousDelta('60-en',60,history),0);
   assert.equal(previousDelta('30-en',66,history),null);
   assert.equal(previousDelta(undefined,66,history),null);
+});
+
+test('typing accepts individual keys and composition but rejects paste, drops and bulk replacements', () => {
+  for (const type of ['insertFromPaste','insertFromDrop','insertFromPasteAsQuotation']) {
+    assert.equal(blockedInsertion(type,null), true);
+  }
+  assert.ok(blockedInsertion('insertText','one two three'));
+  assert.ok(blockedInsertion('insertReplacementText','words'));
+  assert.equal(blockedInsertion('insertText','é'),false);
+  assert.equal(blockedInsertion('insertCompositionText','入力'),false);
+});
+
+test('awards require enough time or words and at least 70 percent accuracy', () => {
+  assert.equal(qualifies(1,10,40,0),false);
+  assert.equal(qualifies(14.99,24,50,0),false);
+  assert.equal(qualifies(15,1,7,3),true);
+  assert.equal(qualifies(10,25,100,0),true);
+  assert.equal(qualifies(60,25,25,75),false);
+  assert.equal(qualifies(60,0,0,0),false);
+});
+
+test('calculator preserves decimal time and handles invalid or excessive input', () => {
+  const calc = (min:string,sec='0') => calculatorValues('300','0',min,sec).score?.netWpm;
+  assert.equal(calc('1.5'),40);
+  assert.equal(calc('0.5'),120);
+  assert.equal(calc('', '30'),120);
+  assert.equal(calc('1','30.0'),40);
+  for (const value of ['0','-1','','bad','Infinity']) assert.equal(calc(value),undefined);
+  assert.equal(calc('1','-1'),undefined);
+  const excess = calculatorValues('300','301','1','');
+  assert.ok(excess.excess);
+  assert.equal(excess.score?.netWpm,0);
 });

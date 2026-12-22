@@ -110,7 +110,7 @@ const faqs = [
               <div class="flex items-center rounded-xl border border-[var(--border)] bg-neutral-50 dark:bg-black/50 overflow-hidden focus-within:ring-2 focus-within:ring-[#0072F5]">
                 <input
                   type="number"
-                  id="input-minutes" aria-labelledby="unit-minutes"
+                  step="any" id="input-minutes" aria-labelledby="unit-minutes"
                   value="1"
                   min="0"
                   max="120"
@@ -123,7 +123,7 @@ const faqs = [
               <div class="flex items-center rounded-xl border border-[var(--border)] bg-neutral-50 dark:bg-black/50 overflow-hidden focus-within:ring-2 focus-within:ring-[#0072F5]">
                 <input
                   type="number"
-                  id="input-seconds" aria-labelledby="unit-seconds"
+                  step="any" id="input-seconds" aria-labelledby="unit-seconds"
                   value="0"
                   min="0"
                   max="59"
@@ -132,6 +132,8 @@ const faqs = [
                 <span class="pr-3 text-xs text-[var(--text-secondary)] font-mono" id="unit-seconds" data-i18n="wpm_calc.unit_sec">sec</span>
               </div>
             </div>
+      <output class="md:hidden block font-mono font-semibold tabular-nums" aria-live="polite"><span id="compact-wpm">—</span> WPM</output>
+      <p id="excess-warning" hidden role="status" class="text-sm" data-i18n="guard.excess">Errors exceed total characters. Score set to 0.</p>
       <p id="duration-warning" hidden role="alert" class="col-span-full text-sm font-medium text-red-700 dark:text-red-300" data-i18n="panel.time">Enter a time greater than zero.</p>
           </div>
         </div>
@@ -159,7 +161,7 @@ const faqs = [
           </div>
           <div class="flex items-center justify-between">
             <span class="text-[var(--text-secondary)]" data-i18n="wpm_calc.res_accuracy">Accuracy Rate</span>
-            <span id="res-accuracy" class="font-semibold text-emerald-600 dark:text-emerald-400">99.2%</span>
+            <span id="res-accuracy" class="font-semibold data-[good=true]:text-emerald-700 dark:data-[good=true]:text-emerald-400">99.2%</span>
           </div>
           <div class="flex items-center justify-between">
             <span class="text-[var(--text-secondary)]" data-i18n="wpm_calc.res_cpm">Characters Per Min</span>
@@ -239,7 +241,7 @@ const faqs = [
 
 <script>
   import { shareLabel } from '../utils/percentile';
-  import { calculateMetrics } from '../utils/metrics';
+  import { calculatorValues } from '../utils/metrics';
   import { t, getLanguage, type SupportedLanguage } from '../i18n';
 
   (function() {
@@ -272,14 +274,13 @@ const faqs = [
     function calculate(lang?: SupportedLanguage) {
       const activeLang = lang || getLanguage();
 
-      const chars = Math.max(0, parseInt(inputChars?.value || '0', 10));
-      const errors = Math.max(0, parseInt(inputErrors?.value || '0', 10));
-      const mins = Math.max(0, parseInt(inputMinutes?.value || '0', 10));
-      const secs = Math.max(0, parseInt(inputSeconds?.value || '0', 10));
-
-      const totalMinutes = mins + (secs / 60);
-
-      const invalid = !(totalMinutes > 0);
+      const { chars, totalMinutes, score, excess } = calculatorValues(
+        inputChars?.value ?? '', inputErrors?.value ?? '', inputMinutes?.value ?? '', inputSeconds?.value ?? ''
+      );
+      const invalid = !score;
+      if (resAccuracy) resAccuracy.dataset.good = String(!!score && chars > 0 && score.accuracy >= 95);
+      document.getElementById('compact-wpm')!.textContent = String(score?.netWpm ?? '—');
+      document.getElementById('excess-warning')!.hidden = invalid || !excess;
       document.getElementById('duration-warning')!.hidden = !invalid;
       for (const input of [inputMinutes,inputSeconds]) {
         input?.setAttribute('aria-invalid', String(invalid));
@@ -308,9 +309,7 @@ const faqs = [
         return;
       }
 
-      const wrong = Math.min(chars, errors);
-      const { rawWpm: grossWpm, netWpm, accuracy } =
-        calculateMetrics(chars - wrong, wrong, totalMinutes * 60);
+      const { rawWpm: grossWpm, netWpm, accuracy } = score;
       const cpm = Math.round(chars / totalMinutes);
       const kph = Math.round(chars * 60 / totalMinutes);
 

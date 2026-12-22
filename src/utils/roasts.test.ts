@@ -23,7 +23,8 @@ for (const [id, patch, pb, retries, hour] of [
 }
 test('Exam and practice defaults and legacy settings',()=>{
   assert.equal(personality(null,true),'off');
-  assert.equal(personality(null,false),'mixed');
+  assert.equal(personality(null,false),'savage');
+  for (const saved of ['off','friendly','savage','mixed']) assert.equal(personality(saved,false),saved);
   assert.equal(personality('on',false),'mixed');
   assert.equal(personality('off',false),'off');
   assert.equal(chooseRoast('off',run,true,4,1,[]),null);

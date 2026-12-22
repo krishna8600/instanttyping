@@ -2,7 +2,8 @@ export type Personality = 'off' | 'friendly' | 'savage' | 'mixed';
 
 export function personality(saved: string | null, exam: boolean): Personality {
   if (saved === 'off' || saved === 'friendly' || saved === 'savage' || saved === 'mixed') return saved;
-  return exam ? 'off' : 'mixed';
+  if (saved === 'on' && !exam) return 'mixed';
+  return exam ? 'off' : 'savage';
 }
 
 type Run = {
