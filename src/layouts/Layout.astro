@@ -26,6 +26,26 @@ const {
 } = Astro.props;
 
 const siteUrl = 'https://instanttyping.com';
+const titleKeys: Record<string, string> = {
+  "/": "index.h1",
+  "/typing-test": "page_typing_test.h1",
+  "/profile": "profile.title",
+  "/1-minute-typing-test": "page_1min.h1",
+  "/3-minute-typing-test": "page_3min.h1",
+  "/typing-test-for-beginners": "page_beginners.h1",
+  "/numbers-punctuation-typing-test": "page_numbers.h1",
+  "/keyboard-tester": "kt.h1",
+  "/wpm-calculator": "wpm_calc.title",
+  "/wpm-percentile": "tools.percentile",
+  "/average-typing-speed": "avg_page.h1",
+  "/how-we-measure": "how_measure.h1",
+  "/glossary": "glossary.h1",
+  "/about": "about.title",
+  "/privacy": "privacy.title",
+  "/terms": "terms.title",
+  "/404": "404.title",
+  "/contact": "contact.title"
+};
 const canonicalUrl = new URL(canonicalPath.replace(/\/+$/, "") + "/", siteUrl).href;
 const ogImage = `${siteUrl}/og-image.png`;
 ---
@@ -40,7 +60,7 @@ const ogImage = `${siteUrl}/og-image.png`;
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
  
  <!-- Primary Meta Tags -->
- <title>{title}</title>
+ <title data-title-key={titleKeys[canonicalPath]} data-original={title}>{title}</title>
  <meta name="title" content={title} />
  <meta name="description" content={description} />
  <meta name="robots" content={robots} />

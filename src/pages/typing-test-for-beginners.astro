@@ -18,7 +18,8 @@ const faqs = [
   },
   {
     question: "What is the home row and which fingers go where?",
-    answer: "The home row is the middle letter row. Place your left fingers on A (pinky), S (ring), D (middle), and F (index). Place your right fingers on J (index), K (middle), L (ring), and ; (pinky). Your thumbs rest gently on the spacebar."
+    answer: "The home row is the middle letter row. Place your left fingers on A (pinky), S (ring), D (middle), and F (index). Place your right fingers on J (index), K (middle), L (ring), and ; (pinky). Your thumbs rest gently on the spacebar.",
+    questionKey: "faq.typing.q4", answerKey: "faq.typing.a4"
   },
   {
     question: "Is 20 to 25 WPM normal for a complete beginner?",
@@ -27,7 +28,8 @@ const faqs = [
   },
   {
     question: "Should I look down at the keyboard when I get stuck?",
-    answer: "Resist the urge to look down. If you cannot remember a key's location, pause and use an on-screen guide or feel for the F and J bumps. Looking at your fingers prevents muscle memory from forming, whereas touch-based trial and error cements key locations."
+    answer: "Resist the urge to look down. If you cannot remember a key's location, pause and use an on-screen guide or feel for the F and J bumps. Looking at your fingers prevents muscle memory from forming, whereas touch-based trial and error cements key locations.",
+    questionKey: "faq.typing.q5", answerKey: "faq.typing.a5"
   }
 ];
 ---
@@ -211,7 +213,7 @@ const faqs = [
     </p>
 
     <!-- Navigation links for beginners -->
-    <nav aria-label="Next steps for beginners" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+    <nav aria-label="Next steps for beginners" data-i18n-aria-label="ui.tests" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
       <a href="/1-minute-typing-test/" class="flex items-center gap-2 px-4 py-3 rounded-lg shadow-ds-border bg-ds-bg-100 text-sm font-medium text-ds-text-primary hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
         <Icon name="timer" class="w-4 h-4 shrink-0" />
         <span data-i18n="page_beginner.link_1min">1-Minute Benchmark Test</span>

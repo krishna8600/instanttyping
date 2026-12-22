@@ -240,7 +240,7 @@ const navItems = [
         aria-label="Profile & Progress, Level 1, Streak 0"
         aria-expanded="false"
         aria-haspopup="dialog"
-        title="View your level, streak, and achievements"
+        data-i18n-title="ui.profile" title="View your level, streak, and achievements"
       >
         <svg
           class="chip-user"
@@ -1571,7 +1571,7 @@ const navItems = [
             " " +
             profile.streak.current,
         );
-        if (levelLabel) levelLabel.textContent = `Lv ${progress.level}`;
+        if (levelLabel) levelLabel.textContent = profileText("ui.level", "Lv {level}", { level: progress.level });
         if (streakLabel)
           streakLabel.textContent = String(profile.streak.current);
 

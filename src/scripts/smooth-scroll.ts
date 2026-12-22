@@ -9,28 +9,33 @@ if ((window as any).__lenisCleanup) {
 let lenis: Lenis | undefined;
 let rafId: number | undefined;
 
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  lenis = new Lenis({ duration: 1.1, smoothWheel: true, prevent: node => node.id === "settings-panel" });
-  (window as any).__lenis = lenis;
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function raf(time: number) {
-    if (lenis) lenis.raf(time);
-    rafId = requestAnimationFrame(raf);
-  }
-  rafId = requestAnimationFrame(raf);
-} else {
-  (window as any).__lenis = undefined;
+function raf(time: number) {
+  lenis?.raf(time);
+  rafId = lenis?.isScrolling === 'smooth' ? requestAnimationFrame(raf) : undefined;
 }
+
+function releaseScroller() {
+  if (rafId !== undefined) cancelAnimationFrame(rafId);
+  rafId = undefined;
+  lenis?.destroy();
+  lenis = (window as any).__lenis = undefined;
+}
+reduced.addEventListener('change', releaseScroller);
 
 function handleCTAClick(e: MouseEvent) {
   const testSection = document.getElementById('typing-test-container');
   if (testSection) {
     e.preventDefault();
-    if (lenis) {
-      lenis.scrollTo(testSection, { offset: -NAVBAR_CLEARANCE });
-    } else {
-      testSection.scrollIntoView({ behavior: 'smooth' });
+    if (reduced.matches) {
+      window.scrollBy({ top: testSection.getBoundingClientRect().top - NAVBAR_CLEARANCE, behavior: 'instant' });
+      return;
     }
+    lenis ??= new Lenis({ duration: 1.1, smoothWheel: false });
+    (window as any).__lenis = lenis;
+    lenis.scrollTo(testSection, { offset: -NAVBAR_CLEARANCE });
+    if (rafId === undefined) rafId = requestAnimationFrame(raf);
   }
 }
 
@@ -49,13 +54,9 @@ if (document.readyState === 'loading') {
 document.addEventListener('astro:page-load', attachCTA);
 
 function cleanup() {
-  if (rafId !== undefined) {
-    cancelAnimationFrame(rafId);
-  }
-  if (lenis) {
-    lenis.destroy();
-  }
-  (window as any).__lenis = undefined;
+  releaseScroller();
+  reduced.removeEventListener('change', releaseScroller);
+  document.removeEventListener('astro:page-load', attachCTA);
   
   const cta = document.querySelector('a[href="#typing-test-container"]');
   if (cta) {

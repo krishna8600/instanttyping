@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 // src/scripts/share-card.ts — Monochrome shareable result card & copy text
 // Generates 1200x630 monochrome PNG + clipboard text summary.
 
@@ -22,9 +23,9 @@ const BRAND = {
 };
 
 export function generateShareText(data: ShareData): string {
-  let text = `⚡ ${data.wpm} WPM · 🎯 ${data.accuracy}% Accuracy · 📊 ${data.consistency}% Consistency\nTested on ${data.date} at instanttyping.com`;
+  let text = `⚡ ${data.wpm} WPM · 🎯 ${data.accuracy}% ${t("results.accuracy")} · 📊 ${data.consistency}% ${t("results.consistency")}\n${t("ui.tested", { date: data.date })}`;
   if (data.quoteAttribution) {
-    text += `\nQuote: ${data.quoteAttribution}`;
+    text += `\n${t("ui.quote")}: ${data.quoteAttribution}`;
   }
   return text;
 }
@@ -67,7 +68,7 @@ export async function generateShareImage(data: ShareData): Promise<Blob> {
 
   ctx.fillStyle = BRAND.muted;
   ctx.font = `600 22px ${BRAND.font}`;
-  ctx.fillText('WORDS PER MINUTE', W / 2, 330);
+  ctx.fillText(t("results.words_per_min").toLocaleUpperCase(), W / 2, 330);
 
   // Horizontal divider
   ctx.strokeStyle = '#1F1F23';
@@ -88,7 +89,7 @@ export async function generateShareImage(data: ShareData): Promise<Blob> {
   ctx.fillText(`${data.accuracy}%`, 300, colY);
   ctx.fillStyle = BRAND.subtle;
   ctx.font = `600 18px ${BRAND.font}`;
-  ctx.fillText('ACCURACY', 300, subY);
+  ctx.fillText(t("cert.accuracy"), 300, subY);
 
   // Vertical divider 1
   ctx.beginPath();
@@ -102,7 +103,7 @@ export async function generateShareImage(data: ShareData): Promise<Blob> {
   ctx.fillText(`${data.consistency}%`, 600, colY);
   ctx.fillStyle = BRAND.subtle;
   ctx.font = `600 18px ${BRAND.font}`;
-  ctx.fillText('CONSISTENCY', 600, subY);
+  ctx.fillText(t("cert.consistency"), 600, subY);
 
   // Vertical divider 2
   ctx.beginPath();
@@ -116,7 +117,7 @@ export async function generateShareImage(data: ShareData): Promise<Blob> {
   ctx.fillText(data.date, 900, colY - 5);
   ctx.fillStyle = BRAND.subtle;
   ctx.font = `600 18px ${BRAND.font}`;
-  ctx.fillText('DATE', 900, subY);
+  ctx.fillText(t("ui.date").toLocaleUpperCase(), 900, subY);
 
   // Quote attribution if in Quote mode
   if (data.quoteAttribution) {
@@ -155,12 +156,12 @@ export async function generateShareImage(data: ShareData): Promise<Blob> {
   }
   ctx.font = `600 16px ${BRAND.font}`;
   ctx.textAlign = 'center';
-  ctx.fillText(isMobile ? 'Taken on Mobile' : 'Taken on Desktop', badgeX, badgeY + 32);
+  ctx.fillText(t(isMobile ? "cert.taken_on_mobile" : "cert.taken_on_desktop"), badgeX, badgeY + 32, 290);
 
   // Footer Tagline
   ctx.fillStyle = BRAND.subtle;
   ctx.font = `400 18px ${BRAND.font}`;
-  ctx.fillText('Standard 5-keystroke international metric · Verified in browser', W / 2, H - 45);
+  ctx.fillText(t("cert.standard"), W / 2, H - 45);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => {

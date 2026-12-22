@@ -17,11 +17,13 @@ const faqs = [
   },
   {
     question: "How do I pace myself so I do not slow down during the final minute?",
-    answer: "Start the first minute at roughly 85% to 90% of your top sprint speed. An aggressive sprint early causes forearm tension and cramps. Establishing a relaxed, rhythmic metronome cadence early ensures your speed stays flat or accelerates toward the finish."
+    answer: "Start the first minute at roughly 85% to 90% of your top sprint speed. An aggressive sprint early causes forearm tension and cramps. Establishing a relaxed, rhythmic metronome cadence early ensures your speed stays flat or accelerates toward the finish.",
+    questionKey: "faq.3.q4", answerKey: "faq.3.a4"
   },
   {
     question: "How heavily do typos penalize my 3-minute test score?",
-    answer: "Because WPM is calculated as Net WPM, errors directly reduce your score. Worse, stopping to backspace and fix errors breaks your rhythm, costing 2 to 3 times more seconds than typing smoothly. Keeping 98%+ accuracy always yields higher final scores."
+    answer: "Because WPM is calculated as Net WPM, errors directly reduce your score. Worse, stopping to backspace and fix errors breaks your rhythm, costing 2 to 3 times more seconds than typing smoothly. Keeping 98%+ accuracy always yields higher final scores.",
+    questionKey: "faq.3.q5", answerKey: "faq.3.a5"
   },
   {
     question: "How do I prevent wrist fatigue during longer typing assessments?",
@@ -161,7 +163,7 @@ const faqs = [
     </div>
 
     <!-- Related Tests & Calculations Links -->
-    <nav aria-label="Related typing tests" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+    <nav aria-label="Related typing tests" data-i18n-aria-label="ui.tests" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
       <a href="/1-minute-typing-test/" class="flex items-center gap-2 px-4 py-3 rounded-lg shadow-ds-border bg-ds-bg-100 text-sm font-medium text-ds-text-primary hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
         <Icon name="timer" class="w-4 h-4 shrink-0" />
         <span data-i18n="page_3min.link_1min">1-Minute Speed Sprint</span>

@@ -7,38 +7,36 @@ const description = 'Track your typing progress: level, XP, daily streaks and ac
 
 <Layout title={title} description={description} canonicalPath="/profile" robots="noindex, follow">
   <div class="profile-page max-w-3xl mx-auto px-4 py-10">
-    <div id="profile-empty" class="hidden text-center py-16">
+    <div id="profile-empty" class="hidden text-center py-16" hidden>
       <img class="profile-avatar" width="92" height="92" src="/images/mascot-roast.webp" alt="" />
       <h2 class="text-3xl font-bold mb-3" data-i18n="profile.empty_title">Your first score starts here</h2>
       <p class="text-neutral-500 dark:text-neutral-400 mb-6" data-i18n="profile.empty_desc">Take a test to see your speed, accuracy and progress toward level 2.</p>
       <a href="/typing-test/" class="inline-block px-6 py-3 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7] text-white dark:text-black text-sm font-semibold" data-i18n="profile.empty_cta">Take your first test</a>
     </div>
 
-    <div id="profile-content" class="hidden">
+    <div id="profile-content" class="hidden" hidden>
       <div class="profile-heading flex items-center justify-between">
         <div style="display:flex;align-items:center;gap:16px;">
-
-<div id="profile-mascot-wrap" style="width:72px;height:72px;border-radius:50%;position:relative;flex-shrink:0;">
-  <span id="profile-badge" aria-hidden="true" style="position:absolute;bottom:-4px;right:-3px;font-size:24px"></span>
-  <video preload="none" id="profile-mascot-video" src="/videos/mascot-sleepy.mp4" muted loop playsinline poster="/images/mascot-roast.webp" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;"></video>
-</div>
-<h1 class="text-3xl font-bold" data-i18n="profile.heading">Your Profile</h1>
-</div>
+          <div id="profile-mascot-wrap" style="width:72px;height:72px;border-radius:50%;position:relative;flex-shrink:0;">
+            <span id="profile-badge" aria-hidden="true" style="position:absolute;bottom:-4px;right:-3px;font-size:24px"></span>
+            <video preload="none" id="profile-mascot-video" src="/videos/mascot-sleepy.mp4" muted loop playsinline poster="/images/mascot-roast.webp" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;"></video>
+          </div>
+          <h1 class="text-3xl font-bold" data-i18n="profile.heading">Your Profile</h1>
+        </div>
         <div class="profile-actions">
-        <div id="profile-level-badge" class="px-4 py-2 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7] text-white dark:text-black text-xs font-semibold"></div>
-        <a class="practice-link" href="/typing-test/" data-i18n="hero.cta">Start typing</a>
+          <div id="profile-level-badge" class="px-4 py-2 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7] text-white dark:text-black text-xs font-semibold"></div>
+          <a class="practice-link" href="/typing-test/" data-i18n="hero.cta">Start typing</a>
         </div>
       </div>
+
       <!-- XP progress -->
-      <section class="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 mb-4">
-        <div class="flex justify-between text-sm mb-2">
-          <span id="profile-xp-total" class="font-semibold"></span>
-          <span id="profile-xp-next" class="text-neutral-500"></span>
+      <section class="xpwrap rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 mb-4">
+        <div class="flex justify-between items-baseline text-sm mb-2.5 gap-3">
+          <span id="profile-xp-total" class="font-semibold"><span class="xpbar-num">0</span> XP</span>
+          <span id="profile-xp-next" class="text-neutral-500 text-right"></span>
         </div>
-        <div class="xpwrap">
-          <div class="xpbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progress to next level" data-i18n-aria-label="profile.aria_xp_progress">
-            <div id="profile-xp-bar" class="xpbar-fill"></div>
-          </div>
+        <div class="xpbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progress to next level" data-i18n-aria-label="profile.aria_xp_progress">
+          <div id="profile-xp-bar" class="xpbar-fill"></div>
         </div>
       </section>
 
@@ -65,7 +63,7 @@ const description = 'Track your typing progress: level, XP, daily streaks and ac
       <!-- Streak -->
       <section class="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 mb-4">
         <h2 class="font-semibold mb-3">🔥 <span data-i18n="profile.streak_heading">Streak</span></h2>
-        <div class="flex gap-6 text-sm">
+        <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <div><span id="streak-current" class="text-xl font-bold">–</span> <span class="text-neutral-500" data-i18n="results.day_streak">day streak</span></div>
           <div><span id="streak-longest" class="text-xl font-bold">–</span> <span class="text-neutral-500" data-i18n="profile.streak_longest">longest</span></div>
           <div><span id="streak-freeze" class="text-xl font-bold">–</span> <span class="text-neutral-500" data-i18n="profile.streak_freeze_left">freeze left</span></div>
@@ -75,7 +73,7 @@ const description = 'Track your typing progress: level, XP, daily streaks and ac
 
       <!-- Calendar Heatmap -->
       <section class="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 mb-4">
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center justify-between mb-3 gap-2">
           <h2 class="font-semibold" data-i18n="profile.cal_heading">Practice Calendar</h2>
           <span class="text-xs text-neutral-500" data-i18n="profile.cal_weeks">Last 26 weeks</span>
         </div>
@@ -107,159 +105,283 @@ const description = 'Track your typing progress: level, XP, daily streaks and ac
     import { t, getLanguage, updateDOM, loadLanguage, type SupportedLanguage } from '../i18n';
 
     (function () {
+      let renderSeq = 0;
+
+      function safeT(
+        key: string,
+        lang: SupportedLanguage,
+        fallback: string,
+        vars?: Record<string, string | number>
+      ): string {
+        const val = vars ? t(key, lang, vars) : t(key, lang);
+        return val && val !== key ? val : fallback;
+      }
+
       function fmtTime(sec: number) {
         sec = Math.max(0, Math.round(sec || 0));
-        var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
-        if (h > 0) return h + 'h ' + m + 'm';
-        if (m > 0) return m + 'm';
-        return sec + 's';
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        if (h > 0) return `${h}h ${m}m`;
+        if (m > 0) return `${m}m`;
+        return `${sec}s`;
       }
 
       function fmtDate(iso: string, lang: string) {
-        try { return new Date(iso).toLocaleDateString(lang || undefined, { month: 'short', day: 'numeric', year: 'numeric' }); }
-        catch (e) { return ''; }
+        try {
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return '';
+          return d.toLocaleDateString(lang || undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        } catch {
+          return '';
+        }
+      }
+
+      function setVisible(el: HTMLElement | null, visible: boolean) {
+        if (!el) return;
+        el.hidden = !visible;
+        el.classList.toggle('hidden', !visible);
       }
 
       async function render(lang?: SupportedLanguage) {
-        var currentLang = lang || getLanguage();
+        const seq = ++renderSeq;
+        const currentLang = lang || getLanguage();
         await loadLanguage(currentLang);
+        if (seq !== renderSeq) return;
         updateDOM(currentLang);
 
-        var p = loadProfile();
-        var emptyEl = document.getElementById('profile-empty');
-        var contentEl = document.getElementById('profile-content');
+        const p = loadProfile();
+        const emptyEl = document.getElementById('profile-empty');
+        const contentEl = document.getElementById('profile-content');
 
         if (!p || !(p.stats && p.stats.testsCompleted > 0)) {
-          contentEl?.classList.add('hidden');
+          setVisible(contentEl, false);
           try {
-            document.querySelector<HTMLImageElement>('.profile-avatar')!.hidden = localStorage.getItem('it_mascot') === 'off';
+            const avatar = document.querySelector<HTMLImageElement>('.profile-avatar');
+            if (avatar) avatar.hidden = localStorage.getItem('it_mascot') === 'off';
           } catch { /* Storage unavailable */ }
-          emptyEl?.classList.remove('hidden');
+          setVisible(emptyEl, true);
           return;
         }
-        emptyEl?.classList.add('hidden');
-        contentEl?.classList.remove('hidden');
+
+        setVisible(emptyEl, false);
+        setVisible(contentEl, true);
 
         try {
-          const clip = document.querySelector<HTMLVideoElement>('#profile-mascot-video')!;
+          const clip = document.querySelector<HTMLVideoElement>('#profile-mascot-video');
+          const mascotWrap = document.getElementById('profile-mascot-wrap');
+          const badgeEl = document.getElementById('profile-badge');
           const badge = sessionStorage.getItem('dash-badge') || '';
-          clip.parentElement!.hidden = localStorage.getItem('it_mascot') === 'off';
-          document.getElementById('profile-badge')!.textContent = badge;
-          if (!clip.parentElement!.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            if (badge) clip.src = '/videos/mascot-roast.mp4';
-            clip.play().catch(() => {});
+          const mascotOff = localStorage.getItem('it_mascot') === 'off';
+          if (mascotWrap) mascotWrap.hidden = mascotOff;
+          if (badgeEl) badgeEl.textContent = badge;
+          if (clip) {
+            if (mascotOff || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              clip.pause();
+            } else {
+              if (badge && !clip.src.endsWith('/videos/mascot-roast.mp4')) {
+                clip.src = '/videos/mascot-roast.mp4';
+              }
+              clip.play().catch(() => {});
+            }
           }
         } catch { /* Storage unavailable */ }
-        var xp = p.xp || 0;
-        const {level, nextLevelThreshold: next, progressPercent: pct} = getXpProgressForLevel(xp);
 
-        var lvlBadge = document.getElementById('profile-level-badge');
-        lvlBadge?.style.setProperty('--level-progress', pct+'%');
-        if (lvlBadge) lvlBadge.textContent = t('results.xp_level', currentLang, { level: level });
-        
-        var xpTotalEl = document.getElementById('profile-xp-total');
-        if (xpTotalEl) xpTotalEl.textContent = xp.toLocaleString(currentLang) + ' XP';
-        
-        var xpNextEl = document.getElementById('profile-xp-next');
-        if (xpNextEl) xpNextEl.textContent = t('profile.xp_needed', currentLang, { xp: (next - xp).toLocaleString(currentLang), level: (level + 1) });
-        
-        var xpWrap = document.querySelector<HTMLElement>('.xpwrap');
-        if (xpWrap) {
-          animateXPProgress(xpWrap, { pct: 0, xp: 0 }, { pct: pct, xp: xp });
-        } else {
-          var xpBar = document.getElementById('profile-xp-bar');
-          if (xpBar) xpBar.style.width = pct + '%';
+        const xp = Math.max(0, Number(p.xp) || 0);
+        const { level, rank, nextLevelThreshold: next, progressPercent: pct } = getXpProgressForLevel(xp);
+        const localizedRank = safeT(rank.i18nKey, currentLang, rank.name);
+
+        const lvlBadge = document.getElementById('profile-level-badge');
+        if (lvlBadge) {
+          lvlBadge.style.setProperty('--level-progress', `${pct}%`);
+          lvlBadge.textContent = safeT(
+            'profile.level_with_rank',
+            currentLang,
+            `Level ${level} · ${localizedRank}`,
+            { level, rank: localizedRank }
+          );
         }
 
-        var statTests = document.getElementById('stat-tests');
+        const xpTotalEl = document.getElementById('profile-xp-total');
+        if (xpTotalEl) {
+          xpTotalEl.textContent = '';
+          const numSpan = document.createElement('span');
+          numSpan.className = 'xpbar-num';
+          numSpan.textContent = '0';
+          xpTotalEl.appendChild(numSpan);
+          xpTotalEl.appendChild(document.createTextNode(' XP'));
+        }
+
+        const xpNextEl = document.getElementById('profile-xp-next');
+        if (xpNextEl) {
+          const remaining = Math.max(0, next - xp).toLocaleString(currentLang);
+          xpNextEl.textContent = safeT(
+            'profile.xp_needed',
+            currentLang,
+            `${remaining} XP to Level ${level + 1}`,
+            { xp: remaining, level: level + 1 }
+          );
+        }
+
+        const xpWrap = document.querySelector<HTMLElement>('.xpwrap');
+        if (xpWrap) {
+          animateXPProgress(xpWrap, { pct: 0, xp: 0 }, { pct, xp });
+        } else {
+          const xpBar = document.getElementById('profile-xp-bar');
+          if (xpBar) xpBar.style.width = `${pct}%`;
+        }
+
+        const statTests = document.getElementById('stat-tests');
         if (statTests) statTests.textContent = (p.stats.testsCompleted || 0).toLocaleString(currentLang);
-        
-        var statWpm = document.getElementById('stat-wpm');
+
+        const statWpm = document.getElementById('stat-wpm');
         if (statWpm) statWpm.textContent = String(p.stats.bestWpm || '–');
-        
-        var statAcc = document.getElementById('stat-acc');
-        if (statAcc) statAcc.textContent = p.stats.bestAccuracy != null ? Math.round(p.stats.bestAccuracy) + '%' : '–';
-        
-        var statTime = document.getElementById('stat-time');
+
+        const statAcc = document.getElementById('stat-acc');
+        if (statAcc) statAcc.textContent = p.stats.bestAccuracy != null ? `${Math.round(p.stats.bestAccuracy)}%` : '–';
+
+        const statTime = document.getElementById('stat-time');
         if (statTime) statTime.textContent = fmtTime(p.stats.totalSecondsTyped);
 
-        var st = p.streak;
-        var streakCurrent = document.getElementById('streak-current');
+        const st = p.streak;
+        const streakCurrent = document.getElementById('streak-current');
         if (streakCurrent) streakCurrent.textContent = String(st.current || 0);
-        
-        var streakLongest = document.getElementById('streak-longest');
+
+        const streakLongest = document.getElementById('streak-longest');
         if (streakLongest) streakLongest.textContent = String(st.longest || 0);
-        
-        var streakFreeze = document.getElementById('streak-freeze');
+
+        const streakFreeze = document.getElementById('streak-freeze');
         if (streakFreeze) streakFreeze.textContent = String(st.freezesAvailable != null ? st.freezesAvailable : 1);
 
-        var mapEl = document.getElementById('practice-map');
+        const mapEl = document.getElementById('practice-map');
         if (mapEl) {
           mapEl.textContent = '';
-          var days = getProfileHeatmapDays(p, 26);
+          const days = getProfileHeatmapDays(p, 26);
           renderHeatmap(mapEl, days, { weeks: 26, lang: currentLang });
         }
 
-        var unlocked = p.achievements;
-        var unlockedCount = 0;
-        var grid = document.getElementById('ach-grid');
+        const unlocked = p.achievements || {};
+        let unlockedCount = 0;
+        const grid = document.getElementById('ach-grid');
         if (grid) {
-          grid.innerHTML = '';
-          ACHIEVEMENTS.forEach(function (a) {
-            var ts = unlocked[a.id];
-            var isU = !!ts;
+          grid.textContent = '';
+          ACHIEVEMENTS.forEach((a) => {
+            const ts = unlocked[a.id];
+            const isU = Boolean(ts);
             if (isU) unlockedCount++;
-            var tierColor = a.tier === 'Epic' ? 'text-violet-500' : a.tier === 'Rare' ? 'text-[#0072F5]' : 'text-neutral-500';
-            var keyId = a.id.replace(/-/g, '_');
-            var localizedName = t('achievement.' + keyId + '.name', currentLang) || a.name;
-            var localizedDesc = t('achievement.' + keyId + '.desc', currentLang) || a.description;
-            var localizedTier = t('tier.' + a.tier.toLowerCase(), currentLang) || a.tier;
 
-            var card = document.createElement('details');
-            card.className = 'rounded-xl border p-3 ' + (isU
-              ? 'border-neutral-300 dark:border-neutral-700'
-              : 'border-neutral-200 dark:border-neutral-800 opacity-80');
-            var unlockedHtml = isU ? '<div class="text-[11px] text-neutral-400 mt-1">' + t('achievement.unlocked', currentLang, { date: fmtDate(ts, currentLang) }) + '</div>' : '';
-            card.innerHTML =
-              '<summary><span class="font-medium text-sm">' + (isU ? '🏆 ' : '') + localizedName + '</span>' +
-                '<span class="text-[10px] uppercase tracking-wide ' + tierColor + '">' + localizedTier + '</span></summary>' +
-              '<div class="text-xs text-neutral-500 mt-1">' + localizedDesc + '</div>' +
-              unlockedHtml;
-            if (grid) grid.appendChild(card);
+            const tierColor =
+              a.tier === 'Epic'
+                ? 'text-violet-600 dark:text-violet-400'
+                : a.tier === 'Rare'
+                  ? 'text-[#0066CC] dark:text-sky-400'
+                  : 'text-neutral-500';
+            const keyId = a.id.replace(/-/g, '_');
+            const localizedName = safeT(`achievement.${keyId}.name`, currentLang, a.name);
+            const localizedDesc = safeT(`achievement.${keyId}.desc`, currentLang, a.description);
+            const localizedTier = safeT(`tier.${a.tier.toLowerCase()}`, currentLang, a.tier);
+
+            const card = document.createElement('div');
+            card.className = `ach-card rounded-xl border p-3.5${isU ? ' is-unlocked' : ''}`;
+
+            const head = document.createElement('div');
+            head.className = 'flex items-baseline justify-between gap-2';
+
+            const nameEl = document.createElement('span');
+            nameEl.className = 'font-medium text-sm';
+            nameEl.textContent = `${isU ? '🏆 ' : ''}${localizedName}`;
+
+            const tierEl = document.createElement('span');
+            tierEl.className = `text-[10px] font-semibold uppercase tracking-wide shrink-0 ${tierColor}`;
+            tierEl.textContent = localizedTier;
+
+            head.appendChild(nameEl);
+            head.appendChild(tierEl);
+            card.appendChild(head);
+
+            const descEl = document.createElement('div');
+            descEl.className = 'ach-desc text-xs mt-1';
+            descEl.textContent = localizedDesc;
+            card.appendChild(descEl);
+
+            if (isU) {
+              const unlockedDate = fmtDate(ts, currentLang);
+              if (unlockedDate) {
+                const dateEl = document.createElement('div');
+                dateEl.className = 'ach-meta text-[11px] mt-1.5';
+                dateEl.textContent = safeT(
+                  'achievement.unlocked',
+                  currentLang,
+                  `Unlocked ${unlockedDate}`,
+                  { date: unlockedDate }
+                );
+                card.appendChild(dateEl);
+              }
+            }
+
+            grid.appendChild(card);
           });
         }
-        var achCountEl = document.getElementById('ach-count');
-        if (achCountEl) achCountEl.textContent = unlockedCount + ' / ' + ACHIEVEMENTS.length;
 
-        var hist = document.getElementById('xp-history');
+        const achCountEl = document.getElementById('ach-count');
+        if (achCountEl) achCountEl.textContent = `${unlockedCount} / ${ACHIEVEMENTS.length}`;
+
+        const hist = document.getElementById('xp-history');
         if (hist) {
-          var ledger = (p.xpLedger || []).slice(0, 10);
+          hist.textContent = '';
+          const ledger = (p.xpLedger || []).slice(0, 10);
           if (!ledger.length) {
-            hist.innerHTML = '<p class="text-neutral-500">' + t('profile.no_xp', currentLang) + '</p>';
+            const emptyMsg = document.createElement('p');
+            emptyMsg.className = 'text-neutral-500';
+            emptyMsg.textContent = safeT('profile.no_xp', currentLang, 'No XP earned yet.');
+            hist.appendChild(emptyMsg);
           } else {
-            hist.innerHTML = '';
-            ledger.forEach(function (e: any) {
-              var parts = (e.bonuses || []).map(function (b: any) {
-                if (b.label === "Personal best!") {
-                  return t("results.xp_bonus_pb", currentLang, { amount: b.amount });
-                } else if (b.label === "Cleaner than your average") {
-                  return t("results.xp_bonus_cleaner", currentLang, { amount: b.amount });
-                } else if (b.label === "Daily warmup") {
-                  return t("results.xp_bonus_warmup", currentLang, { amount: b.amount });
-                } else if (b.label.includes("streak")) {
-                  var days = b.label.match(/\d+/)?.[0] || "1";
-                  return t("results.xp_bonus_streak", currentLang, { days: days, amount: b.amount });
+            ledger.forEach((e: any) => {
+              const parts = (e.bonuses || []).map((b: any) => {
+                const label = String(b?.label || '');
+                const amount = b?.amount ?? 0;
+                if (label === 'Personal best!') {
+                  return safeT('results.xp_bonus_pb', currentLang, `Personal best! +${amount}`, { amount });
                 }
-                return b.label + ' +' + b.amount;
+                if (label === 'Cleaner than your average') {
+                  return safeT('results.xp_bonus_cleaner', currentLang, `Cleaner than your average +${amount}`, { amount });
+                }
+                if (label === 'Daily warmup') {
+                  return safeT('results.xp_bonus_warmup', currentLang, `Daily warmup +${amount}`, { amount });
+                }
+                if (label === 'Quote of the Day') {
+                  return safeT('results.xp_bonus_quote', currentLang, `Quote of the Day +${amount}`, { amount });
+                }
+                if (label.toLowerCase().includes('streak')) {
+                  const days = label.match(/\d+/)?.[0] || '1';
+                  return safeT('results.xp_bonus_streak', currentLang, `Day ${days} streak +${amount}`, { days, amount });
+                }
+                return `${label} +${amount}`;
               });
-              var bonusTxt = parts.join(' · ');
-              var row = document.createElement('div');
-              row.className = 'flex justify-between border-b border-neutral-100 dark:border-neutral-800 pb-2';
-              row.innerHTML =
-                '<div><span class="font-medium">+' + (e.total || 0) + ' XP</span>' +
-                (bonusTxt ? '<span class="text-neutral-500"> — ' + bonusTxt + '</span>' : '') + '</div>' +
-                '<div class="text-neutral-400 text-xs">' + fmtDate(e.at, currentLang) + '</div>';
-              if (hist) hist.appendChild(row);
+              const bonusTxt = parts.join(' · ');
+
+              const row = document.createElement('div');
+              row.className = 'xp-ledger-row flex justify-between items-baseline gap-4 border-b pb-2 last:border-b-0 last:pb-0';
+
+              const left = document.createElement('div');
+              const totalSpan = document.createElement('span');
+              totalSpan.className = 'font-medium';
+              totalSpan.textContent = `+${e.total || 0} XP`;
+              left.appendChild(totalSpan);
+
+              if (bonusTxt) {
+                const bonusSpan = document.createElement('span');
+                bonusSpan.className = 'text-neutral-500';
+                bonusSpan.textContent = ` — ${bonusTxt}`;
+                left.appendChild(bonusSpan);
+              }
+
+              const right = document.createElement('div');
+              right.className = 'text-neutral-400 text-xs shrink-0';
+              right.textContent = fmtDate(e.at, currentLang);
+
+              row.appendChild(left);
+              row.appendChild(right);
+              hist.appendChild(row);
             });
           }
         }
@@ -267,9 +389,8 @@ const description = 'Track your typing progress: level, XP, daily streaks and ac
 
       render();
       window.addEventListener('it-profile-updated', () => render());
-
-      window.addEventListener('instanttyping:languagechange', function (e: any) {
-        var lang = e.detail && e.detail.language;
+      window.addEventListener('instanttyping:languagechange', (e: Event) => {
+        const lang = (e as CustomEvent)?.detail?.language;
         render(lang);
       });
     })();

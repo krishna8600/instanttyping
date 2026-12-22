@@ -1,59 +1,108 @@
 <button id="home-mascot" type="button" hidden aria-label="Move the mascot" data-i18n-aria-label="hero.mascot">
-  <img src="/images/mascot-roast.webp" width="80" height="80" alt="" draggable="false" />
-  <video muted playsinline preload="none" poster="/images/mascot-roast.webp" aria-hidden="true"></video>
-  <span aria-hidden="true">Dash</span>
+  <svg viewBox="0 0 320 320" aria-hidden="true">
+    <defs>
+      <!-- Reuse the site's original portrait. Only key out its neutral studio backdrop. -->
+      <filter id="dash-alpha" color-interpolation-filters="sRGB">
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  2 0 -8 5.68 0"/>
+      </filter>
+      <image id="dash-original" href="/images/mascot-roast.webp" width="320" height="320" filter="url(#dash-alpha)"/>
+      <clipPath id="dash-body"><path d="M38 180Q158 160 278 176V268L235 287Q219 302 160 300Q101 302 83 287L38 268Z"/></clipPath>
+      <clipPath id="dash-head"><path d="M30 0H280V174L247 186Q220 181 194 196Q182 182 155 190Q124 185 75 187H30Z"/></clipPath>
+      <clipPath id="dash-arm"><path d="M87 192Q98 178 150 190Q190 181 188 199Q140 255 88 224Z"/></clipPath>
+      <clipPath id="dash-shades"><path d="M74 124L84 111Q100 100 145 102Q157 105 168 98Q191 87 222 88L235 98L224 101Q226 136 188 135Q170 135 163 113L151 115Q147 149 112 147Q96 148 85 121Z"/></clipPath>
+      <clipPath id="dash-arch"><path d="M169 82Q177 52 202 73Q186 67 169 82"/></clipPath>
+      <radialGradient id="dash-fur"><stop stop-color="#f8e4c7"/><stop offset="1" stop-color="#ecd3b4"/></radialGradient>
+      <radialGradient id="dash-eye" cx=".35" cy=".25"><stop stop-color="#614439"/><stop offset=".8" stop-color="#160f0c"/></radialGradient>
+    </defs>
+    <ellipse cx="160" cy="300" rx="92" ry="6" opacity=".24"/>
+    <use href="#dash-original" clip-path="url(#dash-body)"/>
+    <g class="head">
+      <use href="#dash-original" clip-path="url(#dash-head)"/>
+      <g class="under">
+        <path fill="url(#dash-fur)" d="M73 127L83 109Q105 101 145 101L164 98Q202 82 224 87L236 102L226 104Q221 140 187 136L165 126L151 131Q140 154 105 147L83 123Z"/>
+        <g class="eyes" fill="url(#dash-eye)">
+          <ellipse cx="121" cy="117" rx="12" ry="13"/><ellipse cx="190" cy="107" rx="12" ry="13"/>
+          <circle cx="117" cy="113" r="4" fill="white"/><circle cx="186" cy="103" r="4" fill="white"/>
+        </g>
+      </g>
+      <g class="glasses">
+        <use href="#dash-original" clip-path="url(#dash-shades)"/>
+        <g class="glint" fill="white" opacity=".23"><ellipse cx="116" cy="118" rx="5" ry="3"/><ellipse cx="185" cy="107" rx="5" ry="3"/></g>
+      </g>
+      <path class="cover" fill="#f2dabb" d="M168 83Q177 51 202 73Q186 68 168 83"/>
+      <g class="brow"><use href="#dash-original" clip-path="url(#dash-arch)"/></g>
+    </g>
+    <g class="paw"><use href="#dash-original" clip-path="url(#dash-arm)"/></g>
+  </svg>
 </button>
+<span id="dash-secret" role="status" hidden data-i18n="dash.secret">You know there’s a typing test on this website, right?</span>
 <script>
   const pet = document.querySelector<HTMLButtonElement>('#home-mascot')!;
+  const secret = document.getElementById('dash-secret')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const clip = pet.querySelector('video')!;
   const desktop = matchMedia('(hover:hover) and (pointer:fine)');
-  let visible = false;
-  function react(mood:string) {
-    pet.dataset.mood = mood;
-    if (pet.hidden || reduced.matches || !visible || document.hidden) {
-      clip.pause();
-      clip.hidden = true;
-      return;
-    }
-    const src = '/videos/mascot-' + mood + '.mp4';
-    if (clip.getAttribute('src') !== src) clip.src = src;
-    clip.loop = mood === 'sleepy';
-    clip.muted = true;
-    clip.hidden = false;
-    clip.play().catch(() => { if (clip.error) clip.hidden = true; });
-  }
-  function resume() { react(pet.dataset.mood || 'roast'); }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    resume();
-  }).observe(pet);
-  document.addEventListener('visibilitychange',resume);
-  reduced.addEventListener('change',resume);
-  window.addEventListener('pointermove', e => {
-    if (!visible || pet.hidden || reduced.matches || !desktop.matches || pet.dataset.held) return;
-    clip.style.rotate = (e.clientX / innerWidth - .5) * 12 + 'deg';
-  });
+  let visible = false, typing = false, dragged = false;
+  let timer = 0, frame = 0, clicks = 0, nap = 0, paw = 0;
+  let x = 0, y = 0, startX = 0, startY = 0;
   function syncPet() {
     try { pet.hidden = localStorage.getItem('it_mascot') === 'off'; }
     catch { pet.hidden = false; }
-    resume();
+    track();
   }
-  syncPet();
-  window.addEventListener('pageshow', syncPet);
-  let timer = 0;
-  let x = 0, y = 0, startX = 0, startY = 0;
   function rest() {
     clearTimeout(timer);
-    x = y = 0;
+    x = y = clicks = 0;
     pet.style.translate = '';
-    react('sleepy');
+    secret.hidden = true;
+    pet.classList.remove('peek');
   }
   function wait() {
     clearTimeout(timer);
     timer = window.setTimeout(rest, 5000);
   }
-  wait();
+  function look(e: PointerEvent) {
+    if (pet.dataset.held || frame || (e.pointerType === 'mouse' && !desktop.matches)) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const r = pet.getBoundingClientRect();
+      const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
+      const distance = Math.max(120, Math.hypot(dx,dy));
+      pet.style.setProperty('--dx', String(dx/distance));
+      pet.style.setProperty('--dy', String(dy/distance));
+    });
+  }
+  function track() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    window.removeEventListener('pointermove',look);
+    window.removeEventListener('pointerdown',look);
+    if (!visible || typing || reduced.matches || pet.hidden || document.hidden) return;
+    if (desktop.matches) window.addEventListener('pointermove',look,{passive:true});
+    window.addEventListener('pointerdown',look,{passive:true});
+  }
+  function tap() {
+    if (typing || !visible || reduced.matches) return;
+    pet.classList.add('tap');
+    clearTimeout(paw);
+    paw = window.setTimeout(()=>pet.classList.remove('tap'),220);
+  }
+  const cta = document.querySelector('.launch-test');
+  cta?.addEventListener('pointerenter',()=>pet.classList.add('curious'));
+  cta?.addEventListener('pointerleave',()=>pet.classList.remove('curious'));
+  document.querySelector('#gk-root')?.addEventListener('pointerenter',tap);
+  window.addEventListener('it:hero-key',tap);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;track()}).observe(pet);
+  document.addEventListener('visibilitychange',()=>{
+    track();
+    clearTimeout(nap);
+    if (document.hidden) pet.classList.add('sleep');
+    else nap = window.setTimeout(()=>pet.classList.remove('sleep'),150);
+  });
+  for (const query of [desktop,reduced]) query.addEventListener('change',track);
+  window.addEventListener('typing-start',()=>{typing=true;track()});
+  window.addEventListener('typing-reset',()=>{typing=false;track()});
+  window.addEventListener('pageshow',syncPet);
+  syncPet();
   function move(dx:number, dy:number) {
     const r = pet.getBoundingClientRect();
     x += Math.max(6-r.left, Math.min(dx, innerWidth-r.right-6));
@@ -67,7 +116,7 @@
     x = parseFloat(offset[0]) || 0;
     y = parseFloat(offset[1]) || 0;
     pet.dataset.held = 'true';
-    react('shock');
+    dragged = false;
     pet.style.translate = `${x}px ${y}px`;
     startX = e.clientX;
     startY = e.clientY;
@@ -75,13 +124,14 @@
   };
   pet.onpointermove = e => {
     if (!pet.hasPointerCapture(e.pointerId)) return;
+    if (Math.hypot(e.clientX-startX,e.clientY-startY)>2) dragged = true;
     move(e.clientX-startX,e.clientY-startY);
     startX = e.clientX;
     startY = e.clientY;
   };
   pet.onlostpointercapture = () => {
     delete pet.dataset.held;
-    react('roast');
+
     wait();
   };
   pet.onkeydown = e => {
@@ -92,97 +142,55 @@
          e.key === 'ArrowDown' ? 30 : e.key === 'ArrowUp' ? -30 : 0);
     wait();
   };
-  pet.onclick = () => {
-    react('typing');
-    if (!reduced.matches) pet.animate([{rotate:'0deg'},{rotate:'-14deg'},{rotate:'9deg'},{rotate:'0deg'}],380);
+
+  pet.onclick = e => {
+    if (dragged && e.detail) return;
+    tap();
+    if (++clicks === 5) {
+      clicks = 0;
+      pet.classList.add('peek');
+      secret.hidden = false;
+    }
     wait();
   };
   window.addEventListener('resize',rest);
 </script>
 <style>
   #home-mascot {
-    position: absolute;
-    right: 3%;
-    bottom: max(1rem, env(safe-area-inset-bottom));
-    width: clamp(52px, 6vw, 80px);
-    aspect-ratio: 1;
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-    border-radius: 50%;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    background: #f1f5f9;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
-    z-index: 4;
+    position:absolute; right:3%; bottom:max(1rem,env(safe-area-inset-bottom));
+    width:clamp(88px,9vw,128px); aspect-ratio:1; z-index:4;
+    cursor:grab; touch-action:none; user-select:none; border-radius:50%;
+    background:none; padding:0; border:0; --dx:0; --dy:0;
   }
-  :global(html.dark) #home-mascot {
-    border-color: rgba(255, 255, 255, 0.15);
-    background: #101923;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  svg { width:100%; pointer-events:none; overflow:visible; }
+  #home-mascot[data-held] { cursor:grabbing }
+  #dash-secret {
+    position:absolute; bottom:clamp(118px,11vw,150px); right:3%; z-index:5;
+    max-width:min(245px,84vw); padding:12px 16px; border-radius:18px 18px 4px 18px;
+    color:#15202c; background:#fffaf1; font-size:14px; font-weight:600;
+    box-shadow:0 5px 22px #0002; pointer-events:none;
   }
-  /* Inner edge vignette overlay sitting above image/video to soften baked-in edges */
-  #home-mascot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 2;
-    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.12);
+  .under,.cover { opacity:0 }
+  .peek .under,.curious .cover,.peek .cover { opacity:1 }
+  .peek .glasses { transform:translate(4px,30px) }
+  .peek .glint { opacity:0 }
+  @media(prefers-reduced-motion:no-preference) {
+    #home-mascot:not([data-held]) { transition:translate .44s cubic-bezier(.2,.8,.28,1) }
+    .head,.eyes,.glint,.glasses,.brow,.paw { transition:transform .22s ease-out; transform-origin:160px 177px }
+    .under,.cover { transition:opacity .1s ease .12s }
+    .peek .under,.curious .cover,.peek .cover { transition-delay:0s }
+    .head { transform:translate(calc(var(--dx)*7px),calc(var(--dy)*5px)) rotate(calc(var(--dx)*7deg)) }
+    .eyes,.glint { transform:translate(calc(var(--dx)*9px),calc(var(--dy)*6px)); transition-duration:.11s }
+    .curious .brow,.peek .brow { transform:translateY(-10px) }
+    .tap .paw { transform:translate(4px,14px); transition-duration:.09s }
+    .sleep .head { transform:translateY(13px) rotate(12deg) }
+    .sleep .eyes { transform:scaleY(0) }
   }
-  :global(html.dark) #home-mascot::after {
-    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
-  }
-  img, video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 1;
-  }
-  :global(html.dark) #home-mascot :is(img, video) {
-    filter: brightness(0.84) contrast(1.06);
-  }
-  span {
-    position: absolute;
-    bottom: -6px;
-    left: 50%;
-    translate: -50%;
-    z-index: 3;
-    padding: 1px 8px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.9);
-    color: #0f524d;
-    border: 1px solid rgba(13, 148, 136, 0.28);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    font: 600 11px/16px var(--font-sans, system-ui);
-    letter-spacing: 0.01em;
-    white-space: nowrap;
-  }
-  :global(html.dark) #home-mascot span {
-    background: rgba(12, 20, 29, 0.9);
-    color: #5eead4;
-    border-color: rgba(45, 212, 191, 0.3);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    video { transition: rotate .2s ease-out; animation: greet .75s ease-out; }
-    [data-held] video { animation: squirm .22s ease-in-out infinite alternate; }
-    @keyframes greet { 30% { transform: translateY(-10%) rotate(-12deg); } 65% { transform: rotate(8deg); } }
-    @keyframes squirm { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
-  }
-  #home-mascot[data-held] { cursor: grabbing; scale: 1.06; }
-  @media (prefers-reduced-motion: no-preference) {
-    #home-mascot:not([data-held]) { transition: translate .44s cubic-bezier(.2,.8,.28,1); }
-  }
-  @media (max-width: 580px) {
-    #home-mascot {
-      bottom: max(1rem, env(safe-area-inset-bottom));
-      right: 4px;
-      width: 52px;
+  @media(max-width:740px) {
+    #home-mascot { width:64px; right:4px }
+    #dash-secret {
+      right:74px; bottom:max(1rem,env(safe-area-inset-bottom)); max-width:min(220px,calc(100% - 82px));
+      font-size:12px; line-height:1.3; padding:8px 10px;
     }
   }
 </style>

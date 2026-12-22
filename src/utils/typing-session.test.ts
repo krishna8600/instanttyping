@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { calculateMetrics } from './metrics.ts';
-import { createSession, targetedDrill, mistakeDrill, latencyStats } from './typing-session.ts';
+import { characterBreakdown, keyPractice, createSession, targetedDrill, mistakeDrill, latencyStats } from './typing-session.ts';
 import { NUMBERS_PUNCTUATION_WORDS } from '../data/wordbanks.ts';
 
 test('unified sample and live metrics use character units and round once', () => {
@@ -96,4 +96,35 @@ test('session record respects ignoreAccents default OFF and 1:1 ß -> s when ON'
   assert.equal(foldedSession.record('açúcar', 'ç', 'c', 400, true, true), true);
   assert.equal(foldedSession.record('straße', 'ß', 's', 500, true, true), true);
   assert.equal(foldedSession.retained, 5);
+});
+
+test('committed output separates incorrect, overflow and skipped characters', () => {
+  assert.deepEqual(characterBreakdown(['cat','dog','word'], ['cx','dogz'], 2, 'wo'),
+    { correct: 7, incorrect: 1, extra: 1, missed: 1 });
+});
+
+test('rare targets expand into relevant pairs even with one match', () => {
+  assert.deepEqual(keyPractice(['quiz'], ['the','and'], ['q']), ['quiz','qu','q']);
+  assert.deepEqual(keyPractice([], ['the'], ['zx']), ['zx']);
+});
+
+test('repeated corrections preserve expected-key history and calculator parity', () => {
+  const session = createSession();
+  for (let i = 0; i < 500; i++) {
+    session.record('red', 'r', 'x', i * 3);
+    session.erase(1);
+    session.record('red', 'r', 'r', i * 3 + 1);
+    session.erase(1);
+  }
+  for (const c of 'red') session.record('red', c, c, 2000);
+  assert.equal(session.keys.r.errors, 500);
+  assert.deepEqual([...session.misses], ['red']);
+  assert.equal(session.retained, 3);
+  assert.equal(calculateMetrics(503,500,12,[],session.retained).netWpm, calculateMetrics(3,0,12).netWpm);
+});
+
+test('numeric practice preserves printable ASCII tokens through drills', () => {
+  const drill = keyPractice([], NUMBERS_PUNCTUATION_WORDS, ['1','%']);
+  assert.ok(drill.length > 0);
+  for (const token of drill) assert.match(token, /^[!-~]+$/);
 });

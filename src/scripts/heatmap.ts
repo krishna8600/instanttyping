@@ -31,6 +31,11 @@ export interface HeatmapOptions {
   lang?: SupportedLanguage;
 }
 
+function safeT(key: string, lang: SupportedLanguage, fallback: string, vars?: Record<string, string | number>): string {
+  const val = vars ? t(key, lang, vars) : t(key, lang);
+  return val && val !== key ? val : fallback;
+}
+
 export function renderHeatmap(el: HTMLElement, days: HeatmapDay[], opts: HeatmapOptions = {}): void {
   const { weeks = 26, max, lang = 'en' } = opts;
   const slice = days.slice(-weeks * 7);
@@ -41,7 +46,7 @@ export function renderHeatmap(el: HTMLElement, days: HeatmapDay[], opts: Heatmap
   el.classList.add('hmap');
   el.textContent = '';
   el.setAttribute('role', 'img');
-  el.setAttribute('aria-label', t('profile.heatmap_aria', lang, { active, weeks }) || `${active} active days in the last ${weeks} weeks`);
+  el.setAttribute('aria-label', safeT('profile.heatmap_aria', lang, `${active} active days in the last ${weeks} weeks`, { active, weeks }));
 
   slice.forEach((d, i) => {
     const c = document.createElement('span');
@@ -54,7 +59,7 @@ export function renderHeatmap(el: HTMLElement, days: HeatmapDay[], opts: Heatmap
       ? d.date
       : date.toLocaleDateString(lang, { month: 'short', day: 'numeric', year: 'numeric' });
     const tooltipKey = d.count === 1 ? 'profile.heatmap_tooltip_single' : 'profile.heatmap_tooltip';
-    c.title = t(tooltipKey, lang, { count: d.count, date: dateStr }) || `${d.count} test${d.count === 1 ? '' : 's'} on ${dateStr}`;
+    c.title = safeT(tooltipKey, lang, `${d.count} test${d.count === 1 ? '' : 's'} on ${dateStr}`, { count: d.count, date: dateStr });
     el.appendChild(c);
   });
 }

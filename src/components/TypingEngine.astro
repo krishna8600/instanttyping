@@ -245,6 +245,12 @@ const {
           <option class="dark:bg-[#1D1D1F]" value="mobile-2m" data-i18n="options.preset_mobile_2m">Daily 2-Min Phone Drill (2m)</option>
         </optgroup>
       </select>
+      <button id="wordbank-trigger" type="button" hidden aria-haspopup="listbox" aria-expanded="false" aria-controls="wordbank-menu">
+        <span id="wordbank-current"></span>
+        <span aria-hidden="true" class="wordbank-chevron"></span>
+      </button>
+      <div id="wordbank-menu" popover="auto" data-lenis-prevent role="listbox" aria-label="Select word bank" data-i18n-aria-label="a11y.select_word_bank"></div>
+
     </div>
 
     <!-- Settings Panel -->
@@ -316,7 +322,7 @@ const {
           id="btn-settings-sound-toggle"
           type="button"
           class="w-8 h-8 flex items-center justify-center rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] hover:border-[#86868B] transition-colors shrink-0"
-          title="Toggle sound"
+          title="Toggle sound" data-i18n-title="a11y.toggle_sound"
           data-i18n-aria-label="a11y.toggle_sound" aria-label="Toggle sound"
         >
           <span id="settings-sound-icon-on" class="flex items-center justify-center">
@@ -338,15 +344,24 @@ const {
           id="sound-select"
           class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
         >
-          <option class="dark:bg-[#1D1D1F]" value="mechanical" data-i18n="options.sound_mechanical">Mechanical</option>
-          <option class="dark:bg-[#1D1D1F]" value="click" data-i18n="options.sound_click">Click</option>
-          <option class="dark:bg-[#1D1D1F]" value="piano" data-i18n="options.sound_piano">Piano</option>
-          <option class="dark:bg-[#1D1D1F]" value="guitar" data-i18n="options.sound_guitar">Guitar</option>
+          <option class="dark:bg-[#1D1D1F]" value="piano" data-i18n="options.sound_piano">Kawai Grand</option>
+          <option class="dark:bg-[#1D1D1F]" value="classic_piano" data-i18n="options.sound_classic_piano">Piano</option>
           <option class="dark:bg-[#1D1D1F]" value="nature" data-i18n="options.sound_nature">Nature</option>
+          <option class="dark:bg-[#1D1D1F]" value="thock" data-i18n="flow.thock">Soft Thock</option>
+          <option class="dark:bg-[#1D1D1F]" value="tactile" data-i18n="flow.tactile">Crisp Tactile</option>
         </select>
-        <input type="range" id="engine-volume-slider" min="0" max="100" title="Volume" aria-label="Volume" class="vol-slider w-20 sm:w-24 shrink-0 h-8 ml-1 appearance-none bg-transparent cursor-pointer" />
+        <input type="range" id="engine-volume-slider" min="0" max="100" title="Volume" data-i18n-title="header.volume" aria-label="Volume" data-i18n-aria-label="header.aria_volume_slider" class="vol-slider w-20 sm:w-24 shrink-0 h-8 ml-1 appearance-none bg-transparent cursor-pointer" />
       </div>
     </div>
+
+    <label class="flex items-center justify-between gap-2" for="caret-mode">
+      <span data-i18n="flow.caret">Caret</span>
+      <select id="caret-mode" class="rounded-full border border-current/20 bg-transparent px-3 py-2">
+        {['smooth', 'instant', 'block', 'underline'].map(mode => (
+          <option class="dark:bg-[#1D1D1F]" value={mode} data-i18n={`flow.${mode}`}>{mode}</option>
+        ))}
+      </select>
+    </label>
 
     <!-- Visual Theme Selector -->
     <div class="flex items-center justify-between w-full gap-2 font-mono min-w-0">
@@ -441,7 +456,7 @@ const {
       class="flex items-center justify-between w-full gap-2 font-mono min-w-0"
     >
       <label
-        for="mascot-mode-select"
+        for="mascot-mode-select" data-i18n="ui.pet"
         class="text-[#6E6E73] dark:text-[#A1A1A6] text-[11px] uppercase tracking-wide font-semibold shrink-0"
       >Mascot</label>
       <select
@@ -468,7 +483,9 @@ const {
         class="min-w-0 max-w-full truncate h-8 pl-3 pr-8 text-xs rounded-full border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 text-[#1D1D1F] dark:text-[#F5F5F7] cursor-pointer focus:outline-none focus:border-[#0072F5] appearance-none bg-no-repeat bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%236E6E73%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] dark:bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M7%2010L12%2015L17%2010%22%20stroke%3D%22%23A1A1A6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_0.5rem_center] bg-[size:16px_16px]"
       >
         <option class="dark:bg-[#1D1D1F]" value="off" data-i18n="options.off">Off</option>
-        <option class="dark:bg-[#1D1D1F]" value="on" data-i18n="options.on">On</option>
+        <option class="dark:bg-[#1D1D1F]" value="friendly" data-i18n="dash.friendly">Friendly</option>
+        <option class="dark:bg-[#1D1D1F]" value="savage" data-i18n="dash.savage">Savage</option>
+        <option class="dark:bg-[#1D1D1F]" value="mixed" data-i18n="dash.mixed">Mixed</option>
       </select>
     </div>
   
@@ -621,8 +638,8 @@ const {
           class="caps-pill px-4 py-2 rounded-xl bg-[#FF9F0A]/12 dark:bg-[#FF9F0A]/15 border border-[#FF9F0A]/35 dark:border-[#FF9F0A]/30 text-[#7A5200] dark:text-[#FFB340] text-xs font-semibold flex items-center gap-2.5 shadow-[0_4px_16px_rgba(255,159,10,0.15)] backdrop-blur-sm"
         >
           <Icon name="warning" class="w-4 h-4 shrink-0" />
-          <span>Caps Lock is on</span>
-          <span class="font-normal opacity-70 hidden sm:inline">— press Caps Lock to turn it off</span>
+          <span data-i18n="ui.caps">Caps Lock is on</span>
+          <span class="font-normal opacity-70 hidden sm:inline" data-i18n="ui.capsHelp">— press Caps Lock to turn it off</span>
         </div>
       </div>
 
@@ -635,7 +652,7 @@ const {
           class="caps-pill px-3.5 py-1.5 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7] text-white dark:text-black text-xs font-semibold flex items-center gap-2 shadow-lg border border-black/10 dark:border-white/10"
         >
           <Icon name="timer" class="w-3.5 h-3.5 text-current" />
-          <span data-i18n="test.paused">Paused — type to resume</span>
+          <span data-i18n="flow.resume">Click or type to resume</span>
         </div>
       </div>
       <style>
@@ -882,7 +899,7 @@ const {
       <span class="hidden sm:inline font-mono text-[11px] text-[#5e5e62] dark:text-[#86868B]">
         <span data-i18n="test.shortcut">Shortcut:</span> <kbd
           class="px-1.5 py-0.5 rounded-md border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 font-sans"
-          >Shift</kbd
+          >Tab</kbd
         > + <kbd
           class="px-1.5 py-0.5 rounded-md border border-[#E5E5E5] dark:border-white/10 bg-white dark:bg-white/5 font-sans"
           >Enter</kbd
@@ -967,13 +984,14 @@ const {
 
     <!-- Roast Mascot Card -->
     <div id="roast-card" hidden class="premium-card flex flex-col sm:flex-row items-center gap-6 hidden">
-      <div class="relative w-[120px] h-[120px] shrink-0 rounded-2xl overflow-hidden bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm flex items-center justify-center">
-        <img id="roast-img" class="absolute inset-0 w-full h-full object-cover" src="/images/mascot-roast.webp" alt="" />
-        <video id="roast-video" muted playsinline preload="none" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover hidden" src="/videos/mascot-roast.mp4"></video>
-      </div>
+      <button id="dash-reaction" type="button" aria-label="Replay Dash’s reaction" data-i18n-aria-label="results.dash_replay">
+        <img id="roast-img" src="/images/mascot-roast.webp" width="128" height="128" alt="" />
+        <video id="roast-video" muted playsinline preload="none" aria-hidden="true"></video>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>
+      </button>
       <div class="flex-1 space-y-2 text-center sm:text-left">
         <h3 class="text-sm font-semibold uppercase tracking-wider text-[#FF453A]" data-i18n="results.roast_title">Roast Mode</h3>
-        <p id="roast-text" class="text-lg sm:text-xl font-medium italic text-ds-text-primary leading-snug">"Are you typing with your elbows?"</p>
+        <p id="roast-text" class="text-lg sm:text-xl font-medium italic text-ds-text-primary leading-snug"></p>
       </div>
     </div>
     <!-- 2. Main Score Grid — each stat is its own card, 24px padding, no overlap -->
@@ -1068,8 +1086,8 @@ const {
         >
           <span
             class="text-xs font-semibold uppercase tracking-wide text-[#6E6E73] dark:text-[#A1A1A6]"
-            data-i18n="results.errors"
-            >Errors</span
+            data-i18n="flow.incorrect"
+            >Incorrect</span
           >
           <strong
             class="text-lg font-mono font-bold text-red-600"
@@ -1081,10 +1099,10 @@ const {
         >
           <span
             class="text-xs font-semibold uppercase tracking-wide text-[#6E6E73] dark:text-[#A1A1A6]"
-            data-i18n="results.total_keystrokes"
-            >Total Keystrokes</span
+            data-i18n="flow.extra"
+            >Extra</span
           >
-          <strong class="text-lg font-mono font-bold" id="res-total-keystrokes"
+          <strong class="text-lg font-mono font-bold" id="res-extra"
             >0</strong
           >
         </div>
@@ -1093,16 +1111,21 @@ const {
         >
           <span
             class="text-xs font-semibold uppercase tracking-wide text-[#6E6E73] dark:text-[#A1A1A6]"
-            data-i18n="results.time"
-            >Duration</span
+            data-i18n="flow.missed"
+            >Missed</span
           >
-          <strong class="text-lg font-mono font-bold" id="res-time-elapsed"
+          <strong class="text-lg font-mono font-bold" id="res-missed"
             >60s</strong
           >
         </div>
       </div>
     </div>
 
+    <section id="weak-keys" class="premium-card" hidden>
+      <h3 data-i18n="flow.weakest">Weakest keys</h3>
+      <div id="weak-list"></div>
+      <button type="button" id="weak-drill" class="btn-secondary" data-i18n="flow.drill">Drill these keys</button>
+    </section>
     <!-- 4. Speed Progression Card -->
     <div class="report-plot premium-card space-y-4 relative">
       <div class="flex items-center justify-between flex-wrap gap-2">
@@ -1118,7 +1141,13 @@ const {
             WPM sampled each second
           </p>
         </div>
-        <div class="flex items-center gap-3 text-[11px] font-mono text-[#6E6E73] dark:text-[#A1A1A6]">
+        <div id="chart-summary" class="flex items-center gap-4 text-sm font-semibold tabular-nums">
+          <span id="chart-peak-label" class="text-[var(--speed-line)]"></span>
+          <span id="chart-avg-label"></span>
+        </div>
+      </div>
+      <div>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#6E6E73] dark:text-[#A1A1A6]">
           <div class="flex items-center gap-1.5">
             <span class="w-3 h-0.5 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7]" aria-hidden="true"></span>
             <span data-i18n="results.chart_legend_instant">Instant WPM</span>
@@ -1127,6 +1156,10 @@ const {
             <span class="w-3 h-0 border-b border-dashed border-[#6E6E73] dark:border-[#A1A1A6]" aria-hidden="true"></span>
             <span data-i18n="results.chart_legend_average">Average Trend</span>
           </div>
+          <div class="flex items-center gap-1.5">
+            <span class="size-1.5 rounded-full bg-[#ad304e] dark:bg-[#ff8ca4]" aria-hidden="true"></span>
+            <span data-i18n="results.errors">Errors</span>
+          </div>
         </div>
       </div>
       <div
@@ -1134,7 +1167,7 @@ const {
       >
         <svg
           id="timeline-chart-svg"
-          class="w-full h-full cursor-crosshair touch-none"
+          class="w-full h-full cursor-crosshair touch-pan-y"
           viewBox="0 0 500 100"
           preserveAspectRatio="none"
           role="img"
@@ -1143,8 +1176,17 @@ const {
           <!-- Dynamic path rendered in JS -->
         </svg>
       </div>
-      <div id="chart-tooltip" class="absolute pointer-events-none opacity-0 bg-[#1D1D1F] dark:bg-[#F5F5F7] text-white dark:text-black px-2 py-1 rounded-md text-[11px] font-bold shadow-lg whitespace-nowrap transition-opacity duration-75 motion-reduce:transition-none z-10 font-mono tracking-tight" style="left: 0; top: 0;"></div>
+      <div id="chart-tooltip" class="absolute pointer-events-none opacity-0 bg-white dark:bg-[#252d38] text-black dark:text-white px-3 py-1.5 rounded-lg text-xs font-semibold tabular-nums shadow-lg whitespace-nowrap transition-opacity duration-75 motion-reduce:transition-none z-10 font-mono tracking-tight" style="left: 0; top: 0;"></div>
     </div>
+
+    <section id="run-key-map" class="premium-card run-key-map" hidden>
+      <h3 class="text-sm font-bold" data-i18n="results.key_map">Key accuracy</h3>
+      <div id="run-key-rows" class="run-key-rows"></div>
+      <div class="run-key-legend">
+        <span><i class="run-key-clean"></i><span data-i18n="results.correct_chars">Correct Chars</span></span>
+        <span><i class="run-key-error"></i><span data-i18n="results.errors">Errors</span></span>
+      </div>
+    </section>
 
     <!-- 5. "What's slowing you down" Diagnostic Coaching Card -->
     <div id="coaching-diagnosis-section" class="premium-card space-y-3">
@@ -1287,7 +1329,7 @@ const {
         id="btn-download-card"
         type="button"
         class="btn-secondary w-full sm:w-auto"
-        title="Share your result image"
+        title="Share your result image" data-i18n-title="results.share_card"
       >
         <span data-i18n="results.share_card">Share Result</span>
       </button>
@@ -1296,7 +1338,7 @@ const {
         id="btn-copy-result"
         type="button"
         class="btn-secondary w-full sm:w-auto"
-        title="Copy result summary to clipboard"
+        title="Copy result summary to clipboard" data-i18n-title="dock.copy_results"
       >
         <Icon name="content-copy" class="w-4 h-4" />
         <span id="copy-result-label" data-i18n="dock.copy_results">Copy Results</span>
@@ -1472,6 +1514,8 @@ const {
     __activeTimeouts.push(id);
     return id;
   };
+  import { chooseRoast, personality } from "../utils/roasts";
+  import { setupReaction } from "../scripts/dash-reaction";
   import { animate } from "animejs";
   import { getLanguage, updateDOM, t, loadLanguage, type SupportedLanguage } from "../i18n";
   import { recordTest, recordModePb, getDailyProgress } from "../scripts/progress";
@@ -1484,7 +1528,7 @@ const {
   import { updateProfileAfterTest, getXpProgressForLevel, getDailyQuote } from "../scripts/profile";
   import type { ProfileUpdateResult } from "../scripts/profile";
   import { notify } from "../scripts/notify";
-  import { characterForKey, charsMatch, wordsMatch } from "../scripts/keyboard-map";
+  import { characterForKey, charsMatch, wordsMatch, getKeyForChar, getLayoutKeyLabel, resolveKeyboardLayout } from "../scripts/keyboard-map";
 
   function reportShareError(key: "dock.copy_failed" | "dock.download_failed") {
     notify({title: t(key), description: t("dock.try_again"), icon: "alert", politeness: "alert"});
@@ -1542,9 +1586,12 @@ const {
     isAudioEnabled
   } from "../utils/audio";
 
-  import { createSession, targetedDrill, mistakeDrill, latencyStats } from "../utils/typing-session";
+  import { createSession, keyPractice, characterBreakdown, mistakeDrill, latencyStats } from "../utils/typing-session";
 
   export interface CompletedTestSummary extends MetricSummary {
+    breakdown?: ReturnType<typeof characterBreakdown>;
+    newBest?: boolean;
+    errorSeconds?: number[];
     missedWords: string[];
     keyMistakes: Record<string, { errors: number; total: number }>;
     keystrokeLog: Array<{
@@ -1632,6 +1679,7 @@ const {
     let currentInput = "";
     let correctKeystrokes = 0;
     let incorrectKeystrokes = 0;
+    const errorSeconds = new Set<number>();
     let secondBySecondWpm: number[] = [];
     let perSecondInstantWpm: number[] = [];
     let lastSecondRecorded = 0;
@@ -1647,7 +1695,7 @@ const {
       document.body.classList.remove("studio-zen");
     }
     function focusStage() {
-      document.body.classList.add("studio-zen");
+      if (!document.body.classList.contains("studio-zen")) document.body.classList.add("studio-zen");
       clearTimeout(quietTimer);
       quietTimer = window.setTimeout(showChrome, 1500);
     }
@@ -1696,11 +1744,24 @@ const {
       );
     }
 
-    let roastModeEnabled = true;
+    let restarts = 0, roastVersion = 0;
+    let recentRoasts: string[] = [];
     try {
-      const savedRoastMode = localStorage.getItem("it_roast_mode");
-      roastModeEnabled = savedRoastMode !== "off";
+      const saved = JSON.parse(localStorage.getItem('it_dash_recent') || '[]');
+      if (Array.isArray(saved)) recentRoasts = saved.filter(id => typeof id === 'string').slice(-8);
     } catch {}
+    const preferences = new Map<string, string>();
+    function roastSetting() {
+      return strictToggle.checked || isExamPreset(currentWordbankName) ? 'it_exam_roast' : 'it_roast_mode';
+    }
+    function syncRoast() {
+      const key = roastSetting();
+      let saved = preferences.get(key);
+      try { saved ??= localStorage.getItem(key) ?? undefined; } catch {}
+      const mode = personality(saved ?? null, key === 'it_exam_roast');
+      if (roastModeSelect) roastModeSelect.value = mode;
+      return mode;
+    }
 
     const testContainer = document.getElementById("typing-test-container");
     const wordsViewport = document.getElementById("words-viewport")!;
@@ -1806,10 +1867,11 @@ const {
     
     // Roast Elements
     const roastCard = document.getElementById("roast-card");
-    const roastVideo = document.getElementById("roast-video") as HTMLVideoElement | null;
-    const roastImg = document.getElementById("roast-img") as HTMLImageElement | null;
+    const reactToRun = setupReaction();
+
     const roastText = document.getElementById("roast-text");
-    // Currently displayed roast key (e.g. "roast.good_7"), so a language
+    let roastParams = { wpm: 0, errors: 0, key: "" };
+    // Keep the chosen line and its values so a language
     // switch on the results page can re-translate it without a new test.
     let currentRoastKey: string | null = null;
     // Re-translate the visible roast when the language is switched on the
@@ -1819,7 +1881,7 @@ const {
       if (roastCard.classList.contains("hidden")) return;
       const newLang = (e as CustomEvent).detail?.language || getLanguage();
       try {
-        const line = t(currentRoastKey, newLang);
+        const line = t(currentRoastKey, newLang, roastParams);
         if (line && line !== currentRoastKey) {
           roastText.textContent = "\u201C" + line + "\u201D";
         }
@@ -1935,23 +1997,16 @@ const {
         if (text) {
           wordsList = text.split(/\s+/);
         } else {
-          wordsList = [
-            "Please",
-            "enter",
-            "some",
-            "custom",
-            "text",
-            "to",
-            "start",
-            "the",
-            "test.",
-          ];
+          wordsList = t("test.custom_placeholder").split(/\s+/);
         }
       } else if (currentMode === "classics" || (useWordbank && currentWordbankName === "classics")) {
         const passageObj =
           CLASSIC_PASSAGES[Math.floor(Math.random() * CLASSIC_PASSAGES.length)];
         wordsList = passageObj.text.split(" ");
-        quoteCitation.textContent = "— " + passageObj.source + " · Public domain";
+        const status = document.createElement("span");
+        status.dataset.i18n = "ui.public";
+        status.textContent = t("ui.public");
+        quoteCitation.replaceChildren("— " + passageObj.source + " · ", status);
         quoteCitation.classList.remove("hidden");
       } else if (currentMode === "quote" || (useWordbank && currentWordbankName === "quote")) {
         let quoteObj: any;
@@ -1984,12 +2039,28 @@ const {
       renderWords();
     }
 
+    // Populate glyph positions during layout so a space does not force reflow.
+    const glyphCache = new WeakMap<HTMLElement, { lefts: number[], end: number }>();
+    function cacheGlyphs(index: number) {
+      const word = cachedWordNodes[index];
+      const glyphs = cachedCharNodes[index];
+      const base = word.offsetLeft;
+      const lefts = glyphs.map(el => el.offsetLeft - (el.offsetParent === word ? 0 : base));
+      const last = glyphs.length - 1;
+      glyphCache.set(word, { lefts, end: last < 0 ? 0 : lefts[last] + glyphs[last].offsetWidth });
+    }
     function syncActiveWordCharMetrics(force: boolean = false) {
       if (!force && activeWordCharSyncIndex === currentWordIndex) return;
       activeWordCharSyncIndex = currentWordIndex;
       activeWordCharLefts = [];
       activeWordEndX = 0;
       const wordEl = cachedWordNodes[currentWordIndex];
+      const cached = glyphCache.get(wordEl);
+      if (cached && !extraCharNodes[currentWordIndex]?.length) {
+        activeWordCharLefts = cached.lefts;
+        activeWordEndX = cached.end;
+        return;
+      }
       const wordBaseX = wordEl ? wordEl.offsetLeft : 0;
       const relLeft = (el: HTMLElement) =>
         el.offsetParent === wordEl ? el.offsetLeft : (el.offsetLeft - wordBaseX);
@@ -2026,6 +2097,7 @@ const {
       for (let i = 0; i < cachedWordNodes.length; i++) {
         const el = cachedWordNodes[i];
         wordOffsets.push({ x: el.offsetLeft, y: el.offsetTop });
+        cacheGlyphs(i);
       }
 
       const wordH = cachedWordNodes[0]?.offsetHeight || 44;
@@ -2177,6 +2249,7 @@ const {
       for (let i = startIdx; i < cachedWordNodes.length; i++) {
         const el = cachedWordNodes[i];
         wordOffsets.push({ x: el.offsetLeft, y: el.offsetTop });
+        cacheGlyphs(i);
       }
     }
 
@@ -2255,7 +2328,17 @@ const {
         { opacity: 1, transform: "none" }
       ], { duration: 230, easing: "cubic-bezier(.2,.8,.2,1)" });
     }
-    function resetTest(userInitiated: boolean = false) {
+    function restartAttempt() {
+      if (testActive && !testCompleted) restarts++;
+      resetTest(true, true);
+    }
+
+    function resetTest(userInitiated: boolean = false, retry = false) {
+      if (!retry) restarts = 0;
+      roastVersion++;
+      syncRoast();
+      currentRoastKey = null;
+      roastCard?.classList.add("hidden");
       cancelCounters(resultsPanel);
       surfaceMotion?.cancel();
       const returning = !resultsPanel.classList.contains("hidden");
@@ -2299,6 +2382,7 @@ const {
       isCapsLockActive = false;
       correctKeystrokes = 0;
       incorrectKeystrokes = 0;
+      errorSeconds.clear();
       secondBySecondWpm = [];
       perSecondInstantWpm = [];
       lastSecondRecorded = 0;
@@ -2383,7 +2467,7 @@ const {
     }
 
     function startTest() {
-      ensureAudioContext();
+      if (isAudioEnabled()) ensureAudioContext();
       emitTyping('typing-start');
       testActive = true;
       testCompleted = false;
@@ -2593,6 +2677,9 @@ const {
 
       const testSummary: CompletedTestSummary = {
         ...summary,
+        breakdown: characterBreakdown(wordsList, wordInputs, currentWordIndex, currentInput, isIgnoreAccentsActive()),
+        errorSeconds: [...errorSeconds],
+        newBest: summary.netWpm > getPersonalBest().highestWpm,
         missedWords: [...new Set(missedWords)],
         keyMistakes: { ...keyMistakes },
         keystrokeLog: [...keystrokeLog],
@@ -2687,6 +2774,8 @@ const {
         return;
       }
 
+      const currentLevel = getXpProgressForLevel(lastProfileResult?.profile.xp ?? 0);
+      document.getElementById("res-level-title")!.textContent = t("results.xp_level", lang, { level: currentLevel.level });
       const ctxEl = document.getElementById("res-test-context");
       if (ctxEl) {
         const modeLabel = currentMode === "time"
@@ -2695,7 +2784,13 @@ const {
             ? `${targetWordCount} ${t("test.words", lang)}`
             : t("test.mode_" + currentMode, lang);
         const corpusOption = wordbankSelect?.selectedOptions?.[0]?.textContent?.trim() || currentWordbankName;
-        ctxEl.textContent = [modeLabel, ...(currentMode === "time" || currentMode === "words" ? [corpusOption] : []), lang.toUpperCase()].join(" · ");
+        ctxEl.textContent = [
+          modeLabel,
+          ...(currentMode === "time" || currentMode === "words" ? [corpusOption] : []),
+          lang.toUpperCase(),
+          ...(currentMode === "time" ? [] : [`${Math.round(activeSummary.elapsedSeconds)}s`]),
+          `${t("results.total_keystrokes", lang)} ${activeSummary.totalKeystrokes}`,
+        ].join(" · ");
       }
 
       const bandEl = document.getElementById("res-band");
@@ -2899,7 +2994,7 @@ const {
           coachDrillLabel.textContent = t("results.coach_drill_problem_keys", lang, { keys: drillKeys.slice(0, 3).join(", ").toUpperCase() });
           coachDrillBtn.onclick = () => {
             const pair = worstTransition?.pair.replace("→", "") ?? "";
-            customMistakeWords = targetedDrill(wordsList, getSelectedCorpus(), [pair, ...drillKeys.slice(0, 3)]);
+            customMistakeWords = keyPractice(wordsList, getSelectedCorpus(), [pair, ...drillKeys.slice(0, 3)]);
             if (!customMistakeWords.length) return;
             resultsPanel.hidden = true;
             resultsPanel.classList.add("hidden");
@@ -3015,16 +3110,12 @@ const {
       }
 
       // Personal best banner
-      const pb = getPersonalBest();
-      const isNewBest = pb.totalTests <= 1 || activeSummary.netWpm >= pb.highestWpm;
+      const isNewBest = activeSummary.newBest;
       if (personalBestBanner && personalBestLabel) {
         personalBestBanner.hidden = false;
         personalBestBanner.classList.remove("hidden");
-        if (isNewBest && pb.totalTests > 1) {
+        if (isNewBest) {
           personalBestLabel.textContent = `🏆 ${t("results.new_best", lang)} — ${activeSummary.netWpm} ${t("results.wpm_short", lang)}`;
-        } else if (pb.highestWpm > 0) {
-          personalBestLabel.textContent = `${t("results.best", lang)}: ${pb.highestWpm} ${t("results.wpm_short", lang)}`;
-          personalBestBanner.classList.remove("aurora-border");
         } else {
           personalBestBanner.hidden = true;
           personalBestBanner.classList.add("hidden");
@@ -3096,6 +3187,52 @@ const {
       updateDockLabels(lang);
     }
 
+    function renderRunKeyMap(summary: CompletedTestSummary) {
+      const map = document.getElementById("run-key-map")!;
+      const rows = document.getElementById("run-key-rows")!;
+      rows.replaceChildren();
+      const layout = resolveKeyboardLayout(currentWordbankName);
+      const totals = new Map<string, { total: number; errors: number }>();
+      for (const [char, stat] of Object.entries(summary.keyMistakes || {})) {
+        const code = getKeyForChar(char, layout)?.code ?? char;
+        const cell = totals.get(code) ?? { total: 0, errors: 0 };
+        cell.total += stat.total;
+        cell.errors += stat.errors;
+        totals.set(code, cell);
+      }
+      map.hidden = totals.size === 0;
+      if (map.hidden) return;
+      const physicalRows = [
+        ["Backquote", ...Array.from("1234567890", n => "Digit" + n), "Minus", "Equal"],
+        [...Array.from("QWERTYUIOP", ch => "Key" + ch), "BracketLeft", "BracketRight", "Backslash"],
+        [...Array.from("ASDFGHJKL", ch => "Key" + ch), "Semicolon", "Quote"],
+        [...Array.from("ZXCVBNM", ch => "Key" + ch), "Comma", "Period", "Slash"]
+      ];
+      const displayed = new Set(physicalRows.flat());
+      function drawRow(codes: string[]) {
+        const row = document.createElement("div");
+        row.className = "run-key-row";
+        for (const code of codes) {
+          const key = document.createElement("span");
+          const label = getLayoutKeyLabel(code, layout)?.p ?? code;
+          const stat = totals.get(code);
+          key.className = "run-key";
+          key.textContent = label;
+          if (stat?.total) {
+            key.classList.add(stat.errors ? "run-key-error" : "run-key-clean");
+            const accuracy = Math.round(100 * (stat.total - stat.errors) / stat.total);
+            key.title = label + " · " + accuracy + "% · " + stat.errors + "/" + stat.total;
+            key.setAttribute("aria-label", key.title);
+          }
+          row.append(key);
+        }
+        rows.append(row);
+      }
+      physicalRows.forEach(drawRow);
+      const extra = [...totals.keys()].filter(code => !displayed.has(code));
+      if (extra.length) drawRow(extra);
+    }
+
     function showResults(summary: CompletedTestSummary, psych?: import("../scripts/progress").TestResult) {
       (window as any).__showTestResults = showResults;
       updateDOM();
@@ -3117,18 +3254,27 @@ const {
       if (resRawWpmEl) countUp(resRawWpmEl, summary.rawWpm, { duration: 800 });
       const resConsistencyEl = document.getElementById("res-consistency");
       if (resConsistencyEl) countUp(resConsistencyEl, summary.consistency, { duration: 800, suffix: "%" });
-      document.getElementById("res-correct-chars")!.textContent = String(
-        summary.correctChars,
-      );
-      document.getElementById("res-error-chars")!.textContent = String(
-        summary.incorrectChars,
-      );
-      document.getElementById("res-total-keystrokes")!.textContent = String(
-        summary.totalKeystrokes,
-      );
-      document.getElementById("res-time-elapsed")!.textContent =
-        `${Math.round(summary.elapsedSeconds)}s`;
+      const output = summary.breakdown;
+      document.getElementById("res-correct-chars")!.textContent = String(output?.correct ?? summary.correctChars);
+      document.getElementById("res-error-chars")!.textContent = String(output?.incorrect ?? summary.incorrectChars);
+      document.getElementById("res-extra")!.textContent = String(output?.extra ?? 0);
+      document.getElementById("res-missed")!.textContent = String(output?.missed ?? 0);
 
+      const weak = Object.entries(summary.keyMistakes ?? {})
+        .filter(([, stat]) => stat.errors > 0)
+        .sort(([, a], [, b]) => b.errors - a.errors || b.errors / b.total - a.errors / a.total)
+        .slice(0, 3);
+      document.getElementById("weak-keys")!.hidden = !weak.length;
+      document.getElementById("weak-list")!.replaceChildren(...weak.map(([key, stat]) => {
+        const item = document.createElement("kbd");
+        item.textContent = key + " · " + Math.round(100 * (1 - stat.errors / stat.total)) + "%";
+        return item;
+      }));
+      document.getElementById("weak-drill")!.onclick = () => {
+        customMistakeWords = keyPractice(wordsList, getSelectedCorpus(), weak.map(([key]) => key));
+        resetTest(true);
+        focusTyping();
+      };
 
       // ── Psychology engine UI ──
       if (psych) {
@@ -3137,7 +3283,6 @@ const {
         const level = getXpProgressForLevel(lastProfileResult?.profile.xp ?? 0);
         const daily = getDailyProgress();
         countUp(document.getElementById("res-streak")!, lastProfileResult?.profile.streak.current ?? psych.streak, {duration:560});
-        document.getElementById("res-level-title")!.textContent = t("results.xp_level", {level: level.level});
         (document.getElementById("res-xp-bar")! as HTMLElement).style.width = `${Math.round(level.progressPercent)}%`;
         const resXpTextEl = document.getElementById("res-xp-text");
         if (resXpTextEl) countUp(resXpTextEl, lastProfileResult?.xpAwarded.total ?? 0, { duration: 800, prefix: "+", suffix: " XP" });
@@ -3180,6 +3325,7 @@ const {
         summary.secondBySecondWpm || secondBySecondWpm
       );
       updateResultsDynamicContent();
+      renderRunKeyMap(summary);
 
       // Keep the chart readable even when multiple badges unlock together.
       document.getElementById("run-achievements")!.replaceChildren();
@@ -3230,50 +3376,27 @@ const {
 
       // Roast mode: show a performance-picked roast on the results screen.
       // The card stays hidden unless roast mode is enabled.
+      const version = ++roastVersion;
+      const record = !!(bestRun || summary.newBest);
+      const choice = chooseRoast(syncRoast(), summary, record, restarts, new Date().getHours(), recentRoasts);
+      restarts = 0;
       (async function showRoast() {
         if (!roastCard || !roastText) return;
-        if (!roastModeEnabled) {
-          roastCard.hidden = true;
-          roastCard.classList.add("hidden");
-          return;
-        }
+        roastCard.hidden = true;
+        roastCard.classList.add("hidden");
+        if (!choice) return;
         const lang = getLanguage();
-        // Ensure this language's dictionary is loaded in this module instance
-        // (language switches load async; the test may finish first).
-        try {
-          await loadLanguage(lang);
-        } catch {}
-        // en has 5 existing good_* roasts, other locales have 6
-        const goodCount = lang === "en" ? 39 : 40;
-        let prefix: string;
-        let count: number;
-        if (summary.accuracy < 92) {
-          prefix = "roast.low_acc_";
-          count = 20;
-        } else if (summary.netWpm < 45) {
-          prefix = "roast.low_wpm_";
-          count = 20;
-        } else {
-          prefix = "roast.good_";
-          count = goodCount;
-        }
-        const n = 1 + Math.floor(Math.random() * count);
-        currentRoastKey = prefix + n;
-        const roastLine = t(currentRoastKey, lang);
+        try { await loadLanguage(lang); } catch {}
+        if (version !== roastVersion) return;
+        recentRoasts = choice.history;
+        try { localStorage.setItem('it_dash_recent', JSON.stringify(recentRoasts)); } catch {}
+        currentRoastKey = 'dash.' + choice.id;
+        roastParams = choice.params;
+        const roastLine = t(currentRoastKey, getLanguage(), roastParams);
         roastText.textContent = "\u201C" + roastLine + "\u201D";
         roastCard.hidden = false;
         roastCard.classList.remove("hidden");
-        if (roastVideo && roastImg) {
-          roastImg.parentElement!.classList.toggle('hidden',dash.hidden);
-          roastVideo.classList.add('hidden');
-          if (!dash.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            roastVideo.currentTime = 0;
-            roastVideo.muted = true;
-            roastVideo.play().then(() => {
-              if (!roastVideo.paused) roastVideo.classList.remove('hidden');
-            }).catch(() => {});
-          }
-        }
+        reactToRun(dash.hidden, !!(bestRun || summary.newBest), summary.accuracy, summary.netWpm);
       })();
 
       revealPanel(resultsPanel);
@@ -3282,7 +3405,9 @@ const {
 
     function renderTimelineChart(instantData: number[], cumulativeData: number[] = []) {
       const svg = document.getElementById("timeline-chart-svg")!;
-      if (!instantData || instantData.length < 2) {
+      const summaryRow = document.getElementById("chart-summary")!;
+      summaryRow.hidden = instantData.length < 2;
+      if (instantData.length < 2) {
         svg.innerHTML =
           `<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#86868B" font-size="12" font-family="system-ui">${t("results.chart_no_data")}</text>`;
         (svg as any).__chartData = null;
@@ -3309,15 +3434,12 @@ const {
       const avgWpm = lastCompletedSummary?.netWpm ?? (cumulativeData && cumulativeData.length > 0
         ? Math.round(cumulativeData[cumulativeData.length - 1])
         : Math.round(instantData.reduce((a, b) => a + b, 0) / instantData.length));
-      (svg as any).__avgWpm = avgWpm;
+
       
-      const width = Math.max(240, Math.round(svg.clientWidth / 1.25));
-      const height = Math.round(svg.clientHeight / 1.25) || 130;
+      const width = Math.max(200, svg.clientWidth);
+      const height = svg.clientHeight || 164;
       svg.setAttribute("viewBox", "0 0 " + width + " " + height);
-      const pl = 35; // padding left
-      const pr = 15; // padding right
-      const pt = 10; // padding top
-      const pb = 20; // padding bottom
+      const pl = 34, pr = 16, pt = 8, pb = 36;
 
       const plotW = width - pl - pr;
       const plotH = height - pt - pb;
@@ -3325,26 +3447,28 @@ const {
       const chartPoints = instantData.map((val, idx) => {
         const x = pl + (idx / (instantData.length - 1)) * plotW;
         const y = pt + plotH - ((val / roundedMax) * plotH);
-        return { x, y, val, sec: idx + 1 };
+        return { x, y, val, sec: idx + 1, slope: 0 };
       });
+      document.getElementById("chart-tooltip")?.classList.add("opacity-0");
       (svg as any).__chartData = chartPoints;
 
-      function generateSmoothPath(points: Array<{ x: number; y: number }>): string {
+      function generateSmoothPath(points: Array<{ x: number; y: number; slope?: number }>): string {
         if (!points || points.length === 0) return "";
         let path = `M ${points[0].x},${points[0].y}`;
-        const tension = 0.2;
-        for (let i = 0; i < points.length - 1; i++) {
-          const p0 = i > 0 ? points[i - 1] : points[i];
-          const p1 = points[i];
-          const p2 = points[i + 1];
-          const p3 = i !== points.length - 2 ? points[i + 2] : p2;
-          
-          const cp1x = p1.x + (p2.x - p0.x) * tension;
-          const cp1y = p1.y + (p2.y - p0.y) * tension;
-          const cp2x = p2.x - (p3.x - p1.x) * tension;
-          const cp2y = p2.y - (p3.y - p1.y) * tension;
-          
-          path += ` C ${cp1x},${cp1y} ${cp2x},${cp2y} ${p2.x},${p2.y}`;
+        // Equally spaced samples. Harmonic-mean slopes keep each segment
+        // monotone, including flat stretches at zero and sharp reversals.
+        const slopes = points.slice(1).map((point, i) => point.y - points[i].y);
+        function tangent(i: number) {
+          if (i === 0) return slopes[0];
+          if (i === slopes.length) return slopes[i - 1];
+          const a = slopes[i - 1], b = slopes[i];
+          return a * b <= 0 ? 0 : 2 * a * b / (a + b);
+        }
+        points.forEach((point, i) => point.slope = tangent(i));
+        for (let i = 0; i < slopes.length; i++) {
+          const a = points[i], b = points[i + 1];
+          const dx = (b.x - a.x) / 3;
+          path += ` C ${a.x + dx},${a.y + a.slope! / 3} ${b.x - dx},${b.y - b.slope! / 3} ${b.x},${b.y}`;
         }
         return path;
       }
@@ -3353,7 +3477,7 @@ const {
       const instantAreaPath = instantPathData + (chartPoints.length > 0 ? ` L ${chartPoints[chartPoints.length - 1].x},${height - pb} L ${pl},${height - pb} Z` : "");
 
       const isDark = document.documentElement.classList.contains("dark");
-      const strokeColor = isDark ? "#69b3ff" : "#0068df";
+      const strokeColor = "var(--speed-line)";
       const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
       const dotBg = isDark ? "#1D1D1F" : "#FAFAFA";
       const labelColor = isDark ? "#A1A1A6" : "#6E6E73";
@@ -3366,109 +3490,49 @@ const {
           return { x, y };
         });
         const cumulativePathData = generateSmoothPath(cumulativePoints);
-        cumulativePathHtml = `<path d="${cumulativePathData}" fill="none" stroke="${labelColor}" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.65" stroke-linecap="round" stroke-linejoin="round" />`;
+        cumulativePathHtml = `<path d="${cumulativePathData}" fill="none" stroke="${labelColor}" stroke-dasharray="4 4" stroke-width="1.25" opacity="0.8" stroke-linecap="round" stroke-linejoin="round" />`;
       }
       
       let gridHtml = "";
-      let labelHtml = ""; // pills render LAST so they sit above the lines
+
       
       for (let w = 0; w <= roundedMax; w += yStep) {
         const y = pt + plotH - ((w / roundedMax) * plotH);
-        gridHtml += `<line x1="${pl}" y1="${y}" x2="${width - pr}" y2="${y}" stroke="${gridColor}" stroke-dasharray="3 3" stroke-width="0.75" />`;
-        gridHtml += `<text x="${pl - 6}" y="${y}" fill="${labelColor}" font-size="9" font-family="'Geist Variable', system-ui, sans-serif" style="font-variant-numeric: tabular-nums;" text-anchor="end" dominant-baseline="central">${w}</text>`;
+        gridHtml += `<line x1="${pl}" y1="${y}" x2="${width - pr}" y2="${y}" stroke="${gridColor}" stroke-width="1" />`;
+        gridHtml += `<text x="${pl - 6}" y="${y}" fill="${labelColor}" font-size="11" font-family="'Geist Variable', system-ui, sans-serif" style="font-variant-numeric: tabular-nums;" text-anchor="end" dominant-baseline="central">${w}</text>`;
       }
       
       const totalSecs = instantData.length;
-      let xStep = 1;
-      if (totalSecs > 120) xStep = 30;
-      else if (totalSecs > 60) xStep = 15;
-      else if (totalSecs > 30) xStep = 10;
-      else if (totalSecs > 15) xStep = 5;
-      else if (totalSecs > 12) xStep = 2;
-      xStep = Math.max(xStep, Math.ceil(totalSecs / Math.max(3, Math.floor(plotW / 28))));
-
-      for (let s = 1; s <= totalSecs; s += xStep) {
-        if (s - 1 < chartPoints.length) {
-          const ptData = chartPoints[s - 1];
-          // Prevent overlap with final label
-          if (s !== totalSecs && (totalSecs - s) < (xStep * 0.5)) continue;
-          gridHtml += `<text x="${ptData.x}" y="${height - pb + 14}" fill="${labelColor}" font-size="9" font-family="'Geist Variable', system-ui, sans-serif" style="font-variant-numeric: tabular-nums;" text-anchor="middle">${s}</text>`;
-        }
+      const tickCount = Math.min(totalSecs, Math.max(2, Math.min(8, Math.floor(plotW / 48))));
+      for (let i = 0; i < tickCount; i++) {
+        const point = chartPoints[Math.round(i * (totalSecs - 1) / (tickCount - 1))];
+        gridHtml += `<text x="${point.x}" y="${height - 5}" fill="${labelColor}" font-size="11" text-anchor="middle">${point.sec}s</text>`;
       }
-      
-      if ((totalSecs - 1) % xStep !== 0) {
-        const endPt = chartPoints[chartPoints.length - 1];
-        gridHtml += `<text x="${endPt.x}" y="${height - pb + 14}" fill="${labelColor}" font-size="9" font-family="'Geist Variable', system-ui, sans-serif" style="font-variant-numeric: tabular-nums;" text-anchor="middle">${totalSecs}</text>`;
-      }
-
-      // Average Line
-      const avgY = pt + plotH - ((avgWpm / roundedMax) * plotH);
-      const labelAvgY = avgY < pt + 10 ? avgY + 22 : avgY - 16;
-      const pillBg = isDark ? "#1D1D1F" : "#FFFFFF";
-      const peakPillBg = isDark ? "#F5F5F7" : "#1D1D1F";
-      const peakPillText = isDark ? "#1D1D1F" : "#FFFFFF";
-      gridHtml += `<line x1="${pl}" y1="${avgY}" x2="${width - pr}" y2="${avgY}" stroke="${labelColor}" stroke-dasharray="4 4" stroke-width="1" opacity="0.4" />`;
-      const avgLabelText = t("results.chart_avg", { wpm: avgWpm });
-      const avgEstW = avgLabelText.length * 5.5 + 12;
-      labelHtml += `<g id="chart-avg-pill"><rect id="chart-avg-pill-bg" x="${width - pr - avgEstW}" y="${labelAvgY - 12}" width="${avgEstW}" height="17" rx="8" fill="${pillBg}" fill-opacity="0.9" stroke="${labelColor}" stroke-opacity="0.35" /><text id="chart-avg-label" x="${width - pr - 6}" y="${labelAvgY}" fill="${labelColor}" font-size="9" font-family="'Geist Variable', system-ui, sans-serif" style="font-variant-numeric: tabular-nums;" text-anchor="end">${avgLabelText}</text></g>`;
-
-      // Peak Marker (true instantaneous peak)
-      let peakPt = chartPoints[0];
-      for (let pt of chartPoints) {
-        if (pt.val > peakPt.val) peakPt = pt;
-      }
-      
-      let peakAnchor = "middle";
-      let peakX = peakPt.x;
-      if (peakX > width - pr - 35) {
-        peakAnchor = "end";
-        peakX = width - pr - 4;
-      } else if (peakX < pl + 35) {
-        peakAnchor = "start";
-        peakX = pl + 6;
-      }
-
-      let peakY = peakPt.y - 20;
-      if (peakPt.y < pt + 12 || peakY - 13 < 2) peakY = peakPt.y + 28; // near top or would clip: go below
-      
-      const peakLabelText = t("results.chart_peak", { wpm: Math.round(peakPt.val) });
-      const peakEstW = peakLabelText.length * 6 + 14;
-      const peakEstH = 18;
-      let peakRectX = peakX - peakEstW / 2;
-      if (peakAnchor === "start") peakRectX = peakX;
-      else if (peakAnchor === "end") peakRectX = peakX - peakEstW;
-      if (peakAnchor === "start") peakX += 7;
-      if (peakAnchor === "end") peakX -= 7;
-      if (peakRectX + peakEstW > width - pr - avgEstW && Math.abs(peakY - labelAvgY) < 20)
-        peakY = labelAvgY < height / 2 ? labelAvgY + 22 : labelAvgY - 22;
-      const peakRectY = peakY - 13;
-      labelHtml += `<g id="chart-peak-pill"><rect id="chart-peak-pill-bg" x="${peakRectX}" y="${peakRectY}" width="${peakEstW}" height="${peakEstH}" rx="9" fill="${peakPillBg}" fill-opacity="0.94" stroke="${strokeColor}" stroke-opacity="0.25" /><text id="chart-peak-label" x="${peakX}" y="${peakY}" fill="${peakPillText}" font-size="9" font-weight="bold" font-family="'Geist Variable', system-ui, sans-serif" style="font-variant-numeric: tabular-nums;" text-anchor="${peakAnchor}">${peakLabelText}</text></g>`;
-      
+      const peak = chartPoints.reduce((best, point) => point.val > best.val ? point : best);
+      document.getElementById("chart-peak-label")!.textContent = t("results.chart_peak", { wpm: peak.val });
+      document.getElementById("chart-avg-label")!.textContent = t("results.chart_avg", { wpm: avgWpm });
       const endPt = chartPoints[chartPoints.length - 1];
-      if (peakPt !== endPt) {
-        gridHtml += `<circle cx="${peakPt.x}" cy="${peakPt.y}" r="3" fill="${strokeColor}" />`;
-      }
-      
-      // Final luminous dot
-      gridHtml += `<circle cx="${endPt.x}" cy="${endPt.y}" r="3" fill="${strokeColor}" />`;
-      gridHtml += `<circle cx="${endPt.x}" cy="${endPt.y}" r="6" fill="${strokeColor}" opacity="0.3" />`;
+      const errorMarkers = (lastCompletedSummary?.errorSeconds ?? []).map(second => {
+        const point = chartPoints[Math.min(second, chartPoints.length - 1)];
+        return point ? `<circle class="error-marker" cx="${point.x}" cy="${height - pb + 11}" r="3" fill="${isDark ? '#ff8ca4' : '#ad304e'}"/>` : "";
+      }).join("");
 
       svg.innerHTML = `
         <defs>
           <linearGradient id="chart-area-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.25" />
+            <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.24" />
             <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0" />
           </linearGradient>
         </defs>
         ${gridHtml}
         <path d="${instantAreaPath}" fill="url(#chart-area-grad)" />
         ${cumulativePathHtml}
-        <path d="${instantPathData}" fill="none" stroke="${strokeColor}" stroke-width="6" opacity="0.15" stroke-linecap="round" stroke-linejoin="round" />
         <path d="${instantPathData}" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        ${labelHtml}
+        ${errorMarkers}
+        <circle cx="${endPt.x}" cy="${endPt.y}" r="3" fill="${strokeColor}" />
         <g id="chart-interactive-layer" class="opacity-0 transition-opacity duration-75 motion-reduce:transition-none pointer-events-none">
-          <line id="chart-crosshair-line" y1="${pt}" y2="${height - pb}" stroke="${strokeColor}" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.5" />
-          <circle id="chart-crosshair-dot" r="4.5" fill="${strokeColor}" stroke="${dotBg}" stroke-width="2" />
+          <line id="chart-crosshair-line" y1="${pt}" y2="${height - pb}" stroke="${labelColor}" stroke-dasharray="2 3" stroke-width="1" />
+          <g id="chart-crosshair-dot" fill="${strokeColor}"><circle r="10" opacity=".18"/><circle r="5" stroke="${dotBg}" stroke-width="1.5"/></g>
         </g>
       `;
 
@@ -3502,12 +3566,35 @@ const {
 
     function blurTyping() {
       if (testCompleted) return;
+      if (testActive && !strict) {
+        pauseForIdle();
+        focusPrompt.classList.add("opacity-0");
+        caretEl.style.opacity = "0";
+        return;
+      }
       focusPrompt.classList.remove("opacity-0", "pointer-events-none");
       typingDisplay.classList.remove("!border-[#0072F5]/40");
       caretEl.style.opacity = "0";
     }
 
-    typingDisplay.addEventListener("click", focusTyping);
+    typingDisplay.addEventListener("click", () => {
+      focusTyping();
+      resumeFromIdlePause();
+    });
+    function pauseOnBlur() {
+      if (!strict && testActive && !testCompleted) {
+        pauseForIdle();
+        focusPrompt.classList.add("opacity-0");
+      }
+    }
+    function restoreOnMove(e: PointerEvent) {
+      if (e.pointerType === "mouse" && (e.movementX || e.movementY)) showChrome();
+    }
+    window.addEventListener("blur", pauseOnBlur);
+    window.addEventListener("pointermove", restoreOnMove, { passive: true });
+    hiddenInput.addEventListener("paste", event => {
+      if (strict || currentMode === "time") event.preventDefault();
+    });
 
     // Prevent the display div (tabindex="0") from stealing focus on mouse
     // click. Focus must go straight to the hidden input so keystrokes
@@ -3551,7 +3638,13 @@ const {
         }
       });
     }
+    let passageVisible = true;
+    const passageObserver = new IntersectionObserver(([entry]) => {
+      passageVisible = entry.intersectionRatio >= 0.9;
+    }, { threshold: 0.9, rootMargin: "-70px 0px 0px" });
+    passageObserver.observe(wordsViewport);
     function ensureTypingVisible() {
+      if (passageVisible) return;
       if (testCompleted || typingSurfaceWrapper.classList.contains("hidden")) return;
       revealPanel(typingSurfaceWrapper);
     }
@@ -3571,9 +3664,9 @@ const {
       if (!testActive) startTest();
       focusStage();
       ensureTypingVisible();
+      if (isIdlePaused) resumeFromIdlePause();
       const nowInput = performance.now();
       lastKeystrokeTime = nowInput;
-      if (isIdlePaused) resumeFromIdlePause();
 
       const targetWord = wordsList[currentWordIndex] || "";
 
@@ -3590,7 +3683,10 @@ const {
         const expected = targetWord[currentInput.length] ?? " ";
         const blocked = !isWordCorrect && !strict && selectedStopOnError === "on";
         if (session.record(targetWord, expected, " ", nowInput, !blocked, ignoreAccentsActive)) correctKeystrokes++;
-        else incorrectKeystrokes++;
+        else {
+          incorrectKeystrokes++;
+          errorSeconds.add(Math.floor((nowInput - startTime) / 1000));
+        }
 
         if (!isWordCorrect) {
           if (!strict && selectedStopOnError === "on") {
@@ -3612,6 +3708,9 @@ const {
           });
         }
 
+        for (let i = currentInput.length; i < targetWord.length; i++) {
+          cachedCharNodes[currentWordIndex][i]?.classList.add("char-missed");
+        }
         // Complete previous word on cached node
         const prevWordEl = cachedWordNodes[currentWordIndex];
         if (prevWordEl) {
@@ -3646,24 +3745,6 @@ const {
           }
         }
 
-        const hadExtras = extraCharNodes[currentWordIndex]?.length > 0 || (currentWordIndex > 0 && extraCharNodes[currentWordIndex - 1]?.length > 0);
-        if (hadExtras) {
-          updateWordOffsets(currentWordIndex);
-        } else {
-          // Cheap staleness guard on the space path: single read of live offsetLeft/offsetTop.
-          // If diverged by more than 1px, recalculate instead of reusing.
-          const liveWordEl = cachedWordNodes[currentWordIndex];
-          const cached = wordOffsets[currentWordIndex];
-          if (liveWordEl && cached) {
-            const dx = Math.abs(liveWordEl.offsetLeft - cached.x);
-            const dy = Math.abs(liveWordEl.offsetTop - cached.y);
-            if (dx > 1 || dy > 1) {
-              updateWordOffsets(currentWordIndex);
-            }
-          } else if (liveWordEl && !cached) {
-            updateWordOffsets(currentWordIndex);
-          }
-        }
         activeWordCharSyncIndex = -1;
         updateCaretPosition();
         scheduleKeystrokeEffect(() => dispatchNextChar());
@@ -3672,10 +3753,13 @@ const {
 
       const charIdx = currentInput.length;
       const targetWordLen = targetWord.length;
+      if (charIdx >= targetWordLen + 6) return;
       const targetChar = charIdx < targetWordLen ? targetWord[charIdx] : "";
       const ignoreAccentsActive = isIgnoreAccentsActive();
       const accepted = strict || selectedStopOnError !== "on" || charsMatch(char, targetChar, ignoreAccentsActive);
       const isCorrectChar = session.record(targetWord, targetChar, char, nowInput, accepted, ignoreAccentsActive);
+
+      if (!isCorrectChar) errorSeconds.add(Math.floor((nowInput - startTime) / 1000));
 
       // VISUAL FIRST: update letter color immediately, before audio/events.
       // This is the most time-critical update — the user must see feedback instantly.
@@ -3797,6 +3881,7 @@ const {
 
         session.erase(1); // committed separator
         currentInput = wordInputs[currentWordIndex] || "";
+        for (const node of cachedCharNodes[currentWordIndex]) node.classList.remove("char-missed");
         hiddenInput.value = currentInput;
         updateWordOffsets(currentWordIndex);
         updateCaretPosition();
@@ -3919,6 +4004,12 @@ const {
       // textarea, settings selects, volume slider, …). The hidden typing
       // input is the typing surface, so it stays exempt.
       if (e.defaultPrevented || !document.getElementById("settings-panel")?.classList.contains("hidden")) return;
+      if (e.key === "Tab" && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey &&
+          certModal.classList.contains("hidden") && testCompleted && (document.activeElement === document.body || document.activeElement === hiddenInput)) {
+        e.preventDefault();
+        btnModalRestart.focus({ preventScroll: true });
+        return;
+      }
       const kdTarget = e.target as HTMLElement | null;
       if (
         kdTarget &&
@@ -3930,7 +4021,7 @@ const {
       ) {
         return;
       }
-      ensureAudioContext();
+      if (isAudioEnabled()) ensureAudioContext();
       // Caps Lock warning: show pill + amber ring on typing area when on
       try {
         const capsOn = !!(e.getModifierState && e.getModifierState("CapsLock"));
@@ -3943,22 +4034,19 @@ const {
       } catch {}
 
       // Idle resume: if paused due to inactivity, resume on any keystroke
-      if (isIdlePaused && testActive && !testCompleted && e.key.length === 1) {
+      if (isIdlePaused && testActive && !testCompleted && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
         resumeFromIdlePause();
       }
 
-      // Tab to instantly restart: only hijack when a test is active or on the results screen
-      const isResultsVisible = !resultsPanel.classList.contains("hidden");
-      if (e.key === "Tab" && !e.shiftKey && document.activeElement === hiddenInput && (testActive || isResultsVisible)) {
+      if (e.key === "Tab" && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey &&
+          document.activeElement === hiddenInput && testActive) {
         e.preventDefault();
-        resetTest();
-        focusTyping();
+        restartBtn.focus({ preventScroll: true });
         return;
       }
-
       if (e.key === "Enter" && (e.shiftKey || !resultsPanel.classList.contains("hidden"))) {
         e.preventDefault();
-        resetTest();
+        restartAttempt();
         focusTyping();
         return;
       }
@@ -3969,7 +4057,7 @@ const {
           certModal.classList.add("hidden");
           return;
         }
-        resetTest();
+        restartAttempt();
         return;
       }
 
@@ -4066,7 +4154,7 @@ const {
     function handleInput(e: Event) {
       const inputEv = e as InputEvent;
       if (inputEv.isComposing || testCompleted) return;
-      if (strict && (inputEv.inputType?.startsWith("delete") || inputEv.inputType === "insertFromPaste")) {
+      if ((strict && inputEv.inputType?.startsWith("delete")) || ((strict || currentMode === "time") && inputEv.inputType === "insertFromPaste")) {
         hiddenInput.value = currentInput;
         return;
       }
@@ -4479,6 +4567,10 @@ const {
       // If results panel is visible, re-render JS-injected strings with updated translations without resetting back to typing mode
       if (!resultsPanel.classList.contains("hidden")) {
         updateResultsDynamicContent(lang);
+        if (lastCompletedSummary) {
+          renderTimelineChart(lastCompletedSummary.perSecondInstantWpm, lastCompletedSummary.secondBySecondWpm);
+          if (!certModal.hidden && !certModal.classList.contains("hidden")) generateCertificateCanvas(lastCompletedSummary);
+        }
         return;
       }
 
@@ -4493,6 +4585,9 @@ const {
               currentWordbankName = fallbackEn;
               wordbankSelect.value = fallbackEn;
             }
+            customMistakeWords = null;
+            updateTierControlAvailability();
+            window.dispatchEvent(new CustomEvent("it:wordbank-change", { detail: { wordbank: currentWordbankName } }));
             resetTest();
           });
         } else {
@@ -4507,8 +4602,8 @@ const {
     }
     window.addEventListener("instanttyping:languagechange", handleLanguageChange);
 
-    restartBtn.addEventListener("click", () => resetTest(true));
-    btnModalRestart.addEventListener("click", () => resetTest(true));
+    restartBtn.addEventListener("click", restartAttempt);
+    btnModalRestart.addEventListener("click", restartAttempt);
     btnNextTest.addEventListener("click", () => resetTest(true));
 
     btnTrainMistakes.addEventListener("click", () => {
@@ -4682,14 +4777,14 @@ const {
         ctx.fillStyle = MUTED;
         ctx.font = `500 11px ${SANS}`;
         try { (ctx as any).letterSpacing = "2px"; } catch { /* older canvas */ }
-        ctx.fillText(label.toUpperCase(), cols[i], sy + 26);
+        ctx.fillText(label.toLocaleUpperCase(getLanguage()), cols[i], sy + 26, 210);
         try { (ctx as any).letterSpacing = "0px"; } catch { /* older canvas */ }
       });
 
       // ---------- rank ----------
       ctx.fillStyle = INK;
       ctx.font = `600 18px ${SANS}`;
-      ctx.fillText(summary.rankTitle, cx, 356);
+      ctx.fillText(t("rank." + summary.rankTitle.toLowerCase().replace(/[^a-z0-9]/g, "_")), cx, 356, w - 160);
 
       // ---------- seal: laurel-ring stamp ----------
       const sealY = 432, R = 34;
@@ -4840,6 +4935,18 @@ const {
       wordbankSelect.value = initialWordbankAttr;
     }
     
+    const caretMode = document.querySelector<HTMLSelectElement>("#caret-mode")!;
+    try {
+      const saved = localStorage.getItem("ptt_caret_mode");
+      if (saved && Array.from(caretMode.options).some(option => option.value === saved)) caretMode.value = saved;
+    } catch { /* Session defaults */ }
+    caretEl.dataset.mode = caretMode.value;
+    caretMode.onchange = () => {
+      caretEl.dataset.mode = caretMode.value;
+      try { localStorage.setItem("ptt_caret_mode", caretMode.value); } catch { /* Session only */ }
+      updateCaretPosition();
+    };
+
     if (soundSelect) {
       // Initialize the sound theme from local storage
       soundSelect.value = initSoundThemeFromStorage();
@@ -4848,6 +4955,7 @@ const {
       soundSelect.addEventListener("change", () => {
         ensureAudioContext();
         setSoundTheme(soundSelect.value as any);
+        syncSettingsSoundUI();
         // Play a preview sound (isSpace=false, isError=false)
         playKeyStrokeSound("a", false, false);
       });
@@ -4958,15 +5066,12 @@ const {
     }
     emitIgnoreAccentsState();
 
-    if (roastModeSelect) {
-      roastModeSelect.value = roastModeEnabled ? "on" : "off";
-      roastModeSelect.addEventListener("change", (e) => {
-        roastModeEnabled = (e.target as HTMLSelectElement).value === "on";
-        try {
-          localStorage.setItem("it_roast_mode", roastModeEnabled ? "on" : "off");
-        } catch {}
-      });
-    }
+    syncRoast();
+    roastModeSelect?.addEventListener("change", () => {
+      const key = roastSetting();
+      preferences.set(key, roastModeSelect.value);
+      try { localStorage.setItem(key, roastModeSelect.value); } catch {}
+    });
 
     const currentLang = getLanguage();
     if (["es", "fr", "de", "pt", "it"].includes(currentLang) && ["top1000", "top200"].includes(currentWordbankName)) {
@@ -4999,13 +5104,15 @@ const {
             wpm: lastCompletedSummary ? lastCompletedSummary.netWpm : 0,
             accuracy: lastCompletedSummary ? lastCompletedSummary.accuracy : 100,
             consistency: lastCompletedSummary ? lastCompletedSummary.consistency : 100,
-            date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+            date: new Date().toLocaleDateString(getLanguage(), { month: "short", day: "numeric", year: "numeric" }),
             quoteAttribution: quote ? `— ${quote.author}, ${quote.source}` : undefined,
           };
           return mod.generateShareText(data);
         },
         onStateChange: (state) => {
-          copyBtnEl.dataset.label = state === "copied" ? t("dock.copied") : t("dock.copy_results");
+          const status = state === "copied" ? t("dock.copied") : state === "error" ? t("dock.copy_failed") : "";
+          copyBtnEl.dataset.label = status || t("dock.copy_results");
+          copyBtnEl.querySelector(".cpb-sr")!.textContent = status;
           if (state === "copied") {
             notify({ title: t("dock.copied_desc"), icon: "copy", duration: 2500 });
           } else if (state === "error") {
@@ -5014,6 +5121,13 @@ const {
         },
       });
       copyBtnEl.id = "btn-dock-copy";
+      // Bind the live announcement to the current dictionary, even after a switch.
+      for (const [selector, key] of Object.entries({
+        ".cpb-text-idle": "dock.copy_results", ".cpb-text-done": "dock.copied",
+        ".cpb-text-error": "dock.copy_failed", ".cpb-sizer": "dock.copy_results"
+      })) {
+        copyBtnEl.querySelector<HTMLElement>(selector)!.dataset.i18n = key;
+      }
 
       createDock(resultsDockContainer, [
         { id: "btn-dock-restart", icon: "restart", label: t("dock.try_again"), onClick: resetTest },
@@ -5055,7 +5169,7 @@ const {
                 wpm: lastCompletedSummary ? lastCompletedSummary.netWpm : 0,
                 accuracy: lastCompletedSummary ? lastCompletedSummary.accuracy : 100,
                 consistency: lastCompletedSummary ? lastCompletedSummary.consistency : 100,
-                date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+                date: new Date().toLocaleDateString(getLanguage(), { month: "short", day: "numeric", year: "numeric" }),
                 quoteAttribution: quote ? `— ${quote.author}, ${quote.source}` : undefined,
               };
               await mod.downloadShareImage(data);
@@ -5097,6 +5211,9 @@ const {
       plotObserver?.disconnect();
       window.removeEventListener("typing-guide-ready", dispatchNextChar);
       window.removeEventListener("keydown", handleKeydown);
+      passageObserver.disconnect();
+      window.removeEventListener("blur", pauseOnBlur);
+      window.removeEventListener("pointermove", restoreOnMove);
       window.removeEventListener("resize", onLayoutChange);
       window.removeEventListener("instanttyping:languagechange", handleLanguageChange);
       document.removeEventListener("visibilitychange", handleVisibilityPause);
@@ -5120,139 +5237,72 @@ const {
     const chartTooltip = document.getElementById("chart-tooltip");
     
     if (chartSvg && chartTooltip) {
-      function updateCrosshair(e: Event) {
-        const pointerEvent = e as PointerEvent;
+      let frame = 0;
+      let position = 0;
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      function updateCrosshair(event: PointerEvent) {
         const data = (chartSvg as any).__chartData;
         if (!data || data.length < 2) return;
-        
         const svgRect = chartSvg!.getBoundingClientRect();
-        const rawX = ((pointerEvent.clientX - svgRect.left) / svgRect.width) * chartSvg!.viewBox.baseVal.width;
-        
-        let nearest = data[0];
-        let minDist = Infinity;
-        for (const pt of data) {
-          const dist = Math.abs(pt.x - rawX);
-          if (dist < minDist) {
-            minDist = dist;
-            nearest = pt;
-          }
+        const rawX = ((event.clientX - svgRect.left) / svgRect.width) * chartSvg!.viewBox.baseVal.width;
+        const fraction = (rawX - data[0].x) / (data[data.length - 1].x - data[0].x);
+        const target = Math.round(Math.min(1, Math.max(0, fraction)) * (data.length - 1));
+        const nearest = data[target];
+        cancelAnimationFrame(frame);
+        const start = reduced.matches || chartTooltip!.classList.contains("opacity-0") ||
+          Math.abs(target - position) > 2 ? target : position;
+        const time = performance.now();
+        function draw(now: number) {
+          if ((chartSvg as any).__chartData !== data) return;
+          const progress = Math.min(1, Math.max(0, (now - time) / 85));
+          position = target + (start - target) * (1 - progress) ** 3;
+          paint(position);
+          if (progress < 1 && start !== target) frame = requestAnimationFrame(draw);
         }
-        
-        const layer = document.getElementById("chart-interactive-layer");
-        const line = document.getElementById("chart-crosshair-line");
-        const dot = document.getElementById("chart-crosshair-dot");
-        
-        if (layer && line && dot) {
-          line.setAttribute("x1", nearest.x.toString());
-          line.setAttribute("x2", nearest.x.toString());
-          dot.setAttribute("cx", nearest.x.toString());
-          dot.setAttribute("cy", nearest.y.toString());
+        draw(time);
+        function paint(index: number) {
+          if (!chartTooltip) return;
+          // Evaluate the same Hermite curve as the SVG, without measuring path length.
+          const i = Math.min(Math.floor(index), data.length - 2);
+          const a = data[i], b = data[i + 1];
+          const u = index - i, v = 1 - u;
+          const x = a.x * v + b.x * u;
+          const y = a.y * v * v * (1 + 2*u) + b.y * u * u * (1 + 2*v)
+            + u * v * (v * a.slope - u * b.slope);
+          const layer = document.getElementById("chart-interactive-layer");
+          const dot = document.getElementById("chart-crosshair-dot");
+          const card = chartSvg!.closest<HTMLElement>(".premium-card");
+          if (!layer || !dot || !card) return;
+          const cardRect = card.getBoundingClientRect();
+          const domX = x / chartSvg!.viewBox.baseVal.width * svgRect.width + svgRect.left - cardRect.left - card.clientLeft;
+          const top = svgRect.top - cardRect.top - card.clientTop;
+          const label = `${nearest.val} WPM · ${nearest.sec}s`;
+          if (chartTooltip.textContent !== label) chartTooltip.textContent = label;
+          const width = chartTooltip.offsetWidth;
+          const left = domX + width + 20 < card.clientWidth ? domX + 12 : domX - width - 12;
+          layer.setAttribute("transform", `translate(${x} 0)`);
+          dot.setAttribute("transform", `translate(0 ${y})`);
           layer.classList.remove("opacity-0");
+          chartTooltip.style.transform = `translate3d(${left}px,${top + Math.max(0, nearest.y - chartTooltip.offsetHeight - 14)}px,0)`;
+          chartTooltip.classList.remove("opacity-0");
         }
-        
-        const card = chartSvg!.closest('.premium-card') as HTMLElement;
-        if (!card) return;
-        const cardRect = card.getBoundingClientRect();
-        const borderX = card.clientLeft || 0;
-        const borderY = card.clientTop || 0;
-        const domX = (nearest.x / chartSvg!.viewBox.baseVal.width) * svgRect.width + (svgRect.left - cardRect.left) - borderX;
-        const domY = (nearest.y / chartSvg!.viewBox.baseVal.height) * svgRect.height + (svgRect.top - cardRect.top) - borderY;
-        
-        const avg = (chartSvg as any).__avgWpm;
-        const delta = Math.round(nearest.val - avg);
-        const deltaStr = (delta >= 0 ? '+' : '') + delta;
-        chartTooltip!.textContent = `${Math.round(nearest.val)} WPM · ${nearest.sec}s · ${deltaStr} vs avg`;
-        
-        // Measure tooltip dimensions
-        const tooltipRect = chartTooltip!.getBoundingClientRect();
-        const tipW = tooltipRect.width || 120;
-        const tipH = tooltipRect.height || 26;
-        const cardW = card.clientWidth || (cardRect.width - borderX * 2);
-        const cardH = card.clientHeight || (cardRect.height - borderY * 2);
-
-        // Retrieve bounding boxes of peak callout and avg reference labels relative to card
-        const peakLabel = document.getElementById("chart-peak-pill") || document.getElementById("chart-peak-label");
-        const avgLabel = document.getElementById("chart-avg-pill") || document.getElementById("chart-avg-label");
-
-        function getCardRelBox(el: Element | null) {
-          if (!el) return null;
-          const r = el.getBoundingClientRect();
-          if (r.width === 0 && r.height === 0) return null;
-          return {
-            left: r.left - cardRect.left - borderX,
-            right: r.right - cardRect.left - borderX,
-            top: r.top - cardRect.top - borderY,
-            bottom: r.bottom - cardRect.top - borderY,
-          };
-        }
-
-        const obstacles = [getCardRelBox(peakLabel), getCardRelBox(avgLabel)].filter(Boolean) as Array<{
-          left: number;
-          right: number;
-          top: number;
-          bottom: number;
-        }>;
-
-        function checkOverlap(box: { left: number; right: number; top: number; bottom: number }, pad = 4) {
-          for (const obs of obstacles) {
-            const separated = (
-              box.right + pad < obs.left ||
-              box.left - pad > obs.right ||
-              box.bottom + pad < obs.top ||
-              box.top - pad > obs.bottom
-            );
-            if (!separated) return true;
-          }
-          return false;
-        }
-
-        // Candidate 1: Above cursor (default)
-        const aboveLeft = Math.max(4, Math.min(domX - tipW / 2, cardW - tipW - 4));
-        const aboveTop = domY - 8 - tipH;
-        const aboveBox = { left: aboveLeft, right: aboveLeft + tipW, top: aboveTop, bottom: aboveTop + tipH };
-
-        // Candidate 2: Below cursor (flip vertical)
-        const belowLeft = Math.max(4, Math.min(domX - tipW / 2, cardW - tipW - 4));
-        const belowTop = domY + 8;
-        const belowBox = { left: belowLeft, right: belowLeft + tipW, top: belowTop, bottom: belowTop + tipH };
-
-        // Candidate 3: Shift horizontally left of cursor
-        const leftShiftX = domX - 10 - tipW;
-        const sideY = Math.max(4, Math.min(domY - tipH / 2, cardH - tipH - 4));
-        const leftShiftBox = { left: Math.max(4, leftShiftX), right: Math.max(4, leftShiftX) + tipW, top: sideY, bottom: sideY + tipH };
-
-        // Candidate 4: Shift horizontally right of cursor
-        const rightShiftX = domX + 10;
-        const rightShiftBox = { left: Math.min(cardW - tipW - 4, rightShiftX), right: Math.min(cardW - tipW - 4, rightShiftX) + tipW, top: sideY, bottom: sideY + tipH };
-
-        let chosenBox = aboveBox;
-
-        if (aboveTop >= 4 && !checkOverlap(aboveBox)) {
-          chosenBox = aboveBox;
-        } else if (belowTop + tipH <= cardH - 4 && !checkOverlap(belowBox)) {
-          chosenBox = belowBox;
-        } else if (leftShiftX >= 4 && !checkOverlap(leftShiftBox)) {
-          chosenBox = leftShiftBox;
-        } else if (rightShiftX + tipW <= cardW - 4 && !checkOverlap(rightShiftBox)) {
-          chosenBox = rightShiftBox;
-        } else {
-          chosenBox = domY < cardH / 2 ? belowBox : aboveBox;
-        }
-
-        chartTooltip!.style.left = `${Math.round(chosenBox.left)}px`;
-        chartTooltip!.style.top = `${Math.round(chosenBox.top)}px`;
-        chartTooltip!.classList.remove("opacity-0");
       }
-      
+
       function hideCrosshair() {
+        cancelAnimationFrame(frame);
         const layer = document.getElementById("chart-interactive-layer");
         if (layer) layer.classList.add("opacity-0");
         if (chartTooltip) chartTooltip.classList.add("opacity-0");
       }
       
-      chartSvg.addEventListener("pointermove", updateCrosshair as EventListener);
-      chartSvg.addEventListener("pointerdown", updateCrosshair as EventListener);
-      chartSvg.addEventListener("pointerleave", hideCrosshair);
+      chartSvg.addEventListener("pointermove", updateCrosshair);
+      chartSvg.addEventListener("pointerdown", updateCrosshair);
+      chartSvg.addEventListener("pointerleave", e => {
+        if (e.pointerType !== "touch") hideCrosshair();
+      });
+      document.addEventListener("pointerdown", e => {
+        if (!chartSvg.contains(e.target as Node)) hideCrosshair();
+      });
       chartSvg.addEventListener("pointercancel", hideCrosshair);
     }
 
@@ -5275,7 +5325,7 @@ const {
           accuracy: acc,
           consistency: consistency,
           rank: rank,
-          date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+          date: new Date().toLocaleDateString(getLanguage(), { month: 'short', day: 'numeric', year: 'numeric' }),
           quoteAttribution: quote ? `— ${quote.author}, ${quote.source}` : undefined,
           isMobile: isMobile,
         };
@@ -5703,3 +5753,164 @@ const {
 
 
 
+
+<script>
+  import { t } from "../i18n";
+  const select = document.querySelector<HTMLSelectElement>('#wordbank-select');
+  const trigger = document.querySelector<HTMLButtonElement>('#wordbank-trigger');
+  const current = document.getElementById('wordbank-current');
+  const menu = document.getElementById('wordbank-menu');
+  if (select && trigger && current && menu && typeof menu.showPopover === 'function') {
+    const sync = () => {
+      current.textContent = select.selectedOptions[0]?.textContent?.trim() ?? '';
+      trigger.title = current.textContent;
+      trigger.setAttribute('aria-label', t('a11y.select_word_bank') + ' — ' + current.textContent);
+      for (const option of menu.querySelectorAll<HTMLButtonElement>('[data-bank]')) {
+        option.setAttribute('aria-selected', String(option.dataset.bank === select.value));
+      }
+    };
+    const render = () => {
+      menu.replaceChildren();
+      const groups = new Map<string, HTMLOptionElement[]>();
+      for (const option of select.options) {
+        if (option.disabled || option.hidden) continue;
+        const parent = option.parentElement;
+        const group = parent instanceof HTMLOptGroupElement ? parent.label :
+          ['top200','top1000','es','fr','de','pt','it'].includes(option.value)
+            ? t('options.group_word_languages') : t('options.group_practice');
+        if (!groups.has(group)) groups.set(group, []);
+        groups.get(group)!.push(option);
+      }
+      for (const [label, options] of groups) {
+        const group = document.createElement('div');
+        group.className = 'wordbank-group';
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', label);
+        const heading = document.createElement('div');
+        heading.className = 'wordbank-group-title';
+        heading.textContent = label;
+        group.append(heading);
+        for (const option of options) {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'wordbank-option';
+          item.dataset.bank = option.value;
+          item.setAttribute('role', 'option');
+          item.textContent = option.textContent?.trim() ?? '';
+          item.addEventListener('click', () => {
+            select.value = option.value;
+            menu.hidePopover();
+            sync();
+            trigger.focus({preventScroll: true});
+            select.dispatchEvent(new Event('change', {bubbles: true}));
+          });
+          group.append(item);
+        }
+        menu.append(group);
+      }
+      sync();
+    };
+    const place = () => {
+      const rect = trigger.getBoundingClientRect();
+      const width = Math.min(400, innerWidth - 24);
+      const below = innerHeight - rect.bottom - 12;
+      const above = rect.top - 12;
+      const openAbove = below < 220 && above > below;
+      const height = Math.min(420, Math.max(80, openAbove ? above : below));
+      menu.style.width = width + 'px';
+      menu.style.maxHeight = height + 'px';
+      menu.style.left = Math.min(Math.max(12, rect.left), innerWidth - width - 12) + 'px';
+      menu.style.top = openAbove ? 'auto' : rect.bottom + 8 + 'px';
+      menu.style.bottom = openAbove ? innerHeight - rect.top + 8 + 'px' : 'auto';
+    };
+    trigger.hidden = false;
+    select.hidden = true;
+    select.classList.add('wordbank-native-hidden');
+    const label = document.querySelector<HTMLLabelElement>('label[for="wordbank-select"]');
+    if (label) label.htmlFor = trigger.id;
+    trigger.addEventListener('click', () => {
+      if (menu.matches(':popover-open')) { menu.hidePopover(); return; }
+      render();
+      place();
+      menu.showPopover();
+      const selected = menu.querySelector<HTMLButtonElement>('[aria-selected=true]');
+      selected?.focus({preventScroll: true});
+      selected?.scrollIntoView({block: 'nearest'});
+    });
+    menu.addEventListener('toggle', () => {
+      trigger.setAttribute('aria-expanded', String(menu.matches(':popover-open')));
+    });
+    // Touch devices keep native scrolling. Mouse users can also drag the list
+    // itself, without having to grab the scrollbar.
+    let drag: { pointerId: number; startY: number; scrollTop: number; moved: boolean } | null = null;
+    let suppressClick = false;
+    menu.addEventListener('pointerdown', event => {
+      suppressClick = false;
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      const rect = menu.getBoundingClientRect();
+      if (event.clientX >= rect.left + menu.clientLeft + menu.clientWidth) return;
+      drag = { pointerId: event.pointerId, startY: event.clientY, scrollTop: menu.scrollTop, moved: false };
+    });
+    menu.addEventListener('pointermove', event => {
+      if (!drag || drag.pointerId !== event.pointerId || !(event.buttons & 1)) return;
+      const distance = event.clientY - drag.startY;
+      if (!drag.moved && Math.abs(distance) < 6) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        suppressClick = true;
+        menu.setPointerCapture(event.pointerId);
+        menu.classList.add('wordbank-dragging');
+      }
+      event.preventDefault();
+      menu.scrollTop = drag.scrollTop - distance;
+    });
+    const finishDrag = (event: PointerEvent) => {
+      if (!drag || drag.pointerId !== event.pointerId) return;
+      drag = null;
+      menu.classList.remove('wordbank-dragging');
+    };
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', finishDrag);
+    menu.addEventListener('lostpointercapture', finishDrag);
+    menu.addEventListener('click', event => {
+      if (!suppressClick || event.detail === 0) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+    menu.addEventListener('keydown', event => {
+      event.stopPropagation();
+      const items = Array.from(menu.querySelectorAll<HTMLButtonElement>('[data-bank]'));
+      const index = items.indexOf(document.activeElement as HTMLButtonElement);
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        menu.hidePopover();
+        trigger.focus();
+      } else if (['ArrowDown','ArrowUp','Home','End'].includes(event.key)) {
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 :
+          (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items[next]?.focus();
+      } else if (event.key === 'Tab') {
+        menu.hidePopover();
+        trigger.focus();
+      }
+    });
+    const closeOnLayout = () => {
+      if (menu.matches(':popover-open')) menu.hidePopover();
+    };
+    window.addEventListener('resize', closeOnLayout);
+    window.addEventListener('scroll', event => {
+      if (menu.matches(':popover-open') && !(event.target instanceof Node && menu.contains(event.target))) place();
+    }, true);
+    select.addEventListener('change', sync);
+    window.addEventListener('typing-reset', sync);
+    window.addEventListener('it:wordbank-change', sync);
+    window.addEventListener('instanttyping:i18nready', () => {
+      if (menu.matches(':popover-open')) render();
+      else sync();
+    });
+    sync();
+    requestAnimationFrame(sync);
+  }
+</script>

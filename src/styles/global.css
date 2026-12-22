@@ -1049,7 +1049,7 @@ body:has(#typing-test-container) #sound-control-container,
 #metrics-strip #metric-accuracy { min-width: 6ch; }
 html.dark #metrics-strip #metric-accuracy { color: var(--success); }
 .strict-run #metrics-strip > :has(#metric-wpm) { visibility: hidden; }
-#typing-test-container #typing-caret { background: var(--ink-caret, #007d74) !important; box-shadow: none; }
+#typing-test-container #typing-caret { background: #0072f5 !important; box-shadow: none; }
 #typing-test-container #words-viewport { height: calc(3lh + 20px); }
 #typing-test-section #typing-display { padding-block: clamp(18px, 3svh, 40px) !important; border-radius: 24px; }
 html.dark #typing-test-section #typing-test-container:not([class*="theme-"]) #typing-display {
@@ -1063,7 +1063,23 @@ body:has(#typing-test-container) :is(.header-wrapper,#engine-toolbar,#action-bar
 }
 body.engine-running:not(.studio-zen) #typing-test-container :is(#engine-toolbar,#action-bar,#wordbank-select-container,#tier-select-container,#settings-toggle-btn) { opacity: 1; }
 body.studio-zen :is(.header-wrapper,#engine-toolbar,#action-bar,#cookie-consent-banner,.engine-intro,.studio-intro):not(:focus-within) { opacity: 0 !important; pointer-events: none; }
-body.studio-zen #metrics-strip { opacity: .5; }
+#typing-test-container #typing-caret:is([data-mode="block"],[data-mode="underline"]) { width: 1ch !important; }
+#typing-test-container #typing-caret[data-mode="block"] { background: #0072f566 !important; }
+#typing-test-container #typing-caret[data-mode="underline"] {
+  background: linear-gradient(transparent calc(100% - 3px), #0072f5 0) !important;
+}
+#metrics-strip { font-variant-numeric: tabular-nums; }
+body.studio-zen #metrics-strip { opacity: .84; }
+body.studio-zen #gk-root { opacity: .55; }
+#typing-display .char-missed { text-decoration: underline #c85b72; }
+#typing-display :is(.char-error,.char-extra) { color: #ad304e; }
+html.dark #typing-display :is(.char-error,.char-extra) { color: #ff8ca4; }
+#words-viewport { contain: layout style; }
+@media (prefers-reduced-motion: reduce) {
+  body:has(#typing-test-container) :is(.header-wrapper,#engine-toolbar,#action-bar,#metrics-strip,#gk-root,#moonlit-bg,#starfield,#focus-prompt,footer a) {
+    transition: none !important;
+  }
+}
 @media (max-width: 800px) {
   #engine-toolbar #wordbank-select-container { flex-basis: 100px; }
   #engine-toolbar :is(#time-options,#words-options) { max-width: 33%; }

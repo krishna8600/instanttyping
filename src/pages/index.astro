@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import '../styles/scrollcraft.css';
 import ToolShelf from '../components/ToolShelf.astro';
 import HomeMascot from '../components/HomeMascot.astro';
 import GuidedKeyboard from '../components/GuidedKeyboard.astro';
@@ -91,6 +92,9 @@ const faqs = [
   description="Take a free typing speed test on your phone or computer. Check your words per minute (WPM) and accuracy, then practice missed words. No signup required."
   canonicalPath="/"
 >
+  <script>
+    import '../scripts/scrollcraft';
+  </script>
   <div class="home-experience space-y-4">
     <section id="welcome" class="relative studio-intro">
       <div class="welcome-copy">
@@ -102,6 +106,11 @@ const faqs = [
       </div>
       <GuidedKeyboard preview />
       <HomeMascot />
+      <div class="hero-sounds" role="group" aria-label="Sound" data-i18n-aria-label="settings.sound">
+        {(['nature', 'piano', 'classic_piano'] as const).map((sound) => (
+          <button type="button" data-hero-sound={sound} data-i18n={'options.sound_' + sound} aria-pressed="false">{sound === 'piano' ? 'Kawai Grand' : sound === 'classic_piano' ? 'Piano' : 'Nature'}</button>
+        ))}
+      </div>
       <div class="hero-cta-wrap">
         <div class="hero-cta-row">
           <a class="launch-test glossy-cta" href="/typing-test/">
@@ -117,6 +126,20 @@ const faqs = [
         </p>
       </div>
       <script>
+        import { initSoundThemeFromStorage, setSoundTheme, ensureAudioContext, playKeyStrokeSound, type SoundTheme } from '../utils/audio';
+        const soundButtons = document.querySelectorAll<HTMLButtonElement>('[data-hero-sound]');
+        function syncSound(theme: SoundTheme) {
+          soundButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.heroSound === theme)));
+        }
+        syncSound(initSoundThemeFromStorage());
+        window.addEventListener('pageshow', () => syncSound(initSoundThemeFromStorage()));
+        soundButtons.forEach(button => button.addEventListener('click', () => {
+          const theme = button.dataset.heroSound as SoundTheme;
+          ensureAudioContext();
+          setSoundTheme(theme);
+          syncSound(theme);
+          playKeyStrokeSound('f');
+        }));
         const desktopMotion = matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px) and (prefers-reduced-motion:no-preference)');
         for (const card of document.querySelectorAll<HTMLElement>('.guide-card')) {
           card.onpointermove = event => {
@@ -355,7 +378,7 @@ const faqs = [
         <span data-i18n="index.choose_test_heading">Choose your test</span>
       </h2>
     </div>
-    <nav aria-label="Typing test pages" class="home-test-links grid grid-cols-2 sm:grid-cols-3 gap-3">
+    <nav aria-label="Typing test pages" data-i18n-aria-label="ui.tests" class="home-test-links grid grid-cols-2 sm:grid-cols-3 gap-3">
       <a href="/1-minute-typing-test/" class="flex items-center gap-2 px-4 py-3 rounded-lg shadow-ds-border bg-ds-bg-100 text-sm font-medium text-ds-text-primary hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
         <Icon name="timer" class="w-4 h-4 shrink-0" />
         <span data-i18n="index.choose_1min">1 minute</span>

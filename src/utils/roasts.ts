@@ -1,0 +1,50 @@
+export type Personality = 'off' | 'friendly' | 'savage' | 'mixed';
+
+export function personality(saved: string | null, exam: boolean): Personality {
+  if (saved === 'off' || saved === 'friendly' || saved === 'savage' || saved === 'mixed') return saved;
+  return exam ? 'off' : 'mixed';
+}
+
+type Run = {
+  netWpm: number; incorrectChars: number; accuracy: number;
+  keyMistakes: Record<string, { errors: number }>;
+};
+
+const group = (name: string, count: number) => Array.from({length: count}, (_, i) => name + (i + 1));
+const friendly = group('kind', 5);
+const savage = [...group('dash', 8), ...group('savage', 8)];
+const mixed = [...savage, ...group('family', 6), ...group('dating', 6)];
+
+export function chooseRoast(mode: Personality, run: Run, record: boolean, restarts: number,
+  hour: number, recent: string[], random = Math.random) {
+  if (mode === 'off') return null;
+  const { netWpm: wpm, incorrectChars: errors, accuracy } = run;
+  const key = Object.entries(run.keyMistakes ?? {})
+    .filter(([char, stat]) => /^\S$/u.test(char) && stat.errors >= 3)
+    .sort((a,b) => b[1].errors - a[1].errors)[0]?.[0].toUpperCase() ?? '';
+  const triggers = [
+    restarts >= 3 && 'restarts',
+    record && 'record',
+    accuracy === 100 && !errors && 'perfect',
+    accuracy === 99 && 'almost',
+    wpm >= 120 && 'fast',
+    wpm < 45 && errors >= 10 && 'slow',
+    key && 'key',
+    hour >= 0 && hour < 4 && 'night',
+  ].filter((id): id is string => !!id);
+  const base = mode === 'friendly' ? friendly : mode === 'mixed' ? mixed : savage;
+  // Reserve jokes that mention a specific achievement for runs that earned it.
+  const pool = base.filter(id => {
+    if (id === 'dating6') return accuracy === 100 && !errors;
+    if (id === 'family4') return record;
+    if (id === 'savage7' || id === 'dating3') return accuracy < 95;
+    if (id === 'savage8') return errors > 0;
+    if (id === 'dash2') return wpm < 45;
+    return true;
+  });
+  const special = mode !== 'friendly' && triggers.find(id => !recent.includes(id));
+  const fresh = pool.filter(id => !recent.includes(id));
+  const id = special || fresh[Math.floor(random() * fresh.length)] ||
+    recent.find(old => pool.includes(old))!;
+  return { id, params: { wpm, errors, key }, history: [...recent.filter(old => old !== id), id].slice(-8) };
+}

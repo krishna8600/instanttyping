@@ -505,12 +505,16 @@ const { preview = false } = Astro.props;
     }
     const parts: string[] = [];
     if (hint.layoutKey) parts.push(hint.layoutKey);
+    const platformLabel = (key: string, fallback: string) => {
+      const label = t(key);
+      return label === key ? fallback : label;
+    };
     if (isTouchDevice) {
-      parts.push(`${t('guide.hint_mobile') || 'Mobile'}: ${hint.mobile}`);
+      parts.push(`${platformLabel('guide.hint_mobile', 'Mobile')}: ${hint.mobile}`);
     } else if (isMac) {
-      parts.push(`${t('guide.hint_mac') || 'Mac'}: ${hint.mac}`);
+      parts.push(`${platformLabel('guide.hint_mac', 'Mac')}: ${hint.mac}`);
     } else {
-      parts.push(`${t('guide.hint_win') || 'Win'}: ${hint.win}`);
+      parts.push(`${platformLabel('guide.hint_win', 'Win')}: ${hint.win}`);
     }
     accentHint.textContent = parts.join(' · ');
     accentHint.hidden = false;
@@ -591,24 +595,42 @@ const { preview = false } = Astro.props;
     // Instruction line: "Right index → J" (+ accent hint chip when non-ASCII and Ignore Accents is Off)
     if (handLabel && keyLabel && instruction) {
       if (arrowLabel) arrowLabel.hidden = false;
-      handLabel.textContent = t('guide.' + res.finger);
-      keyLabel.textContent  = effectiveChar === ' ' ? t('guide.space') : effectiveChar.toUpperCase();
+      const fingerKey = 'guide.' + res.finger;
+      const fingerName = t(fingerKey);
+      handLabel.textContent = fingerName === fingerKey ? '' : fingerName;
+      if (arrowLabel) arrowLabel.hidden = !handLabel.textContent;
+      const spaceLabel = t('guide.space');
+      keyLabel.textContent  = effectiveChar === ' ' ? (spaceLabel === 'guide.space' ? '␣' : spaceLabel) : effectiveChar.toUpperCase();
       if (!ignoreAccents) showAccentHint(char);
       instruction.style.opacity = '1';
     }
   }
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let lastRipple = -Infinity;
+  const previewGlow = new WeakMap<Element, Animation>();
   function playPreviewKey(key: HTMLElement, code: string) {
     playKeyStrokeSound(code, code === 'Space');
+    window.dispatchEvent(new Event('it:hero-key'));
     if (reducedMotion.matches) return;
+    if (!document.getElementById('welcome')) return;
+    const now = performance.now();
+    if (now - lastRipple >= 120) {
+      const box = key.getBoundingClientRect();
+      window.dispatchEvent(new CustomEvent('it:water-ripple', {
+        detail: { x: (box.left + box.width / 2) / window.innerWidth }
+      }));
+      lastRipple = now;
+    }
     // A short pulse crosses the nearest caps without moving their legends.
     for (const neighbor of [key.previousElementSibling, key.nextElementSibling]) {
-      neighbor?.animate([
+      if (!neighbor) continue;
+      previewGlow.get(neighbor)?.cancel();
+      previewGlow.set(neighbor, neighbor.animate([
         {filter:'brightness(1)'},
         {filter:'brightness(1.16) drop-shadow(0 0 5px #58ffdf)'},
         {filter:'brightness(1)'}
-      ], {duration:320, easing:'ease-out'});
+      ], {duration:320, easing:'ease-out'}));
     }
   }
 
@@ -753,6 +775,10 @@ const { preview = false } = Astro.props;
     const wb = (e as CustomEvent<{ wordbank?: string }>).detail?.wordbank;
     applyLayout(wb);
     applyToggleUI();
+  });
+
+  window.addEventListener('instanttyping:i18nready', () => {
+    if (lastTargetChar) highlightNext(lastTargetChar);
   });
 
   window.addEventListener('it:typing-options-change', (e: Event) => {

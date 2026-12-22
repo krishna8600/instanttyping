@@ -89,7 +89,7 @@ import { LANGUAGES } from "../i18n";
 <style>
   .lang-switcher-container {
     position: relative;
-    display: inline-block;
+    display: inline-flex;
     flex-shrink: 0;
   }
 
@@ -274,7 +274,10 @@ import { LANGUAGES } from "../i18n";
 
   @media (max-width: 900px) {
     .lang-switcher-btn {
-      padding: 0 10px;
+      padding: 0;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
       gap: 0;
     }
     .lang-switcher-current-label,

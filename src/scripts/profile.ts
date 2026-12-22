@@ -92,31 +92,65 @@ export function getDaysDifference(dateStr1: string, dateStr2: string): number {
   return Math.round((dt2 - dt1) / (1000 * 60 * 60 * 24));
 }
 
+export interface CraftRankDef {
+  id: string;
+  minLevel: number;
+  name: string;
+  i18nKey: string;
+}
+
+export const CRAFT_RANKS: CraftRankDef[] = [
+  { id: 'novice', minLevel: 1, name: 'Novice', i18nKey: 'rank.novice' },
+  { id: 'apprentice', minLevel: 2, name: 'Apprentice', i18nKey: 'rank.apprentice' },
+  { id: 'tactile', minLevel: 3, name: 'Tactile', i18nKey: 'rank.tactile' },
+  { id: 'flow', minLevel: 4, name: 'Flow', i18nKey: 'rank.flow' },
+  { id: 'precision', minLevel: 5, name: 'Precision', i18nKey: 'rank.precision' },
+  { id: 'virtuoso', minLevel: 6, name: 'Virtuoso', i18nKey: 'rank.virtuoso' },
+  { id: 'maestro', minLevel: 7, name: 'Maestro', i18nKey: 'rank.maestro' },
+  { id: 'legend', minLevel: 8, name: 'Legend', i18nKey: 'rank.legend' },
+];
+
+export function getCraftRankForLevel(level: number): CraftRankDef {
+  const safeLevel = Math.max(1, Math.floor(Number(level) || 1));
+  let matched = CRAFT_RANKS[0];
+  for (const rank of CRAFT_RANKS) {
+    if (safeLevel >= rank.minLevel) {
+      matched = rank;
+    }
+  }
+  return matched;
+}
+
 /**
  * Level curve (Monkeytype-style sqrt): level = floor(sqrt(totalXp / 100)) + 1
  */
 export function getLevelForXp(totalXp: number): number {
-  return Math.floor(Math.sqrt(Math.max(0, totalXp) / 100)) + 1;
+  const safeXp = Math.max(0, Number(totalXp) || 0);
+  return Math.floor(Math.sqrt(safeXp / 100)) + 1;
 }
 
 export function getXpProgressForLevel(totalXp: number): {
   level: number;
+  rank: CraftRankDef;
   currentLevelThreshold: number;
   nextLevelThreshold: number;
   currentLevelXp: number;
   xpNeededForNext: number;
   progressPercent: number;
 } {
-  const level = getLevelForXp(totalXp);
+  const safeXp = Math.max(0, Number(totalXp) || 0);
+  const level = getLevelForXp(safeXp);
+  const rank = getCraftRankForLevel(level);
   const currentLevelThreshold = Math.pow(level - 1, 2) * 100;
   const nextLevelThreshold = Math.pow(level, 2) * 100;
-  const currentLevelXp = Math.max(0, totalXp - currentLevelThreshold);
+  const currentLevelXp = Math.max(0, safeXp - currentLevelThreshold);
   const span = nextLevelThreshold - currentLevelThreshold;
-  const xpNeededForNext = Math.max(0, nextLevelThreshold - totalXp);
+  const xpNeededForNext = Math.max(0, nextLevelThreshold - safeXp);
   const progressPercent = span > 0 ? Math.min(100, Math.max(0, (currentLevelXp / span) * 100)) : 0;
 
   return {
     level,
+    rank,
     currentLevelThreshold,
     nextLevelThreshold,
     currentLevelXp,

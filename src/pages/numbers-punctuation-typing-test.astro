@@ -22,11 +22,13 @@ const faqs = [
   },
   {
     question: "Which fingers handle brackets, braces, and math symbols?",
-    answer: "Your right pinky controls hyphen (-), equal (=), brackets ([ ]), braces ({ }), semicolon, quotes, and forward slash. Your index fingers handle reaching for 6, 7, caret (^), and ampersand (&)."
+    answer: "Your right pinky controls hyphen (-), equal (=), brackets ([ ]), braces ({ }), semicolon, quotes, and forward slash. Your index fingers handle reaching for 6, 7, caret (^), and ampersand (&).",
+    questionKey: "faq.numbers.q4", answerKey: "faq.numbers.a4"
   },
   {
     question: "How can programmers build speed with code syntax?",
-    answer: "Practice symbol pairs like () [] {} and operators like => and != in rapid succession. Keep your hands anchored on the home row and return your fingers immediately to home position after reaching for symbols."
+    answer: "Practice symbol pairs like () [] {} and operators like => and != in rapid succession. Keep your hands anchored on the home row and return your fingers immediately to home position after reaching for symbols.",
+    questionKey: "faq.numbers.q5", answerKey: "faq.numbers.a5"
   }
 ];
 ---
@@ -86,7 +88,7 @@ const faqs = [
  </section>
 
   <!-- Related Tests & Calculations Links -->
-  <nav aria-label="Related typing tests" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+  <nav aria-label="Related typing tests" data-i18n-aria-label="ui.tests" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
     <a href="/wpm-calculator/" class="flex items-center gap-2 px-4 py-3 rounded-lg shadow-ds-border bg-ds-bg-100 text-sm font-medium text-ds-text-primary hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
       <Icon name="analytics" class="w-4 h-4 shrink-0" />
       <span data-i18n="page_numbers.link_calc">WPM Calculator</span>

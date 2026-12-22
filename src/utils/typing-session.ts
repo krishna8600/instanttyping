@@ -82,3 +82,36 @@ export function targetedDrill(words: string[], corpus: string[], targets: string
   }
   return [...drill].slice(0, 30);
 }
+
+// Count final output separately from attempts. A timed run may stop mid-word.
+export function characterBreakdown(words: string[], inputs: string[], index: number, current: string, fold = false) {
+  const result = { correct: 0, incorrect: 0, extra: 0, missed: 0 };
+  for (let i = 0; i <= index && i < words.length; i++) {
+    const typed = Array.from(i === index ? current : inputs[i] ?? '');
+    const target = Array.from(words[i]);
+    typed.forEach((char, j) => {
+      if (j >= target.length) result.extra++;
+      else if (charsMatch(char, target[j], fold)) result.correct++;
+      else result.incorrect++;
+    });
+    if (i < index) {
+      result.missed += Math.max(0, target.length - typed.length);
+      if (typed.length >= target.length) result.correct++; // Accepted separator
+    }
+  }
+  return result;
+}
+
+export function keyPractice(words: string[], corpus: string[], keys: string[]) {
+  const matches = targetedDrill(words, corpus, keys);
+  if (matches.length >= 8) return matches;
+  const pairs = new Set<string>();
+  for (const word of matches) {
+    const chars = Array.from(word);
+    chars.slice(1).forEach((ch, i) => {
+      const pair = chars[i] + ch;
+      if (keys.some(key => pair.toLowerCase().includes(key.toLowerCase()))) pairs.add(pair);
+    });
+  }
+  return [...new Set([...matches, ...pairs, ...keys.filter(k => /^[^\s]+$/u.test(k))])];
+}

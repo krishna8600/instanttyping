@@ -1,0 +1,10 @@
+Piano recordings from Versilian Community Sample Library (CC0)
+https://github.com/sgossner/VCSL
+Grand Piano, Kawai/Sustains/GPiano_sus_{C4,C5}_v2_rr1_Player.wav
+
+Field recordings from Blanket
+https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md
+Birds by kvgarlic, edited by Porrumentzio (CC0)
+Stream by gluckose (CC0)
+
+Edited for Instant Typing with trimming, filtering, fades and mono MP3 encoding.

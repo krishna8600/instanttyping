@@ -2,18 +2,19 @@
 let audioCtx: AudioContext | null = null;
 let masterGainNode: GainNode | null = null;
 
-let soundEnabled = true;
+let soundEnabled = false;
 let currentVolume = 70; // 0-100 scale
 let preMuteVolume = 70; // Remembers volume level before mute
 
 // Defines the available sound themes for the application
-export type SoundTheme = 'mechanical' | 'click' | 'piano' | 'guitar' | 'nature';
+export type SoundTheme = 'thock' | 'tactile' | 'piano' | 'classic_piano' | 'nature';
 
 // Module-level variable to store the currently active sound theme
-let currentTheme: SoundTheme = 'mechanical';
+let currentTheme: SoundTheme = 'nature';
 
 // Apply gain value to masterGainNode using perceptual curve (v / 100)^2
 function applyMasterVolume(): void {
+  if (!soundEnabled) stopVoices();
   if (!masterGainNode || !audioCtx) return;
   const effectiveVol = soundEnabled ? currentVolume : 0;
   // Perceptual curve: gain = (v / 100)^2 to prevent clipping and distortion
@@ -133,7 +134,11 @@ export function getSoundTheme(): SoundTheme {
 
 // Sets a new sound theme and saves the preference to localStorage
 export function setSoundTheme(theme: SoundTheme): void {
+  if (currentTheme !== theme) stopVoices();
   currentTheme = theme;
+  // Selecting a sound explicitly previews it from either page.
+  if (!isAudioEnabled()) toggleAudio();
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('instanttyping:audioupdate'));
   if (typeof window !== 'undefined') {
     try {
       localStorage.setItem('ptt_sound_theme', theme);
@@ -147,12 +152,8 @@ export function setSoundTheme(theme: SoundTheme): void {
 export function initSoundThemeFromStorage(): SoundTheme {
   if (typeof window !== 'undefined') {
     try {
-      const saved = localStorage.getItem('ptt_sound_theme') as SoundTheme;
-      if ((saved as any) === 'default') {
-        currentTheme = 'click';
-      } else if (saved === 'mechanical' || saved === 'click' || saved === 'piano' || saved === 'guitar' || saved === 'nature') {
-        currentTheme = saved;
-      }
+      const saved = localStorage.getItem('ptt_sound_theme');
+      currentTheme = saved === 'thock' || saved === 'tactile' ? saved : saved === 'classic_piano' ? 'classic_piano' : saved === 'piano' || saved === 'steinway' ? 'piano' : 'nature';
     } catch {
       // ignore
     }
@@ -180,7 +181,7 @@ export function ensureAudioContext(): AudioContext | null {
 // Ensure audio context is unlocked globally on the first user interaction
 if (typeof window !== 'undefined') {
   const unlockAudio = () => {
-    if (!ensureAudioContext()) return;
+    if (!isAudioEnabled() || !ensureAudioContext()) return;
 
     window.removeEventListener('click', unlockAudio);
     window.removeEventListener('keydown', unlockAudio);
@@ -191,35 +192,25 @@ if (typeof window !== 'undefined') {
 
 // A pentatonic range keeps overlapping notes consonant even during fast runs.
 const notes = [196, 220, 261.63, 293.66, 329.63, 392, 440, 523.25];
-type Voice = Exclude<SoundTheme, 'mechanical'>;
+// A flowing, original piano phrase built around C major, A minor, F and G.
+const pianoMelody = [0, 4, 7, 11, 12, 7, 4, 2, 0, 4, 9, 12, 16, 12, 9, 7,
+  5, 9, 12, 16, 17, 12, 9, 7, 2, 7, 11, 14, 12, 11, 7, 4];
+let melodyPosition = 0;
+let melodyTime = -Infinity;
 
-// Karplus–Strong string. Reuse the short rendered notes across keystrokes.
-const strings = new Map<number, AudioBuffer>();
-function pluck(ctx: AudioContext, hz: number): AudioBuffer {
-  const cached = strings.get(hz);
-  if (cached) return cached;
-  const period = Math.round(ctx.sampleRate / hz + .5);
-  const buffer = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-  const samples = buffer.getChannelData(0);
-  const pick = .19;
-  for (let i = 0; i < period; i++) {
-    const phase = i / period;
-    const displacement = phase < pick ? phase / pick : (1 - phase) / (1 - pick);
-    samples[i] = displacement - .5 + .13 * (Math.random() - .5);
-  }
-  const loss = Math.exp(-4.6 / hz);
-  for (let i = period; i < samples.length; i++) {
-    samples[i] = loss * .5 * (samples[i-period] + samples[i-period+1]);
-  }
-  strings.set(hz, buffer);
-  return buffer;
-}
-
-function playVoice(ctx: AudioContext, theme: Voice, key: string, space: boolean, error: boolean) {
+function playVoice(ctx: AudioContext, theme: SoundTheme, key: string, space: boolean, error: boolean) {
   const output = getMasterGainNode();
   if (!output) return;
   const now = ctx.currentTime;
-  const pitch = notes[space ? 0 : (key.toLowerCase().charCodeAt(0) || 0) % notes.length] * (error ? .5 : 1);
+  let pitch = notes[space ? 0 : (key.toLowerCase().charCodeAt(0) || 0) % notes.length];
+  if (theme !== 'nature') {
+    if (now - melodyTime > 3) melodyPosition = 0;
+    melodyTime = now;
+    const note = pianoMelody[melodyPosition % pianoMelody.length];
+    if (!error) melodyPosition++;
+    pitch = 261.63 * 2 ** ((note - (space ? 12 : 0)) / 12);
+  }
+  if (error) pitch *= .5;
   const level = error ? .45 : 1;
   function partial(hz: number, volume: number, length: number, attack: number, endHz = hz) {
     const tone = ctx.createOscillator();
@@ -233,34 +224,131 @@ function playVoice(ctx: AudioContext, theme: Voice, key: string, space: boolean,
     tone.start(now);
     tone.stop(now + length);
   }
-  if (theme === 'click') {
-    partial(space ? 690 : 1140, .16, .046, .0008, 395);
-    partial(3160, .052, .018, .0005, 1700);
-  } else if (theme === 'nature') {
+  if (theme === 'nature') {
     // Small rising drop with a softer, longer reflection.
-    partial(pitch * 1.6, .115, .23, .008, pitch * 2.65);
-    partial(pitch * 3.2, .028, .31, .018, pitch * 5.3);
-  } else if (theme === 'guitar') {
-    const string = ctx.createBufferSource();
-    string.buffer = pluck(ctx, pitch * .75);
-    const body = ctx.createBiquadFilter();
-    body.type = 'lowpass';
-    body.frequency.value = 3400;
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0, now);
-    gain.gain.linearRampToValueAtTime(.36 * level, now + .002);
-    gain.gain.exponentialRampToValueAtTime(.001, now + .95);
-    string.connect(body).connect(gain).connect(output);
-    string.start(now);
-    partial(1750, .03, .039, .001, 410);
+    partial(pitch * 1.6, .035, .23, .008, pitch * 2.65);
+    partial(pitch * 3.2, .008, .31, .018, pitch * 5.3);
   } else {
     // Paired strings with a slight beat and stretched upper partials.
-    partial(pitch, .096, 1.26, .006);
-    partial(pitch * 1.003, .062, 1.08, .008);
-    partial(pitch * 2.002, .041, .67, .004);
-    partial(pitch * 3.009, .018, .44, .003);
-    partial(pitch * 4.018, .01, .21, .002);
+    partial(pitch, .086, .94, .008);
+    partial(pitch * 1.003, .045, .82, .009);
+    partial(pitch * 2.002, .033, .49, .004);
+    partial(pitch * 3.009, .014, .28, .003);
+    partial(pitch * 4.018, .009, .17, .002);
   }
+}
+
+// Only fetch recordings on first use. A new selection invalidates pending starts.
+const samples = new Map<string, Promise<AudioBuffer>>();
+const playing = new Set<AudioBufferSourceNode>();
+let generation = 0;
+let phraseIndex = 0;
+let lastNote = -Infinity;
+let ambience: GainNode | undefined;
+let quietTimer = 0;
+let loadingAmbience = false;
+
+function stopVoices() {
+  generation++;
+  window.clearTimeout(quietTimer);
+  for (const source of playing) source.stop();
+  playing.clear();
+  ambience = undefined;
+  loadingAmbience = false;
+  phraseIndex = 0;
+  melodyPosition = 0;
+  melodyTime = -Infinity;
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', stopVoices);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopVoices();
+  });
+}
+
+function sample(ctx: AudioContext, name: string) {
+  const cached = samples.get(name);
+  if (cached) return cached;
+  const request = fetch('/sounds/studio/' + name + '.mp3')
+    .then(response => {
+      if (!response.ok) throw new Error(name);
+      return response.arrayBuffer();
+    })
+    .then(bytes => ctx.decodeAudioData(bytes))
+    .catch(error => {
+      samples.delete(name);
+      throw error;
+    });
+  samples.set(name, request);
+  return request;
+}
+
+function sourceFor(ctx: AudioContext, buffer: AudioBuffer) {
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  playing.add(source);
+  source.onended = () => playing.delete(source);
+  return source;
+}
+
+// Broken chords in C major. The typist supplies the tempo.
+const phrase = [0, 4, 7, 12, 16, 12, 7, 4, -3, 0, 4, 9, 12, 9, 4, 0,
+  -7, 0, 5, 9, 12, 9, 5, 0, -5, 2, 7, 11, 14, 11, 7, 2];
+
+async function piano(ctx: AudioContext, error: boolean) {
+  const token = generation;
+  const instrument = 'kawai';
+  const time = ctx.currentTime;
+  if (time - lastNote > 4) phraseIndex = 0;
+  lastNote = time;
+  const note = phrase[phraseIndex++ % phrase.length];
+  const high = note >= 7;
+  const buffer = await sample(ctx, instrument + (high ? 'C5' : 'C4'));
+  if (token !== generation || time < lastNote - .15) return;
+  const output = getMasterGainNode();
+  if (!output) return;
+  const source = sourceFor(ctx, buffer);
+  source.playbackRate.value = 2 ** ((note - (high ? 12 : 0)) / 12);
+  const gain = ctx.createGain();
+  const trim = high ? 6 : 3.3;
+  const now = ctx.currentTime;
+  gain.gain.setValueAtTime(trim * (error ? .35 : 1), now);
+  gain.gain.exponentialRampToValueAtTime(.0001, now + 1.45);
+  source.connect(gain).connect(output);
+  source.start();
+  source.stop(now + 1.5);
+}
+
+async function nature(ctx: AudioContext) {
+  if (loadingAmbience) return;
+  if (!ambience) {
+    const token = generation;
+    loadingAmbience = true;
+    const names = ['stream', 'birds'];
+    const buffers = await Promise.all(names.map(name => sample(ctx, name)));
+    if (token !== generation) return;
+    loadingAmbience = false;
+    const output = getMasterGainNode();
+    if (!output) return;
+    ambience = ctx.createGain();
+    ambience.gain.value = 0;
+    ambience.connect(output);
+    buffers.forEach((buffer, i) => {
+      const source = sourceFor(ctx, buffer);
+      source.loop = true;
+      const level = ctx.createGain();
+      level.gain.value = i === 0 ? 2.4 : .48;
+      source.connect(level).connect(ambience!);
+      source.start();
+    });
+  }
+  const now = ctx.currentTime;
+  ambience.gain.cancelScheduledValues(now);
+  ambience.gain.setTargetAtTime(1, now, .09);
+  ambience.gain.setTargetAtTime(0, now + 3.5, .55);
+  window.clearTimeout(quietTimer);
+  quietTimer = window.setTimeout(stopVoices, 6500);
 }
 
 export function playKeyStrokeSound(key: string, isSpace = false, isError = false): void {
@@ -268,98 +356,44 @@ export function playKeyStrokeSound(key: string, isSpace = false, isError = false
   try {
     const ctx = ensureAudioContext();
     if (!ctx) return;
-    if (currentTheme === 'mechanical') {
-      void playMechanicalKey(key, isError).catch(() => {});
-    } else playVoice(ctx, currentTheme, key, isSpace, isError);
+    if (currentTheme === 'thock' || currentTheme === 'tactile') {
+      const output = getMasterGainNode();
+      if (!output) return;
+      const now = ctx.currentTime;
+      const crisp = currentTheme === 'tactile';
+      const pitch = (0.97 + Math.random() * 0.06) * (isSpace ? 0.82 : 1);
+      // Short attack followed by a lower, damped keycap resonance.
+      for (const attack of [true, false]) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const frequency = isError ? (attack ? 270 : 116)
+          : attack ? (crisp ? 2600 : 1050) : (crisp ? 580 : 290);
+        const duration = attack ? 0.012 : crisp ? 0.042 : 0.07;
+        osc.type = attack ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(frequency * pitch, now);
+        osc.frequency.exponentialRampToValueAtTime(frequency * pitch * 0.48, now + duration);
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(attack ? 0.08 : 0.19, now + 0.001);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain).connect(output);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+    } else if (currentTheme === 'piano') {
+      const token = generation;
+      void piano(ctx, isError).catch(() => {
+        if (token === generation) playVoice(ctx, 'piano', key, isSpace, isError);
+      });
+    } else if (currentTheme === 'classic_piano') {
+      playVoice(ctx, 'classic_piano', key, isSpace, isError);
+    } else {
+      const token = generation;
+      void nature(ctx).catch(() => {
+        if (token === generation) loadingAmbience = false;
+      });
+      playVoice(ctx, 'nature', key, isSpace, isError);
+    }
   } catch {
     // A blocked audio device must never interrupt input.
-  }
-}
-
-const mechAudioCache: Record<string, AudioBuffer> = {};
-const pendingFetches: Record<string, Promise<AudioBuffer | null>> = {};
-
-async function getMechBuffer(ctx: AudioContext, key: string): Promise<AudioBuffer | null> {
-  let fileName = "a"; // Default fallback
-  const normalizedKey = key.toLowerCase();
-  
-  if (normalizedKey.match(/^[a-z]$/)) {
-    fileName = normalizedKey;
-  } else if (normalizedKey === "backspace") {
-    fileName = "backspace";
-  } else if (normalizedKey === " " || normalizedKey === "space") {
-    fileName = "space";
-  } else if (normalizedKey === "enter") {
-    fileName = "enter";
-  } else if (normalizedKey === "tab") {
-    fileName = "tab";
-  } else if (normalizedKey === "capslock") {
-    fileName = "caps lock";
-  } else if (normalizedKey === "shift") {
-    fileName = "shift";
-  } else if (normalizedKey === "[" || normalizedKey === "]") {
-    fileName = normalizedKey;
-  } else {
-    // For punctuation or symbols we don't have, fallback to a random letter
-    const letters = "abcdefghijklmnopqrstuvwxyz";
-    fileName = letters[Math.floor(Math.random() * letters.length)];
-  }
-
-  if (mechAudioCache[fileName]) {
-    return mechAudioCache[fileName];
-  }
-
-  if (!pendingFetches[fileName]) {
-    pendingFetches[fileName] = window.fetch(`/sounds/nk-cream/${fileName}.wav`)
-      .then(res => {
-        if (!res.ok) throw new Error("Not found");
-        return res.arrayBuffer();
-      })
-      .then(buffer => ctx.decodeAudioData(buffer))
-      .then(audioBuffer => {
-        mechAudioCache[fileName] = audioBuffer;
-        return audioBuffer;
-      })
-      .catch(e => {
-        console.error("Failed to load mechanical sound", e);
-        return null;
-      });
-  }
-
-  return pendingFetches[fileName];
-}
-
-async function playMechanicalKey(key: string, isError: boolean) {
-  if (typeof window === 'undefined') return;
-  const ctx = ensureAudioContext();
-  if (!ctx) return;
-  
-  const masterDest = getMasterGainNode() || ctx.destination;
-  const now = ctx.currentTime;
-  
-  const buffer = await getMechBuffer(ctx, key);
-  
-  if (buffer) {
-    const source = ctx.createBufferSource();
-    source.buffer = buffer;
-    
-    // Create a local gain node to handle error muting/pitching
-    const localGain = ctx.createGain();
-    localGain.gain.value = isError ? 0.6 : 1.0;
-    
-    if (isError) {
-      // Add a slight pitch down for errors
-      source.playbackRate.value = 0.85;
-    } else {
-      // Subtle pitch variation for realism
-      source.playbackRate.value = 0.98 + Math.random() * 0.04;
-    }
-    
-    source.connect(localGain);
-    localGain.connect(masterDest);
-    source.start(now);
-  } else {
-    // Fallback to synthesized click if buffer fails to load
-    playVoice(ctx, "click", key, key === " " || key === "Space", isError);
   }
 }

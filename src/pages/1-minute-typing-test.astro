@@ -12,11 +12,13 @@ const faqs = [
   },
   {
     question: "How many words should I be able to type in 1 minute?",
-    answer: "The average typist types around 38 to 42 words per minute in a 60-second test. Scores between 55 and 70 WPM are typical for experienced office workers, while 80+ WPM places you in the top 5% of typists."
+    answer: "The average typist types around 38 to 42 words per minute in a 60-second test. Scores between 55 and 70 WPM are typical for experienced office workers, while 80+ WPM places you in the top 5% of typists.",
+    questionKey: "faq.1.q4", answerKey: "faq.1.a4"
   },
   {
     question: "Can I instantly restart a 1-minute test if I make a typo?",
-    answer: "Yes. Simply press the Tab key on your keyboard at any moment (or click the restart button) to instantly reset the timer and start a fresh 60-second session."
+    answer: "Yes. Simply press the Tab key on your keyboard at any moment (or click the restart button) to instantly reset the timer and start a fresh 60-second session.",
+    questionKey: "faq.1.q5", answerKey: "faq.1.a5"
   },
   {
     question: "How can I quickly increase my 1-minute WPM score?",
@@ -78,7 +80,7 @@ const faqs = [
  </section>
 
   <!-- Extended Tests & Measurement Navigation -->
-  <nav aria-label="Extended typing tests" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+  <nav aria-label="Extended typing tests" data-i18n-aria-label="ui.tests" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
     <a href="/3-minute-typing-test/" class="flex items-center gap-2 px-4 py-3 rounded-lg shadow-ds-border bg-ds-bg-100 text-sm font-medium text-ds-text-primary hover:border-[#0072F5] hover:text-[#0072F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0072F5]">
       <Icon name="timer" class="w-4 h-4 shrink-0" />
       <span data-i18n="page_1min.link_3min">3-Minute Stamina Test</span>

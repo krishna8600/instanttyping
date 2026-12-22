@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 // src/scripts/dock.ts
 // Vanilla macOS-style magnification dock. Zero dependencies.
 // Monochrome, frosted, respects prefers-reduced-motion.
@@ -119,7 +120,8 @@ export function createDock(container: HTMLElement, items: DockItem[]): () => voi
   const bar = document.createElement('div');
   bar.className = 'it-dock';
   bar.setAttribute('role', 'toolbar');
-  bar.setAttribute('aria-label', 'Result actions');
+  bar.dataset.i18nAriaLabel = 'ui.actions';
+  bar.setAttribute('aria-label', t('ui.actions'));
 
   const iconEls: HTMLElement[] = items.map((item) => {
     let b: HTMLElement;

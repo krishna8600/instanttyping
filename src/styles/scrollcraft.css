@@ -1,0 +1,20 @@
+@keyframes water-settle {
+  from { transform: scale(1.025); }
+  to { transform: scale(1); }
+}
+
+@media (min-width: 960px) and (min-height: 620px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    body:has(.home-experience) {
+      timeline-scope: --welcome;
+    }
+    #welcome { view-timeline-name: --welcome; }
+    body:has(.home-experience) #moonlit-bg {
+      animation-name: water-settle;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --welcome;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+  }
+}

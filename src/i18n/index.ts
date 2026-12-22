@@ -125,12 +125,21 @@ export function updateDOM(lang: SupportedLanguage = getLanguage()) {
 
   if (!DICTIONARIES[lang]) {
     loadLanguage(lang).then(() => {
-      updateDOM(lang);
+      if (lang !== getLanguage()) return;
+      if (DICTIONARIES[lang]) updateDOM(lang);
+      else document.documentElement.classList.remove("i18n-loading");
     });
     return;
   }
 
   document.documentElement.classList.remove("i18n-loading");
+
+  const pageTitle = document.querySelector<HTMLTitleElement>("title[data-title-key]");
+  if (pageTitle?.dataset.titleKey) {
+    document.title = lang === DEFAULT_LANGUAGE
+      ? pageTitle.dataset.original || pageTitle.text
+      : t(pageTitle.dataset.titleKey, lang) + " | Instant Typing";
+  }
 
   const elements = document.querySelectorAll<HTMLElement>("[data-i18n]");
   elements.forEach((el) => {
@@ -211,6 +220,7 @@ export function updateDOM(lang: SupportedLanguage = getLanguage()) {
       check.classList.add("opacity-0");
     }
   });
+  window.dispatchEvent(new CustomEvent("instanttyping:i18nready", { detail: { language: lang } }));
 }
 
 export async function setLanguage(lang: SupportedLanguage): Promise<void> {
@@ -221,6 +231,7 @@ export async function setLanguage(lang: SupportedLanguage): Promise<void> {
   } catch {}
 
   await loadLanguage(lang);
+  if (lang !== getLanguage()) return;
   updateDOM(lang);
 
   if (typeof window !== "undefined") {
@@ -235,11 +246,11 @@ export async function initI18n(): Promise<void> {
 
   const initialLang = getLanguage();
   await loadLanguage(initialLang);
-  updateDOM(initialLang);
+  if (initialLang === getLanguage()) updateDOM(initialLang);
 
   document.addEventListener("astro:page-load", async () => {
     const lang = getLanguage();
     await loadLanguage(lang);
-    updateDOM(lang);
+    if (lang === getLanguage()) updateDOM(lang);
   });
 }
