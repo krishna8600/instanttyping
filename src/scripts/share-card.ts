@@ -5,7 +5,7 @@ import { t } from "../i18n";
 export interface ShareData {
   wpm: number;
   accuracy: number;
-  consistency: number;
+  consistency: number | null;
   date: string;
   rank?: string;
   quoteAttribution?: string;
@@ -23,7 +23,7 @@ const BRAND = {
 };
 
 export function generateShareText(data: ShareData): string {
-  let text = `⚡ ${data.wpm} WPM · 🎯 ${data.accuracy}% ${t("results.accuracy")} · 📊 ${data.consistency}% ${t("results.consistency")}\n${t("ui.tested", { date: data.date })}`;
+  let text = `⚡ ${data.wpm} WPM · 🎯 ${data.accuracy}% ${t("results.accuracy")} · 📊 ${data.consistency == null ? "—" : data.consistency + "%"} ${t("results.consistency")}\n${t("ui.tested", { date: data.date })}`;
   if (data.quoteAttribution) {
     text += `\n${t("ui.quote")}: ${data.quoteAttribution}`;
   }
@@ -100,7 +100,7 @@ export async function generateShareImage(data: ShareData): Promise<Blob> {
   // Column 2: Consistency
   ctx.fillStyle = BRAND.text;
   ctx.font = `700 46px ${BRAND.font}`;
-  ctx.fillText(`${data.consistency}%`, 600, colY);
+  ctx.fillText(data.consistency == null ? "—" : data.consistency + "%", 600, colY);
   ctx.fillStyle = BRAND.subtle;
   ctx.font = `600 18px ${BRAND.font}`;
   ctx.fillText(t("cert.consistency"), 600, subY);

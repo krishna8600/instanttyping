@@ -138,13 +138,13 @@ export function setSoundTheme(theme: SoundTheme): void {
   currentTheme = theme;
   // Selecting a sound explicitly previews it from either page.
   if (!isAudioEnabled()) toggleAudio();
-  if (typeof window !== 'undefined') window.dispatchEvent(new Event('instanttyping:audioupdate'));
   if (typeof window !== 'undefined') {
     try {
       localStorage.setItem('ptt_sound_theme', theme);
     } catch {
-      // ignore
+      return; // Storage is unavailable. Keep the in-memory choice.
     }
+    window.dispatchEvent(new Event('instanttyping:audioupdate'));
   }
 }
 

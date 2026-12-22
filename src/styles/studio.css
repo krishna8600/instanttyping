@@ -101,13 +101,13 @@ html.dark #results-panel > .premium-card {
 .report-actions #btn-modal-restart { color: white; background: #006be6; }
 .report-actions #btn-modal-restart:hover { background: #005ac7; }
 .report-actions #btn-open-certificate { background: #8882; border: 1px solid var(--edge); }
-#results-panel .report-scores { order: -9; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+#results-panel .report-scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
 .report-score { text-align: center; padding: 4px 8px; }
 .report-score + .report-score { border-inline-start: 1px solid var(--edge); }
 .report-score > div[id] { font-size: clamp(32px, 3.65vw, 54px); font-weight: 550; line-height: 1.12; letter-spacing: -.06em; }
 .report-score #res-net-wpm { color: var(--accent); }
-.report-score > div:last-child { font-size: 11px; letter-spacing: 0; text-transform: none; }
-#results-panel .report-plot { order: -7; grid-column: 1; }
+.report-score > div:last-child:not([id]) { font-size: 11px; letter-spacing: 0; text-transform: none; }
+#results-panel .report-plot { order: -7; grid-column: 1/-1; }
 #results-panel .report-plot > div:has(svg#timeline-chart-svg) { height: 164px; border: 0; background: none; padding: 0; }
 .report-plot { --speed-line: #007655; }
 .dark .report-plot { --speed-line: #80d8ab; }
@@ -153,11 +153,31 @@ html.dark #results-panel > .premium-card {
   background: #8097b522;
   border-radius: 8px;
 }
-#weak-drill { margin-inline-start: auto; }
+#results-panel .result-hero {
+  order: -9;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 36px);
+}
+.result-main { flex: 1; min-width: 0; }
+.result-hero .report-actions { justify-content: center; margin-top: 18px; }
+.result-hero #roast-card { flex: 1; min-width: 0; }
+.result-hero #roast-card[hidden], #weak-drill[hidden] { display: none; }
+.result-hero #roast-text { font-size: clamp(15px, 1.35vw, 19px); }
+#results-panel .report-fold { order: -6; }
+#results-panel .report-fold > summary { cursor: pointer; font-weight: 600; }
+.report-fold[open] > summary, .report-fold .report-scores { margin-bottom: 18px; }
+.report-fold #coaching-diagnosis-section { margin-top: 14px; }
+#results-panel .report-export { order: -4; justify-content: center; }
+@media (max-width: 900px) {
+  #results-panel .result-hero { flex-direction: column; align-items: stretch; }
+  .result-hero #dash-reaction { height: 78px; width: 78px; }
+  .result-hero #roast-card { border-top: 1px solid var(--edge); padding-top: 12px; }
+}
 #caret-mode { color: inherit; max-width: 60%; }
 #caret-mode option { color: var(--text-primary); }
 #results-panel #res-psych-nudge { justify-self: center; }
-#results-panel .report-score > div:last-child { color: color-mix(in srgb,currentColor 76%,transparent); }
+#results-panel .report-score > div:last-child:not([id]) { color: color-mix(in srgb,currentColor 76%,transparent); }
 #results-panel .report-characters #res-error-chars { color: #ba2946; }
 html.dark #results-panel .report-characters #res-error-chars { color: #ff8093; }
 #results-panel #run-achievements:not(:empty) { display: flex; flex-wrap: wrap; gap: 8px; }

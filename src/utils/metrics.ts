@@ -21,7 +21,7 @@ export interface MetricSummary {
   correctChars: number;
   incorrectChars: number;
   elapsedSeconds: number;
-  consistency: number;
+  consistency: number | null;
   accuracyTax: number;
   percentileText: string;
   rankTitle: string;
@@ -42,8 +42,13 @@ export interface KeyMistakeStat {
 export function calculateInstantaneousWpm(charsInSlice: number, sliceDurationSeconds: number = 1): number {
   if (sliceDurationSeconds <= 0 || charsInSlice <= 0) return 0;
   const wpm = Math.round((charsInSlice / 5) * (60 / sliceDurationSeconds));
-  // cap at human limit — anything higher is a paste/autocorrect/timing glitch
-  return Math.max(0, Math.min(wpm, 250));
+  return wpm;
+}
+
+// Fold the tail into the last full second. One-second samples are exact
+// multiples of 12 WPM, so their retained character count is recoverable.
+export function finalSample(lastWpm: number, atBoundary: number, retained: number, seconds: number) {
+  return calculateInstantaneousWpm(lastWpm / 12 + retained - atBoundary, 1 + seconds % 1);
 }
 
 export function accuracyTax(raw: number, net: number) {
@@ -70,8 +75,8 @@ export function calculateMetrics(
     : 100;
 
   // Consistency: measure standard deviation of WPM across seconds
-  let consistency = 100;
-  if (wpmHistory.length > 2) {
+  let consistency: number | null = null;
+  if (wpmHistory.length >= 2) {
     const mean = wpmHistory.reduce((a, b) => a + b, 0) / wpmHistory.length;
     if (mean > 0) {
       const variance = wpmHistory.reduce((acc, val) => acc + Math.pow(val - mean, 2), 0) / wpmHistory.length;

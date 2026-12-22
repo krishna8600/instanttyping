@@ -1047,7 +1047,7 @@ body:has(#typing-test-container) #sound-control-container,
 }
 #metrics-strip #metric-timer { min-width: 4ch; }
 #metrics-strip #metric-accuracy { min-width: 6ch; }
-html.dark #metrics-strip #metric-accuracy { color: var(--success); }
+#metrics-strip #metric-accuracy[data-good="true"] { color: var(--success, #087443); }
 .strict-run #metrics-strip > :has(#metric-wpm) { visibility: hidden; }
 #typing-test-container #typing-caret { background: #0072f5 !important; box-shadow: none; }
 #typing-test-container #words-viewport { height: calc(3lh + 20px); }

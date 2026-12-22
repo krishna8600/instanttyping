@@ -566,7 +566,7 @@ const {
         <span class="text-[11px] font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.accuracy">Accuracy</span>
       </div>
       <div
-        id="metric-accuracy"
+        id="metric-accuracy" data-good="true"
         class="text-lg sm:text-xl font-mono font-bold tracking-tight text-ds-text-primary text-[#1D1D1F] dark:text-[#F5F5F7]"
       >
         100%
@@ -937,78 +937,17 @@ const {
         <a id="compare-run" href="/wpm-percentile/" class="inline-flex items-center gap-2 py-2 text-sm font-semibold hover:underline"><span data-i18n="tools.compare">Compare your speed</span> →</a>
         <div id="res-quote-attribution" class="hidden text-xs italic"></div>
       </div>
-      <div class="report-actions">
-      <button
-        id="btn-open-certificate"
-        type="button"
-        class="btn-secondary w-full sm:w-auto border-[#E5E5E5] dark:border-white/15 text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-black/5 dark:hover:bg-white/5"
-      >
-        <Icon name="verified-user" class="w-4 h-4" />
-        <span data-i18n="results.view_cert">View Certificate</span>
-      </button>
-      <button
-        id="btn-modal-restart"
-        type="button"
-        class="btn-primary"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path pathLength="1" d="M4 11a8 8 0 1 1 2 7"/><path d="M4 5v6h6"/>
-        </svg>
-        <span data-i18n="results.retry">Restart Test</span>
-      </button>
-      </div>
     </div>
-
-    <div id="res-psych-nudge" class="hidden text-xs font-mono"></div>
-    <!-- 1b. Progress Strip -->
-    <div id="res-progress-strip" class="premium-card hidden">
-      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm">
-        <div class="flex items-center gap-2">
-          <span class="text-base" aria-hidden="true">🔥</span>
-          <span class="font-semibold" id="res-streak">0</span>
-          <span class="text-xs uppercase tracking-wide font-medium" data-i18n="results.day_streak">day streak</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="font-semibold" id="res-level-title">Novice</span>
-          <div class="w-20 h-1.5 rounded-full bg-[#E5E5E5] dark:bg-white/10 overflow-hidden">
-            <div id="res-xp-bar" class="h-full rounded-full bg-[#0072F5]" style="width:0%"></div>
-          </div>
-          <span class="text-xs font-mono" id="res-xp-text">+0 XP</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="text-xs uppercase tracking-wide font-medium" data-i18n="results.today">Today</span>
-          <span class="font-semibold font-mono" id="res-daily">0/3</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Roast Mascot Card -->
-    <div id="roast-card" hidden class="premium-card flex flex-col sm:flex-row items-center gap-6 hidden">
-      <button id="dash-reaction" type="button" aria-label="Replay Dash’s reaction" data-i18n-aria-label="results.dash_replay">
-        <img id="roast-img" src="/images/mascot-roast.webp" width="128" height="128" alt="" />
-        <video id="roast-video" muted playsinline preload="none" aria-hidden="true"></video>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>
-      </button>
-      <div class="flex-1 space-y-2 text-center sm:text-left">
-        <h3 class="text-sm font-semibold uppercase tracking-wider text-[#FF453A]" data-i18n="results.roast_title">Roast Mode</h3>
-        <p id="roast-text" class="text-lg sm:text-xl font-medium italic text-ds-text-primary leading-snug"></p>
-      </div>
-    </div>
-    <!-- 2. Main Score Grid — each stat is its own card, 24px padding, no overlap -->
-    <div class="report-scores premium-card">
+    <section class="result-hero premium-card">
+      <div class="result-main">
+        <div class="report-scores">
       <div class="report-score">
-        <div class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.net_speed">Net Speed</div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.wpm_short">WPM</div>
         <div
           id="res-net-wpm"
           class="text-3xl font-mono font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7] mt-2 font-mono"
         >
           0
-        </div>
-        <div
-          class="text-[11px] text-[#86868B] mt-2 font-medium uppercase tracking-wide"
-          data-i18n="results.words_per_min"
-        >
-          Words / Min
         </div>
       </div>
       <div class="report-score">
@@ -1019,13 +958,99 @@ const {
         >
           100%
         </div>
-        <div
-          class="text-[11px] text-[#86868B] mt-2 font-medium uppercase tracking-wide"
-          data-i18n="results.keystroke_precision"
-        >
-          Keystroke Precision
+      </div>
+        </div>
+        <div class="report-actions">
+      <button
+        id="btn-modal-restart"
+        type="button"
+        class="btn-primary"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path pathLength="1" d="M4 11a8 8 0 1 1 2 7"/><path d="M4 5v6h6"/>
+        </svg>
+        <span data-i18n="results.retry">Restart Test</span>
+      </button>
+      <button type="button" id="weak-drill" class="btn-secondary" data-i18n="flow.drill">Practice weak keys</button>
         </div>
       </div>
+    <div id="roast-card" hidden class="flex items-center gap-3 hidden">
+      <button id="dash-reaction" type="button" aria-label="Replay Dash’s reaction" data-i18n-aria-label="results.dash_replay">
+        <img id="roast-img" src="/images/mascot-roast.webp" width="128" height="128" alt="" />
+        <video id="roast-video" muted playsinline preload="none" aria-hidden="true"></video>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>
+      </button>
+      <div class="flex-1 space-y-2 text-left">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-[#FF453A]" data-i18n="results.roast_title">Roast Mode</h3>
+        <p id="roast-text" class="text-lg sm:text-xl font-medium italic text-ds-text-primary leading-snug"></p>
+      </div>
+    </div>
+    </section>
+    <!-- 4. Speed Progression Card -->
+    <div class="report-plot premium-card space-y-4 relative">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <h3
+            class="text-sm font-bold tracking-tight flex items-center gap-2"
+            style="letter-spacing:-0.02em"
+          >
+            <Icon name="analytics" class="w-4 h-4 text-[#0072F5]" />
+            <span data-i18n="results.speed_progression">Speed Progression</span>
+          </h3>
+          <p class="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-0.5" data-i18n="results.wpm_sampled">
+            WPM sampled each second
+          </p>
+        </div>
+        <div id="chart-summary" class="flex items-center gap-4 text-sm font-semibold tabular-nums">
+          <span id="chart-peak-label" class="text-[var(--speed-line)]"></span>
+          <span id="chart-avg-label"></span>
+        </div>
+      </div>
+      <div>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#6E6E73] dark:text-[#A1A1A6]">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-0.5 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7]" aria-hidden="true"></span>
+            <span data-i18n="results.chart_legend_instant">Instant WPM</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-0 border-b border-dashed border-[#6E6E73] dark:border-[#A1A1A6]" aria-hidden="true"></span>
+            <span data-i18n="results.chart_legend_average">Average Trend</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="size-1.5 rounded-full bg-[#ad304e] dark:bg-[#ff8ca4]" aria-hidden="true"></span>
+            <span data-i18n="results.errors">Errors</span>
+          </div>
+        </div>
+      </div>
+      <div
+        class="w-full h-36 rounded-xl bg-[#FAFAFA] dark:bg-white/[0.04] border border-[#E5E5E5] dark:border-white/10 p-3 flex items-center justify-center overflow-hidden"
+      >
+        <svg
+          id="timeline-chart-svg"
+          class="w-full h-full cursor-crosshair touch-pan-y"
+          viewBox="0 0 500 100"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label="WPM over time" data-i18n-aria-label="engine.aria_wpm_chart"
+        >
+          <!-- Dynamic path rendered in JS -->
+        </svg>
+      </div>
+      <div id="chart-tooltip" class="absolute pointer-events-none opacity-0 bg-white dark:bg-[#252d38] text-black dark:text-white px-3 py-1.5 rounded-lg text-xs font-semibold tabular-nums shadow-lg whitespace-nowrap transition-opacity duration-75 motion-reduce:transition-none z-10 font-mono tracking-tight" style="left: 0; top: 0;"></div>
+    </div>
+
+    <!-- 5a. Exam & Career Benchmark Verdict (shown for SSC / UK / Mobile presets) -->
+    <div id="exam-verdict-card" class="hidden premium-card !p-4 sm:!p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5]/60 dark:border-white/10 pb-2">
+        <h3 id="exam-verdict-title" class="text-sm font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]"></h3>
+        <span id="exam-verdict-badge" class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full"></span>
+      </div>
+      <div id="exam-verdict-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono"></div>
+      <p id="exam-verdict-caveat" class="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed"></p>
+    </div>
+    <details class="premium-card report-fold">
+      <summary data-i18n="results.details">Detailed statistics</summary>
+      <div class="report-scores">
       <div class="report-score">
         <div class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary" data-i18n="results.raw_speed">Raw Speed</div>
         <div
@@ -1049,17 +1074,10 @@ const {
         >
           0%
         </div>
-        <div
-          class="text-[11px] text-[#86868B] mt-2 font-medium uppercase tracking-wide"
-          data-i18n="results.rhythm_stability"
-        >
-          Rhythm Stability
-        </div>
       </div>
     </div>
-
     <!-- 3. Character Breakdown Card -->
-    <div class="report-characters premium-card">
+    <div class="report-characters">
       <h3
         class="text-sm font-bold tracking-tight mb-4"
         style="letter-spacing:-0.02em"
@@ -1121,73 +1139,10 @@ const {
       </div>
     </div>
 
-    <section id="weak-keys" class="premium-card" hidden>
+    <section id="weak-keys"  hidden>
       <h3 data-i18n="flow.weakest">Weakest keys</h3>
       <div id="weak-list"></div>
-      <button type="button" id="weak-drill" class="btn-secondary" data-i18n="flow.drill">Drill these keys</button>
     </section>
-    <!-- 4. Speed Progression Card -->
-    <div class="report-plot premium-card space-y-4 relative">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <div>
-          <h3
-            class="text-sm font-bold tracking-tight flex items-center gap-2"
-            style="letter-spacing:-0.02em"
-          >
-            <Icon name="analytics" class="w-4 h-4 text-[#0072F5]" />
-            <span data-i18n="results.speed_progression">Speed Progression</span>
-          </h3>
-          <p class="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-0.5" data-i18n="results.wpm_sampled">
-            WPM sampled each second
-          </p>
-        </div>
-        <div id="chart-summary" class="flex items-center gap-4 text-sm font-semibold tabular-nums">
-          <span id="chart-peak-label" class="text-[var(--speed-line)]"></span>
-          <span id="chart-avg-label"></span>
-        </div>
-      </div>
-      <div>
-        <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#6E6E73] dark:text-[#A1A1A6]">
-          <div class="flex items-center gap-1.5">
-            <span class="w-3 h-0.5 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7]" aria-hidden="true"></span>
-            <span data-i18n="results.chart_legend_instant">Instant WPM</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-3 h-0 border-b border-dashed border-[#6E6E73] dark:border-[#A1A1A6]" aria-hidden="true"></span>
-            <span data-i18n="results.chart_legend_average">Average Trend</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="size-1.5 rounded-full bg-[#ad304e] dark:bg-[#ff8ca4]" aria-hidden="true"></span>
-            <span data-i18n="results.errors">Errors</span>
-          </div>
-        </div>
-      </div>
-      <div
-        class="w-full h-36 rounded-xl bg-[#FAFAFA] dark:bg-white/[0.04] border border-[#E5E5E5] dark:border-white/10 p-3 flex items-center justify-center overflow-hidden"
-      >
-        <svg
-          id="timeline-chart-svg"
-          class="w-full h-full cursor-crosshair touch-pan-y"
-          viewBox="0 0 500 100"
-          preserveAspectRatio="none"
-          role="img"
-          aria-label="WPM over time" data-i18n-aria-label="engine.aria_wpm_chart"
-        >
-          <!-- Dynamic path rendered in JS -->
-        </svg>
-      </div>
-      <div id="chart-tooltip" class="absolute pointer-events-none opacity-0 bg-white dark:bg-[#252d38] text-black dark:text-white px-3 py-1.5 rounded-lg text-xs font-semibold tabular-nums shadow-lg whitespace-nowrap transition-opacity duration-75 motion-reduce:transition-none z-10 font-mono tracking-tight" style="left: 0; top: 0;"></div>
-    </div>
-
-    <section id="run-key-map" class="premium-card run-key-map" hidden>
-      <h3 class="text-sm font-bold" data-i18n="results.key_map">Key accuracy</h3>
-      <div id="run-key-rows" class="run-key-rows"></div>
-      <div class="run-key-legend">
-        <span><i class="run-key-clean"></i><span data-i18n="results.correct_chars">Correct Chars</span></span>
-        <span><i class="run-key-error"></i><span data-i18n="results.errors">Errors</span></span>
-      </div>
-    </section>
-
     <!-- 5. "What's slowing you down" Diagnostic Coaching Card -->
     <div id="coaching-diagnosis-section" class="premium-card space-y-3">
       <div class="flex items-center justify-between border-b border-[#E5E5E5]/60 dark:border-white/10 pb-2">
@@ -1230,22 +1185,19 @@ const {
       <!-- Hidden container for existing weak-keys-list reference compatibility -->
       <div id="weak-keys-list" class="hidden"></div>
     </div>
-
-    <!-- 5a. Exam & Career Benchmark Verdict (shown for SSC / UK / Mobile presets) -->
-    <div id="exam-verdict-card" class="hidden premium-card !p-4 sm:!p-5 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5]/60 dark:border-white/10 pb-2">
-        <h3 id="exam-verdict-title" class="text-sm font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]"></h3>
-        <span id="exam-verdict-badge" class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full"></span>
+    </details>
+    <details id="run-key-map" class="premium-card report-fold run-key-map" hidden>
+      <summary data-i18n="results.key_map">Key accuracy</summary>
+      <div id="run-key-rows" class="run-key-rows"></div>
+      <div class="run-key-legend">
+        <span><i class="run-key-clean"></i><span data-i18n="results.correct_chars">Correct Chars</span></span>
+        <span><i class="run-key-error"></i><span data-i18n="results.errors">Errors</span></span>
       </div>
-      <div id="exam-verdict-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono"></div>
-      <p id="exam-verdict-caveat" class="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed"></p>
-    </div>
-
-    <!-- 5b. Live Run Replay (Watch Keystrokes Back) -->
-    <div id="run-replay-card" class="hidden premium-card !p-4 sm:!p-5 space-y-3">
+    </details>
+    <details id="run-replay-card" class="hidden premium-card report-fold">
+      <summary data-i18n="results.replay_title">Run Replay</summary>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="text-sm font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]" data-i18n="results.replay_title">Run Replay</h3>
           <p class="text-xs text-[#6E6E73] dark:text-[#A1A1A6]" data-i18n="results.replay_subtitle">Watch your pacing and typos in sequence.</p>
         </div>
         <div class="flex items-center gap-2">
@@ -1264,7 +1216,41 @@ const {
         id="replay-viewport"
         class="hidden rounded-xl bg-[#FAFAFA] dark:bg-white/[0.04] border border-[#E5E5E5] dark:border-white/10 p-3 font-mono text-sm sm:text-base leading-relaxed max-h-36 overflow-y-auto break-words"
       ></div>
+    </details>
+    <div class="report-actions report-export">
+      <button
+        id="btn-open-certificate"
+        type="button"
+        class="btn-secondary w-full sm:w-auto border-[#E5E5E5] dark:border-white/15 text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-black/5 dark:hover:bg-white/5"
+      >
+        <Icon name="verified-user" class="w-4 h-4" />
+        <span data-i18n="results.view_cert">View Certificate</span>
+      </button>
     </div>
+
+    <div id="res-psych-nudge" class="hidden text-xs font-mono"></div>
+    <!-- 1b. Progress Strip -->
+    <div id="res-progress-strip" class="premium-card hidden">
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm">
+        <div class="flex items-center gap-2">
+          <span class="text-base" aria-hidden="true">🔥</span>
+          <span class="font-semibold" id="res-streak">0</span>
+          <span class="text-xs uppercase tracking-wide font-medium" data-i18n="results.day_streak">day streak</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-semibold" id="res-level-title">Novice</span>
+          <div class="w-20 h-1.5 rounded-full bg-[#E5E5E5] dark:bg-white/10 overflow-hidden">
+            <div id="res-xp-bar" class="h-full rounded-full bg-[#0072F5]" style="width:0%"></div>
+          </div>
+          <span class="text-xs font-mono" id="res-xp-text">+0 XP</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs uppercase tracking-wide font-medium" data-i18n="results.today">Today</span>
+          <span class="font-semibold font-mono" id="res-daily">0/3</span>
+        </div>
+      </div>
+    </div>
+
 
     <div id="run-achievements" aria-live="polite"></div>
     <!-- XP receipt -->
@@ -1463,7 +1449,7 @@ const {
           class="text-base font-bold flex items-center gap-2"
           style="letter-spacing:-0.02em"
         >
-          <Icon name="verified-user" class="w-5 h-5 text-[#0072F5]" /><span data-i18n="results.cert_title">Typing Skill Certificate</span>
+          <Icon name="verified-user" class="w-5 h-5 text-[#0072F5]" /><span data-i18n="results.cert_title">Typing test certificate</span>
         </h3>
         <button
           id="btn-close-certificate"
@@ -1569,7 +1555,7 @@ const {
   import type { TypingEventMap } from "../scripts/typing-events";
   import {
     calculateMetrics,
-    calculateInstantaneousWpm,
+    calculateInstantaneousWpm, finalSample,
     saveTestResult,
     getPersonalBest,
     getRecommendedTier,
@@ -2428,6 +2414,7 @@ const {
               ? `${wordsList.length}`
               : "0s";
       wpmMetric.textContent = "0";
+      accMetric.dataset.good = "true";
       accMetric.textContent = "100%";
       errMetric.textContent = "0";
       lastStatUpdate = 0;
@@ -2598,6 +2585,7 @@ const {
           [], session.retained,
         );
         wpmMetric.textContent = String(live.netWpm);
+        accMetric.dataset.good = String(live.accuracy >= 95);
         accMetric.textContent = `${live.accuracy}%`;
         errMetric.textContent = String(incorrectKeystrokes);
       }
@@ -2668,6 +2656,10 @@ const {
       }
 
       const totalTime = Math.max(1, elapsedSeconds);
+      const last = perSecondInstantWpm.length - 1;
+      if (last >= 0) {
+        perSecondInstantWpm[last] = finalSample(perSecondInstantWpm[last], lastSecondCorrectChars, session.retained, totalTime);
+      }
       const summary = calculateMetrics(
         correctKeystrokes,
         incorrectKeystrokes,
@@ -2675,6 +2667,7 @@ const {
         perSecondInstantWpm, session.retained,
       );
 
+      if (last >= 0) secondBySecondWpm[last] = summary.netWpm;
       const testSummary: CompletedTestSummary = {
         ...summary,
         breakdown: characterBreakdown(wordsList, wordInputs, currentWordIndex, currentInput, isIgnoreAccentsActive()),
@@ -3253,7 +3246,8 @@ const {
       const resRawWpmEl = document.getElementById("res-raw-wpm");
       if (resRawWpmEl) countUp(resRawWpmEl, summary.rawWpm, { duration: 800 });
       const resConsistencyEl = document.getElementById("res-consistency");
-      if (resConsistencyEl) countUp(resConsistencyEl, summary.consistency, { duration: 800, suffix: "%" });
+      if (resConsistencyEl && summary.consistency == null) resConsistencyEl.textContent = "—";
+      else if (resConsistencyEl && summary.consistency != null) countUp(resConsistencyEl, summary.consistency, { duration: 800, suffix: "%" });
       const output = summary.breakdown;
       document.getElementById("res-correct-chars")!.textContent = String(output?.correct ?? summary.correctChars);
       document.getElementById("res-error-chars")!.textContent = String(output?.incorrect ?? summary.incorrectChars);
@@ -3264,6 +3258,8 @@ const {
         .filter(([, stat]) => stat.errors > 0)
         .sort(([, a], [, b]) => b.errors - a.errors || b.errors / b.total - a.errors / a.total)
         .slice(0, 3);
+      resultsPanel.querySelectorAll("details").forEach(section => section.open = false);
+      document.getElementById("weak-drill")!.hidden = !weak.length;
       document.getElementById("weak-keys")!.hidden = !weak.length;
       document.getElementById("weak-list")!.replaceChildren(...weak.map(([key, stat]) => {
         const item = document.createElement("kbd");
@@ -4498,6 +4494,11 @@ const {
     }
 
     let replayFrame: number | undefined;
+    document.getElementById("run-replay-card")?.addEventListener("toggle", e => {
+      if (!(e.currentTarget as HTMLDetailsElement).open && replayFrame !== undefined) {
+        stopRunReplay("results.replay_resume");
+      }
+    });
     function stopRunReplay(label = "results.replay_play") {
       if (replayFrame !== undefined) cancelAnimationFrame(replayFrame);
       replayFrame = undefined;
@@ -4768,7 +4769,7 @@ const {
       const stats: Array<[string, string, string, string]> = [
         [String(summary.netWpm), t("cert.net_wpm"), BLUE, `700 44px ${MONO}`],
         [`${summary.accuracy}%`, t("cert.accuracy"), GREEN, `700 44px ${MONO}`],
-        [`${summary.consistency}%`, t("cert.consistency"), INK, `700 44px ${MONO}`],
+        [summary.consistency == null ? "—" : summary.consistency + "%", t("cert.consistency"), INK, `700 44px ${MONO}`],
       ];
       stats.forEach(([val, label, color], i) => {
         ctx.fillStyle = color;
@@ -5103,7 +5104,7 @@ const {
           const data = (window as any).__buildShareData ? await (window as any).__buildShareData() : {
             wpm: lastCompletedSummary ? lastCompletedSummary.netWpm : 0,
             accuracy: lastCompletedSummary ? lastCompletedSummary.accuracy : 100,
-            consistency: lastCompletedSummary ? lastCompletedSummary.consistency : 100,
+            consistency: lastCompletedSummary?.consistency ?? null,
             date: new Date().toLocaleDateString(getLanguage(), { month: "short", day: "numeric", year: "numeric" }),
             quoteAttribution: quote ? `— ${quote.author}, ${quote.source}` : undefined,
           };
@@ -5168,7 +5169,7 @@ const {
               const data = (window as any).__buildShareData ? await (window as any).__buildShareData() : {
                 wpm: lastCompletedSummary ? lastCompletedSummary.netWpm : 0,
                 accuracy: lastCompletedSummary ? lastCompletedSummary.accuracy : 100,
-                consistency: lastCompletedSummary ? lastCompletedSummary.consistency : 100,
+                consistency: lastCompletedSummary?.consistency ?? null,
                 date: new Date().toLocaleDateString(getLanguage(), { month: "short", day: "numeric", year: "numeric" }),
                 quoteAttribution: quote ? `— ${quote.author}, ${quote.source}` : undefined,
               };
@@ -5313,11 +5314,10 @@ const {
         var quote = currentQuoteObj || (window as any).__currentQuoteObj;
         var wpmEl = document.getElementById('res-net-wpm');
         var accEl = document.getElementById('res-accuracy');
-        var consEl = document.getElementById('res-consistency');
         var rankEl = document.getElementById('res-rank-title');
         var wpm = summary ? summary.netWpm : (wpmEl ? parseInt(wpmEl.textContent || '0', 10) : 0);
         var acc = summary ? summary.accuracy : (accEl ? parseFloat(accEl.textContent || '100') : 100);
-        var consistency = summary ? summary.consistency : (consEl ? parseInt(consEl.textContent || '100', 10) : 100);
+        var consistency = summary?.consistency ?? null;
         var rank = summary ? summary.rankTitle : (rankEl ? (rankEl.textContent || 'Typist').trim() : 'Typist');
         var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && Math.min(window.innerWidth, window.innerHeight) < 768);
         return {
@@ -5385,120 +5385,24 @@ const {
     /* ── Hamster Mascot Companion (from scratch) ── */
     (function() {
       var wrap = document.getElementById('mascot-wrap') as HTMLElement | null;
-      var vid = document.getElementById('mascot') as HTMLVideoElement | null;
-      var fallbackImg = document.getElementById('mascot-fallback') as HTMLImageElement | null;
-      if (!wrap || !vid) return;
-
-
-      var MOODS = ['m-idle','m-typing','m-tap','m-shock','m-slow','m-roast'];
-      var current = 'm-slow';
-      var moodTimer: ReturnType<typeof setTimeout> | null = null;
-      var idleTimer: ReturnType<typeof setTimeout> | null = null;
-      var enabled = true;
-      var useFallback = false;
-      try { enabled = localStorage.getItem('it_mascot') !== 'off'; } catch(e) {}
-      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      // If video fails, swap to fallback image
-      vid.addEventListener('error', function() {
-        useFallback = true;
-        vid!.classList.add('hidden');
-        if (fallbackImg) {
-          fallbackImg.classList.remove('hidden');
-          // Copy mood classes to fallback
-          for (var i = 0; i < MOODS.length; i++) fallbackImg.classList.remove(MOODS[i]);
-          fallbackImg.classList.add(current);
-        }
-      });
-
+      if (!wrap) return;
+      let enabled = true;
+      let active = false;
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      try { enabled = localStorage.getItem("it_mascot") !== "off"; } catch {}
       function apply() {
-        if (!enabled || reduceMotion) {
-          document.querySelector<HTMLVideoElement>('#mascot-video')?.pause();
-          wrap!.classList.add('mascot-hidden');
-          return;
-        }
-        wrap!.classList.remove('mascot-hidden');
+        wrap!.classList.toggle("mascot-hidden", active || !enabled || reduced.matches);
       }
-
-
-      function setMood(m: string, revertMs?: number) {
-        if (!enabled || reduceMotion) return;
-        var el = useFallback ? fallbackImg : vid;
-        if (!el) return;
-        // video mascot: per-mood videos, fallback to img
-        var vid2 = document.getElementById('mascot-video') as HTMLVideoElement;
-        var moodVideos: Record<string,string> = {
-          'm-typing': '/videos/mascot-typing.mp4',
-          'm-shock': '/videos/mascot-shock.mp4',
-          'm-slow': '/videos/mascot-sleepy.mp4',
-  'm-idle': '/videos/mascot-sleepy.mp4',
-          'm-roast': '/videos/mascot-roast.mp4',
-        };
-        if (vid2) {
-          var vSrc = moodVideos[m];
-          if (vSrc) {
-            requestAnimationFrame(function() {
-              if (!enabled || current !== m || !el) return;
-              if (vid2.getAttribute('src') !== vSrc) vid2.src = vSrc;
-              el.style.display = 'none';
-              vid2.style.display = 'block';
-              vid2.play().catch(function(){
-                if (current !== m) return;
-                vid2.style.display = 'none';
-                if (el) el.style.display = 'block';
-              });
-            });
-          } else {
-            vid2.pause();
-            vid2.style.display = 'none';
-            el.style.display = '';
-          }
-        }
-        current = m;
-        for (var i = 0; i < MOODS.length; i++) el.classList.remove(MOODS[i]);
-        el.classList.add(m);
-        if (moodTimer) { clearTimeout(moodTimer); moodTimer = null; }
-        if (revertMs) moodTimer = setTimeout(function(){ setMood('m-slow'); }, revertMs);
-      }
-
-      var lastTapAt = 0;
-      function tap() {
-        if (!enabled || reduceMotion) return;
-        var now = performance.now();
-        if (now - lastTapAt < 16) return;
-        lastTapAt = now;
-        if (current !== 'm-typing') setMood('m-typing');
-        if (idleTimer) clearTimeout(idleTimer);
-        idleTimer = setTimeout(function(){ if (current === 'm-typing') setMood('m-slow'); }, 1600);
-        var el = useFallback ? fallbackImg : vid;
-        if (!el || el.style.display === 'none') return;
-        if (typeof el.animate === 'function') {
-          el.animate(
-            [
-              { transform: 'translateY(-7px) scale(1.04)' },
-              { transform: 'translateY(5px) scale(.98)' },
-              { transform: 'translateY(-7px) scale(1.04)' }
-            ],
-            { duration: 100, easing: 'ease-out' }
-          );
-        }
-      }
-
-      window.addEventListener('typing-key-result', function(e: Event) {
-        var d = ((e as CustomEvent) && (e as CustomEvent).detail) || {};
-        if (d.correct === false) setMood('m-shock', 1200);
-        else tap();
+      reduced.addEventListener("change", apply);
+      window.addEventListener("typing-start", () => {
+        active = true;
+        apply();
+        document.querySelector<HTMLVideoElement>("#mascot-video")?.pause();
       });
-      window.addEventListener('typing-start', function(){ setMood('m-typing'); });
-      window.addEventListener('typing-stop', function(){
-        if (idleTimer) clearTimeout(idleTimer);
-        if (moodTimer) clearTimeout(moodTimer);
-        current = '';
-        document.querySelector<HTMLVideoElement>('#mascot-video')?.pause();
-      });
-      window.addEventListener('typing-reset', function(){
-        document.querySelectorAll<HTMLVideoElement>('#dash-score video,#roast-video').forEach(clip=>clip.pause());
-        setMood('m-slow');
+      window.addEventListener("typing-reset", () => {
+        active = false;
+        apply();
+        document.querySelectorAll<HTMLVideoElement>("#dash-score video,#roast-video").forEach(clip => clip.pause());
       });
 
       // Settings toggle
@@ -5515,7 +5419,7 @@ const {
         enabled = !ce || !ce.detail || ce.detail.enabled !== false;
         try { localStorage.setItem('it_mascot', enabled ? 'on' : 'off'); } catch(e2) {}
         apply();
-        if (enabled) setMood('m-slow');
+
       });
 
       apply();
