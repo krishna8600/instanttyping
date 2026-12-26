@@ -1247,5 +1247,7 @@
   "feel.matched": "목표 페이스 달성",
   "feel.race_accuracy": "정확도 {accuracy}%",
   "feel.keep_target": "정확도 90%까지 같은 목표 유지",
-  "results.xp_bonus_quote": "오늘의 문장 +{amount}"
+  "results.xp_bonus_quote": "오늘의 문장 +{amount}",
+  "settings.typing_effects": "타이핑 효과",
+  "settings.typing_effects_help": "입력 시 부드러운 들림, 흔들림 및 단어 흐름"
 }

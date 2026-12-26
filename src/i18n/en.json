@@ -1247,5 +1247,7 @@
   "feel.matched": "Matched your pace",
   "feel.race_accuracy": "{accuracy}% accuracy",
   "feel.keep_target": "Same target until 90% accuracy",
-  "results.xp_bonus_quote": "Quote of the Day +{amount}"
+  "results.xp_bonus_quote": "Quote of the Day +{amount}",
+  "settings.typing_effects": "Typing effects",
+  "settings.typing_effects_help": "Soft lift, shake and word flow while typing"
 }

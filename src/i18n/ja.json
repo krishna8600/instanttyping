@@ -1247,5 +1247,7 @@
   "feel.matched": "目標ペースに到達",
   "feel.race_accuracy": "正確さ{accuracy}%",
   "feel.keep_target": "正確さ90%までは同じ目標",
-  "results.xp_bonus_quote": "今日の名言 +{amount}"
+  "results.xp_bonus_quote": "今日の名言 +{amount}",
+  "settings.typing_effects": "タイピング効果",
+  "settings.typing_effects_help": "入力時のやさしい浮き上がり、揺れ、単語の流れ"
 }

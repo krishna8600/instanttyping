@@ -374,6 +374,15 @@ const {
       </select>
     </label>
 
+    <!-- Typing Effects Toggle (default ON; separate from Ghost caret; reduced motion always wins) -->
+    <div id="typing-effects-container" class="flex flex-col w-full gap-1 min-w-0">
+      <label class="studio-setting" for="typing-effects-toggle">
+        <span data-i18n="settings.typing_effects">Typing effects</span>
+        <input type="checkbox" id="typing-effects-toggle" checked class="accent-blue-500" aria-describedby="typing-effects-help" />
+      </label>
+      <small id="typing-effects-help" class="text-[10.5px] leading-snug text-[#6E6E73] dark:text-[#A1A1A6]" data-i18n="settings.typing_effects_help">Soft lift, shake and word flow while typing</small>
+    </div>
+
     <!-- Backspace Behavior Selector -->
     <div
       id="backspace-select-container"
@@ -522,7 +531,7 @@ const {
     <span><strong id="goal-wpm">50</strong> WPM <span aria-hidden="true">·</span> <span id="goal-source" data-i18n="feel.starter">Starter pace</span></span>
     <button type="button" id="goal-up" data-i18n-aria-label="feel.raise" aria-label="Raise goal by 5 WPM">+</button>
     <button type="button" id="goal-auto" data-i18n="feel.auto_goal" hidden>Auto</button>
-    <label><input id="ghost-enabled" type="checkbox" /> <span id="ghost-label" data-i18n="feel.race_target">Race this pace</span></label>
+    <label><input id="ghost-enabled" type="checkbox" checked /> <span id="ghost-label" data-i18n="feel.race_target">Race this pace</span></label>
     <span id="pace-delta" hidden></span>
   </div>
   <div id="practice-language" hidden>
@@ -1278,6 +1287,9 @@ const {
           <span class="text-base" aria-hidden="true">🔥</span>
           <span class="font-semibold" id="res-streak">0</span>
           <span class="text-xs font-medium" data-i18n="results.day_streak">day streak</span>
+          <span id="res-streak-check" class="it-verified-check it-verified-check--sm" hidden aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+          </span>
         </div>
         <div class="flex items-center gap-2">
           <span class="font-semibold" id="res-level-title">Novice</span>
@@ -2229,7 +2241,10 @@ const {
     if (typeof window !== "undefined" && window.matchMedia) {
       window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) => {
         cachedPrefersReduced = e.matches;
-        if (e.matches) passageTrack.style.transition = "none";
+        if (e.matches) {
+          passageTrack.style.transition = "none";
+          clearAllTypingFx();
+        }
         syncGhost();
       });
     }
@@ -2242,11 +2257,21 @@ const {
     const ghost = document.getElementById("ghost-caret")!;
     const paceDelta = document.getElementById("pace-delta")!;
     const handsSelect = document.querySelector<HTMLSelectElement>("#hands-mode")!;
+    const typingEffectsToggle = document.querySelector<HTMLInputElement>("#typing-effects-toggle");
     function readPreference(key: string) {
       try { return localStorage.getItem(key); } catch { return null; }
     }
     function savePreference(key: string, value: string) {
       try { localStorage.setItem(key, value); } catch { /* Session only. */ }
+    }
+    let typingEffectsEnabled = readPreference("it_typing_effects_enabled") !== "0";
+    if (typingEffectsToggle) {
+      typingEffectsToggle.checked = typingEffectsEnabled;
+      typingEffectsToggle.onchange = () => {
+        typingEffectsEnabled = typingEffectsToggle.checked;
+        savePreference("it_typing_effects_enabled", typingEffectsEnabled ? "1" : "0");
+        if (!typingEffectsEnabled) clearAllTypingFx();
+      };
     }
     const storedGoal = Number(readPreference("it_goal_wpm"));
     let customGoal = Number.isSafeInteger(storedGoal) && storedGoal >= 5 ? storedGoal : 0;
@@ -2299,7 +2324,7 @@ const {
     };
     syncHands(false);
 
-    ghostToggle.checked = readPreference("it_ghost_enabled") === "1";
+    ghostToggle.checked = readPreference("it_ghost_enabled") !== "0";
     const ghostLoop = createGhostLoop(requestAnimationFrame.bind(window), cancelAnimationFrame.bind(window), time => {
       const elapsed = Math.max(0, (time - startTime) / 1000);
       const target = elapsed * goalWpm / 12;
@@ -2552,6 +2577,9 @@ const {
       }
       stopRunReplay();
       pendingKeystrokeEffects = [];
+      for (const el of cachedWordNodes) {
+        clearTypingFx(el);
+      }
       appliedScrollY = 0;
       targetScrollY = 0;
       testActive = false;
@@ -3562,25 +3590,81 @@ const {
               : currentMode;
         const modePb = recordModePb(pbKey, summary.netWpm, summary.qualified ? summary.totalKeystrokes : 0);
         const nudge = document.getElementById("res-psych-nudge");
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const streakCheck = document.getElementById("res-streak-check");
+        const reduceMotion = cachedPrefersReduced || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const canAnimateFx = typingEffectsEnabled && !reduceMotion;
+        const currentStreak = lastProfileResult?.profile.streak.current ?? psych.streak;
+        const isStreakMilestone = Boolean(lastProfileResult?.streakUpdated) && currentStreak >= 1;
+        if (streakCheck) {
+          streakCheck.hidden = !isStreakMilestone;
+          streakCheck.classList.remove("is-pulsing");
+          if (isStreakMilestone && canAnimateFx) {
+            requestAnimationFrame(() => {
+              if (typingEffectsEnabled && !cachedPrefersReduced) {
+                streakCheck.classList.add("is-pulsing");
+              }
+            });
+          }
+        }
         bestImprovement = modePb.improvement ??
           (psych?.isNewPb && psych.prevPb > 0 ? summary.netWpm - psych.prevPb : undefined);
         bestRun ||= modePb.isNewPb;
         if (bestRun) {
-          if (nudge) nudge.classList.remove("hidden");
-          if (nudge) nudge.innerHTML = `<span class="inline-flex items-center px-3 py-1 rounded-full bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#1D1D1F] text-xs font-bold">${t("results.new_best")}</span>`;
-          if (!reduceMotion) {
+          if (nudge) {
+            nudge.classList.remove("hidden");
+            nudge.textContent = "";
+            const badge = document.createElement("span");
+            badge.className = "it-verified-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#1D1D1F] text-xs font-bold";
+            const check = document.createElement("span");
+            check.className = "it-verified-check";
+            check.setAttribute("aria-hidden", "true");
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("viewBox", "0 0 24 24");
+            svg.setAttribute("fill", "none");
+            svg.setAttribute("stroke", "currentColor");
+            svg.setAttribute("stroke-width", "2.6");
+            svg.setAttribute("stroke-linecap", "round");
+            svg.setAttribute("stroke-linejoin", "round");
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", "M5 13l4 4L19 7");
+            svg.appendChild(path);
+            check.appendChild(svg);
+            badge.appendChild(check);
+            badge.appendChild(document.createTextNode(t("results.new_best")));
+            nudge.appendChild(badge);
+            if (canAnimateFx) {
+              requestAnimationFrame(() => {
+                if (typingEffectsEnabled && !cachedPrefersReduced) {
+                  badge.classList.add("is-pulsing");
+                  check.classList.add("is-pulsing");
+                }
+              });
+            }
+          }
+          if (canAnimateFx) {
             resNetWpmEl.animate(
-              [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }],
-              { duration: 300, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }
+              [{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }],
+              { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
             );
           }
         } else if (summary.qualified && modePb.gap !== null && modePb.pb > 0) {
-          if (nudge) nudge.classList.remove("hidden");
-          if (nudge) nudge.innerHTML = `<span class="text-[#6E6E73] dark:text-[#A1A1A6]">${t("results.pb_gap_goal", undefined, { gap: modePb.gap, pb: Math.round(modePb.pb) })}</span>`;
+          if (nudge) {
+            nudge.classList.remove("hidden");
+            nudge.textContent = "";
+            const span = document.createElement("span");
+            span.className = "text-[#6E6E73] dark:text-[#A1A1A6]";
+            span.textContent = t("results.pb_gap_goal", undefined, { gap: modePb.gap, pb: Math.round(modePb.pb) });
+            nudge.appendChild(span);
+          }
         } else if (psych.nearMiss !== null) {
-          if (nudge) nudge.classList.remove("hidden");
-          if (nudge) nudge.innerHTML = `<span class="text-[#6E6E73] dark:text-[#A1A1A6]">${t("results.near_miss", undefined, { wpm: psych.nearMiss })}</span>`;
+          if (nudge) {
+            nudge.classList.remove("hidden");
+            nudge.textContent = "";
+            const span = document.createElement("span");
+            span.className = "text-[#6E6E73] dark:text-[#A1A1A6]";
+            span.textContent = t("results.near_miss", undefined, { wpm: psych.nearMiss });
+            nudge.appendChild(span);
+          }
         } else {
           if (nudge) nudge.classList.add("hidden");
         }
@@ -3611,14 +3695,6 @@ const {
         clip.src = '/videos/mascot-roast.mp4';
         clip.muted = true;
         clip.play().catch(()=>{});
-        if (bestRun || levelUp) {
-          for (let i=0;i<12;i++) {
-            const piece = document.createElement('i');
-            piece.style.cssText='position:absolute;left:50%;top:50%;width:4px;height:7px;pointer-events:none;background:' + ['#48d9bf','#ffb954','#81baff'][i%3];
-            dash.append(piece);
-            piece.animate([{transform:'scale(0)'},{opacity:1,offset:.4},{transform:'rotate('+i*30+'deg) translateY(-58px)',opacity:0}],650).onfinish=()=>piece.remove();
-          }
-        }
       }
       if (lastProfileResult) {
         if (lastProfileResult.newAchievements && lastProfileResult.newAchievements.length > 0) {
@@ -3938,6 +4014,49 @@ const {
         revealPanel(typingSurfaceWrapper);
     });
 
+    const TYPING_FX_CLASSES = ["it-char-lift", "it-char-shake", "it-word-flow-ok", "it-word-shake-err"] as const;
+    type TypingFxClass = (typeof TYPING_FX_CLASSES)[number];
+
+    function clearTypingFx(el: HTMLElement | null | undefined) {
+      if (!el) return;
+      el.classList.remove(...TYPING_FX_CLASSES);
+    }
+
+    function clearAllTypingFx() {
+      for (const node of wordsWrapper.querySelectorAll<HTMLElement>(
+        ".it-char-lift, .it-char-shake, .it-word-flow-ok, .it-word-shake-err"
+      )) {
+        node.classList.remove(...TYPING_FX_CLASSES);
+      }
+      document.getElementById("res-streak-check")?.classList.remove("is-pulsing");
+      for (const node of document.querySelectorAll<HTMLElement>("#res-psych-nudge .is-pulsing")) {
+        node.classList.remove("is-pulsing");
+      }
+      const resNetWpmNode = document.getElementById("res-net-wpm");
+      if (typeof resNetWpmNode?.getAnimations === "function") {
+        for (const anim of resNetWpmNode.getAnimations()) anim.cancel();
+      }
+    }
+
+    function triggerTypingFx(el: HTMLElement | null | undefined, cls: TypingFxClass) {
+      if (!el || !typingEffectsEnabled || cachedPrefersReduced) return;
+      // Remove synchronously on current frame; add on next rAF frame so repeated hits
+      // re-trigger cleanly with zero offsetWidth / forced synchronous reflow.
+      el.classList.remove(...TYPING_FX_CLASSES);
+      scheduleKeystrokeEffect(() => {
+        if (el.isConnected && typingEffectsEnabled && !cachedPrefersReduced) {
+          el.classList.add(cls);
+        }
+      });
+    }
+
+    wordsWrapper.addEventListener("animationend", (e) => {
+      const target = e.target as HTMLElement | null;
+      if (target && target !== wordsWrapper) {
+        target.classList.remove(...TYPING_FX_CLASSES);
+      }
+    });
+
     function handleCharacterInput(char: string) {
       surfaceMotion?.cancel();
       surfaceMotion = undefined;
@@ -3975,6 +4094,7 @@ const {
 
         if (!isWordCorrect) {
           if (!strict && selectedStopOnError === "on") {
+            triggerTypingFx(cachedWordNodes[currentWordIndex], "it-word-shake-err");
             playKeyStrokeSound(" ", true, true);
             scheduleKeystrokeEffect(() => {
               emitTyping('typing-key-result', { char: " ", correct: false });
@@ -4003,6 +4123,9 @@ const {
           prevWordEl.classList.add("word-completed");
           if (!isWordCorrect) {
             prevWordEl.classList.add("word-has-error");
+            triggerTypingFx(prevWordEl, "it-word-shake-err");
+          } else {
+            triggerTypingFx(prevWordEl, "it-word-flow-ok");
           }
         }
 
@@ -4055,6 +4178,9 @@ const {
 
       if (isCorrectChar) {
         correctKeystrokes++;
+        if (charIdx < targetWordLen && charsEarly && charsEarly[charIdx]) {
+          triggerTypingFx(charsEarly[charIdx], "it-char-lift");
+        }
         playKeyStrokeSound(char, false, false);
         scheduleKeystrokeEffect(() => {
           emitTyping('typing-key-result', { char, correct: true });
@@ -4062,6 +4188,11 @@ const {
       } else {
         if (!strict && selectedStopOnError === "on") {
           incorrectKeystrokes++;
+          const shakeTarget =
+            charIdx < targetWordLen && charsEarly && charsEarly[charIdx]
+              ? charsEarly[charIdx]
+              : cachedWordNodes[currentWordIndex];
+          triggerTypingFx(shakeTarget, "it-char-shake");
           playKeyStrokeSound(char, false, true);
           scheduleKeystrokeEffect(() => {
             emitTyping('typing-key-result', { char, correct: false });
@@ -4070,6 +4201,9 @@ const {
         }
 
         incorrectKeystrokes++;
+        if (charIdx < targetWordLen && charsEarly && charsEarly[charIdx]) {
+          triggerTypingFx(charsEarly[charIdx], "it-char-shake");
+        }
         playKeyStrokeSound(char, false, true);
         scheduleKeystrokeEffect(() => {
           emitTyping('typing-key-result', { char, correct: false });
@@ -4088,6 +4222,7 @@ const {
           extraSpan.className = "extra-char char-extra";
           extraSpan.textContent = char;
           activeWordEl.appendChild(extraSpan);
+          triggerTypingFx(extraSpan, "it-char-shake");
           if (extraCharNodes[currentWordIndex]) {
             extraCharNodes[currentWordIndex].push(extraSpan);
           }
@@ -4134,6 +4269,7 @@ const {
             chars[lastIdx].className = "char char-untyped";
           }
         }
+        clearTypingFx(cachedWordNodes[currentWordIndex]);
 
         currentInput = currentInput.slice(0, -1);
         hiddenInput.value = currentInput;
@@ -4150,6 +4286,7 @@ const {
         // Backspacing across word boundary into previous word
         const currentWordEl = cachedWordNodes[currentWordIndex];
         if (currentWordEl) {
+          clearTypingFx(currentWordEl);
           currentWordEl.classList.remove("active-word");
           const chars = cachedCharNodes[currentWordIndex] || [];
           for (let i = 0; i < chars.length; i++) {
@@ -4160,6 +4297,7 @@ const {
         currentWordIndex--;
         const prevWordEl = cachedWordNodes[currentWordIndex];
         if (prevWordEl) {
+          clearTypingFx(prevWordEl);
           prevWordEl.classList.remove("word-completed", "word-has-error");
           prevWordEl.classList.add("active-word");
         }
@@ -4196,6 +4334,7 @@ const {
         for (let i = 0; i < chars.length; i++) {
           chars[i].className = "char char-untyped";
         }
+        clearTypingFx(cachedWordNodes[currentWordIndex]);
         currentInput = "";
         hiddenInput.value = "";
         if (hadExtras) {
@@ -4214,6 +4353,7 @@ const {
         // Clear previous word when at start of word
         const currentWordEl = cachedWordNodes[currentWordIndex];
         if (currentWordEl) {
+          clearTypingFx(currentWordEl);
           currentWordEl.classList.remove("active-word");
           const chars = cachedCharNodes[currentWordIndex] || [];
           for (let i = 0; i < chars.length; i++) {
@@ -4224,6 +4364,7 @@ const {
         currentWordIndex--;
         const prevWordEl = cachedWordNodes[currentWordIndex];
         if (prevWordEl) {
+          clearTypingFx(prevWordEl);
           prevWordEl.classList.remove("word-completed", "word-has-error");
           prevWordEl.classList.add("active-word");
         }

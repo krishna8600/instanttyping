@@ -546,6 +546,7 @@ const zRow = [
     color: #1e293b;
     font: 500 11px/1 var(--font-mono);
     user-select: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 2px 4px rgba(15, 23, 42, 0.08);
     transition: background-color 90ms ease, border-color 90ms ease, transform 70ms ease, color 90ms ease, box-shadow 90ms ease;
   }
   :global(html.dark) .kt-key {
@@ -553,6 +554,7 @@ const zRow = [
     border-color: rgba(255, 255, 255, 0.11);
     border-bottom-color: rgba(0, 0, 0, 0.45);
     color: #e2e8f0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 5px rgba(0, 0, 0, 0.36);
   }
 
   .kt-w-1 { width: var(--u); }
@@ -594,40 +596,42 @@ const zRow = [
     background: rgba(13, 148, 136, 0.14);
     border-color: rgba(13, 148, 136, 0.5);
     color: #0f524d;
+    box-shadow: inset 0 1px 2px rgba(13, 148, 136, 0.14);
   }
   :global(html.dark) .kt-key.is-tested {
     background: rgba(45, 212, 191, 0.18);
     border-color: rgba(45, 212, 191, 0.55);
     color: #5eead4;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.32);
   }
 
-  /* State 3: Currently Pressed (high-contrast active + tactile press) */
+  /* State 3: Currently Pressed (soft pressed-in neumorphic feel, blue interaction accent) */
   .kt-key.is-down {
     background: #0072F5;
     border-color: #005ad1;
     color: #ffffff;
-    transform: translateY(2px) scale(0.96);
-    box-shadow: 0 0 0 2px rgba(0, 114, 245, 0.24);
+    transform: translateY(1.5px) scale(0.96);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.28), 0 0 0 2px rgba(0, 114, 245, 0.28);
     z-index: 2;
   }
   :global(html.dark) .kt-key.is-down {
-    background: #2dd4bf;
-    border-color: #0d9488;
-    color: #042f2e;
-    box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.32);
+    background: #0072F5;
+    border-color: #3b82f6;
+    color: #ffffff;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38), 0 0 0 2px rgba(96, 165, 250, 0.32);
   }
 
-  /* Dead key & Chatter states */
+  /* Dead key & Chatter states — remain high-contrast and readable */
   .kt-key.is-dead:not(.is-down) {
     border-color: rgba(245, 158, 11, 0.75);
     background: rgba(245, 158, 11, 0.18);
-    color: #b45309;
+    color: #92400e;
   }
   :global(html.dark) .kt-key.is-dead:not(.is-down) {
     color: #fcd34d;
   }
   .kt-key.is-chatter:not(.is-down) {
-    box-shadow: 0 0 0 1.5px rgba(244, 63, 94, 0.8);
+    box-shadow: 0 0 0 1.5px rgba(244, 63, 94, 0.85), inset 0 1px 2px rgba(244, 63, 94, 0.16);
   }
 
   .kt-scroll-wrap::-webkit-scrollbar {
@@ -639,6 +643,7 @@ const zRow = [
   }
   @media (prefers-reduced-motion: reduce) {
     .kt-key, #stat-progress-bar { transition: none !important; }
+    .kt-key.is-down { transform: none !important; }
   }
 </style>
 

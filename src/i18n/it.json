@@ -1247,5 +1247,7 @@
   "feel.matched": "Ritmo raggiunto",
   "feel.race_accuracy": "{accuracy}% di precisione",
   "feel.keep_target": "Stesso obiettivo fino al 90% di precisione",
-  "results.xp_bonus_quote": "Citazione del giorno +{amount}"
+  "results.xp_bonus_quote": "Citazione del giorno +{amount}",
+  "settings.typing_effects": "Effetti di digitazione",
+  "settings.typing_effects_help": "Lieve sollevamento, vibrazione e flusso delle parole mentre digiti"
 }
